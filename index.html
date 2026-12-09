@@ -473,7 +473,7 @@
     // Live inventory feed configuration (Option A)
     // If direct fetch is blocked by CORS or you want to hide cost/stock details from network inspection,
     // deploy a Cloudflare Worker proxy and set its URL in STOCK_PROXY_URL below.
-    const STOCK_PROXY_URL = '';
+    const STOCK_PROXY_URL = 'https://perfume-stock-api.goddessestop.workers.dev/';
     const STOCK_DIRECT_URL = 'https://perfume-stock-query-40656.app.workbuddy.host/inventory.json?sharecode=7BWALPSS4U';
     const STOCK_FETCH_TIMEOUT_MS = 8000;
 
