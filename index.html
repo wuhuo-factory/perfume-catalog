@@ -24,6 +24,12 @@
       history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
+    window.__STOCK_API_URL = 'https://perfume-stock-api.goddessestop.workers.dev/';
+    window.__STOCK_PREFETCH = (typeof fetch === 'function')
+      ? fetch(window.__STOCK_API_URL, { mode: 'cors' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+      : Promise.resolve(null);
   </script>
 
   <style>
@@ -53,6 +59,7 @@
     #clear-search-btn { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
     .header-actions { display: flex; align-items: center; gap: 0.5rem; order: 2; flex-shrink: 0; }
     #styles-count-badge { display: none; font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-secondary); padding: 0.375rem 0.75rem; border-radius: 9999px; border: 1px solid var(--border-subtle); white-space: nowrap; }
+    #styles-count-badge:empty { visibility: hidden; }
     #open-selection-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.42rem 0.75rem; border-radius: 9999px; background: var(--text-primary); color: var(--bg-primary); font-size: 0.75rem; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); white-space: nowrap; }
     #open-selection-btn:hover { background: #2E2924; }
     #open-selection-btn svg { color: var(--accent-gold); }
@@ -282,7 +289,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span aria-live="polite" id="styles-count-badge">176 / 176 styles</span>
+        <span aria-live="polite" id="styles-count-badge"></span>
         <button type="button" id="open-selection-btn" aria-label="Open My Selection">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -370,7 +377,7 @@
       <div class="details-info">
         <div>
           <div class="details-top-row">
-            <span id="modal-position-indicator">Style #01 of 176</span>
+            <span id="modal-position-indicator">Style #01</span>
             <button type="button" id="close-details-btn" class="modal-close-btn" aria-label="Close details">×</button>
           </div>
           <div class="details-eyebrow">Brand House</div>
@@ -470,10 +477,10 @@
     const TOTAL_STYLES = 176;
     const BATCH_SIZE = 24;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_176_v1';
-
-    /* Live stock status endpoint (Cloudflare Worker proxy returning { outOfStock: number[] }) */
-    const STOCK_API_URL = 'https://perfume-stock-api.goddessestop.workers.dev/';
-    const STOCK_FETCH_TIMEOUT_MS = 8000;
+    const STORAGE_KEY_OOS_CACHE = 'wuhuo_perfume_oos_cache_v1';
+    const OOS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+    const INITIAL_STOCK_WAIT_MS = 600;
+    const STOCK_API_URL = window.__STOCK_API_URL || 'https://perfume-stock-api.goddessestop.workers.dev/';
 
     const HIDDEN_PRODUCT_IDS = [];
     const HIDDEN_SET = new Set(
@@ -732,7 +739,7 @@ Gucci Bloom Intense`.split('\n');
     const statusToast = document.getElementById('status-toast');
     const statusToastText = document.getElementById('status-toast-text');
 
-    /* Stock Helpers */
+    /* Stock Helpers & Cache */
     function isOutOfStock(id) {
       return outOfStockIds.has(id);
     }
@@ -744,48 +751,76 @@ Gucci Bloom Intense`.split('\n');
 
     function extractOutOfStockIds(payload) {
       const oos = new Set();
-      if (!payload || typeof payload !== 'object') return oos;
-      if (Array.isArray(payload.outOfStock)) {
-        payload.outOfStock.forEach(v => {
-          const num = parseInt(String(v).replace(/[^\d]/g, ''), 10);
-          if (!isNaN(num) && num >= 1 && num <= TOTAL_STYLES) oos.add(num);
-        });
-      }
+      if (!payload || typeof payload !== 'object' || !Array.isArray(payload.outOfStock)) return null;
+      payload.outOfStock.forEach(v => {
+        const num = parseInt(String(v).replace(/[^\d]/g, ''), 10);
+        if (!isNaN(num) && num >= 1 && num <= TOTAL_STYLES) oos.add(num);
+      });
       return oos;
     }
 
-    async function syncStockStatus() {
-      const baseUrl = STOCK_API_URL.trim();
-      if (!baseUrl) return;
-      const sep = baseUrl.includes('?') ? '&' : '?';
-      const url = `${baseUrl}${sep}t=${Date.now()}`;
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), STOCK_FETCH_TIMEOUT_MS) : null;
+    function loadCachedOutOfStock() {
       try {
-        const res = await fetch(url, {
-          cache: 'no-store',
-          mode: 'cors',
-          signal: controller ? controller.signal : undefined
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const nextOos = extractOutOfStockIds(data);
-        const changed = nextOos.size !== outOfStockIds.size || Array.from(nextOos).some(id => !outOfStockIds.has(id));
-        outOfStockIds = nextOos;
+        const raw = localStorage.getItem(STORAGE_KEY_OOS_CACHE);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.outOfStock) || typeof parsed.ts !== 'number') return false;
+        if (Date.now() - parsed.ts > OOS_CACHE_MAX_AGE_MS) return false;
+        const cachedSet = extractOutOfStockIds(parsed);
+        if (!cachedSet) return false;
+        outOfStockIds = cachedSet;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
-        let removedCount = 0;
-        Object.keys(selection).forEach(k => {
-          const id = parseInt(k, 10);
-          if (outOfStockIds.has(id)) {
-            delete selection[id];
-            removedCount++;
-          }
-        });
-        if (removedCount > 0) {
-          saveSelection();
+    function saveCachedOutOfStock(oosSet) {
+      try {
+        localStorage.setItem(STORAGE_KEY_OOS_CACHE, JSON.stringify({
+          outOfStock: Array.from(oosSet).sort((a, b) => a - b),
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function pruneOutOfStockSelection(notify) {
+      let removedCount = 0;
+      Object.keys(selection).forEach(k => {
+        const id = parseInt(k, 10);
+        if (outOfStockIds.has(id)) {
+          delete selection[id];
+          removedCount++;
+        }
+      });
+      if (removedCount > 0) {
+        saveSelection();
+        if (notify) {
           showToast(`Removed ${removedCount} restocking ${removedCount === 1 ? 'style' : 'styles'} from your selection`);
         }
-        if (changed || removedCount > 0) {
+      }
+      return removedCount;
+    }
+
+    async function syncStockStatus(shouldRerender) {
+      try {
+        let data = null;
+        if (window.__STOCK_PREFETCH) {
+          data = await window.__STOCK_PREFETCH;
+          window.__STOCK_PREFETCH = null;
+        } else if (STOCK_API_URL) {
+          const res = await fetch(STOCK_API_URL, { mode: 'cors' });
+          if (res.ok) data = await res.json();
+        }
+        const nextOos = extractOutOfStockIds(data);
+        if (!nextOos) return false;
+
+        const changed = nextOos.size !== outOfStockIds.size || Array.from(nextOos).some(id => !outOfStockIds.has(id));
+        outOfStockIds = nextOos;
+        saveCachedOutOfStock(nextOos);
+
+        const removedCount = pruneOutOfStockSelection(true);
+        if (shouldRerender && (changed || removedCount > 0)) {
           renderBrandPills();
           renderCatalogGrid();
           updateSelectionSummaryUI();
@@ -793,10 +828,10 @@ Gucci Bloom Intense`.split('\n');
             syncModalStockUI(currentModalProductId);
           }
         }
+        return changed || removedCount > 0;
       } catch (err) {
         console.warn('[Catalog] Live stock sync skipped:', err && err.message ? err.message : err);
-      } finally {
-        if (timer) clearTimeout(timer);
+        return false;
       }
     }
 
@@ -1600,10 +1635,35 @@ Gucci Bloom Intense`.split('\n');
     /* Init */
     buildCatalog();
     loadSavedSelection();
-    renderBrandPills();
-    renderCatalogGrid();
-    updateSelectionSummaryUI();
-    syncStockStatus();
+    const hasLocalStockCache = loadCachedOutOfStock();
+
+    if (hasLocalStockCache) {
+      pruneOutOfStockSelection(false);
+      renderBrandPills();
+      renderCatalogGrid();
+      updateSelectionSummaryUI();
+      syncStockStatus(true);
+    } else {
+      updateSelectionSummaryUI();
+      const stockReq = syncStockStatus(false);
+      const graceTimer = new Promise(resolve => setTimeout(() => resolve('timeout'), INITIAL_STOCK_WAIT_MS));
+      Promise.race([stockReq, graceTimer]).then(result => {
+        renderBrandPills();
+        renderCatalogGrid();
+        updateSelectionSummaryUI();
+        if (result === 'timeout') {
+          stockReq.then(changed => {
+            if (changed) {
+              renderBrandPills();
+              renderCatalogGrid();
+              updateSelectionSummaryUI();
+              if (detailsDialog.open) syncModalStockUI(currentModalProductId);
+            }
+          });
+        }
+      });
+    }
+
     setTimeout(recoverStalledImages, 2000);
     window.scrollTo(0, 0);
   })();
