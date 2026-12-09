@@ -31,7 +31,6 @@
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
       return fetch(window.__STOCK_API_URL, {
         mode: 'cors',
-        cache: 'no-store',
         signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -488,7 +487,7 @@
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_176_v1';
     const STORAGE_KEY_OOS_CACHE = 'wuhuo_perfume_oos_cache_v2';
     const OOS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
-    const INITIAL_STOCK_WAIT_MS = 600;
+    const INITIAL_STOCK_WAIT_MS = 1500;
     const STOCK_API_URL = window.__STOCK_API_URL || 'https://perfume-stock-api.goddessestop.workers.dev/';
 
     const HIDDEN_PRODUCT_IDS = [];
