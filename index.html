@@ -133,14 +133,13 @@
     @media (min-width: 1280px) { #perfumes-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     article.perfume-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; height: 100%; box-shadow: var(--shadow-soft); position: relative; }
     article.perfume-card.is-selected { border-color: var(--accent-gold); box-shadow: 0 12px 32px -8px rgba(184, 145, 70, 0.22); }
-    article.perfume-card.is-out-of-stock { opacity: 0.74; }
-    article.perfume-card.is-out-of-stock .card-image-wrap img { filter: grayscale(50%); }
+    article.perfume-card.is-out-of-stock { border-color: var(--border-subtle); }
+    article.perfume-card.is-out-of-stock .card-image-wrap img { opacity: 0.86; filter: grayscale(18%); }
     .card-image-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; background: #F6F2EA; overflow: hidden; cursor: pointer; }
     .card-image-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .style-code-badge { position: absolute; top: 0.65rem; left: 0.65rem; z-index: 2; background: rgba(24, 21, 18, 0.84); color: #FAF7F2; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; padding: 0.25rem 0.6rem; border-radius: 6px; }
     .ml-badge { position: absolute; top: 0.65rem; right: 0.65rem; z-index: 2; background: var(--accent-gold-dark); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; }
     .selected-qty-pill { position: absolute; bottom: 0.65rem; right: 0.65rem; z-index: 2; background: var(--accent-gold); color: #FFFFFF; font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 9999px; box-shadow: 0 2px 10px rgba(184, 145, 70, 0.4); display: flex; align-items: center; gap: 0.25rem; }
-    .oos-badge { position: absolute; bottom: 0.65rem; left: 0.65rem; z-index: 2; background: rgba(24, 21, 18, 0.78); color: #EAE2D6; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 6px; }
     .card-body { padding: 0.65rem 0.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; }
     @media (min-width: 640px) { .card-body { padding: 0.95rem; gap: 0.75rem; } }
     .card-info { cursor: pointer; }
@@ -149,7 +148,7 @@
     @media (min-width: 640px) { .card-title { font-size: 0.875rem; } }
     .btn-add-card { width: 100%; height: 2.25rem; padding: 0 0.75rem; border-radius: 0.75rem; background: var(--text-primary); color: var(--bg-primary); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .btn-add-card:hover { background: #2E2924; }
-    .btn-out-of-stock { width: 100%; height: 2.25rem; padding: 0 0.75rem; border-radius: 0.75rem; background: var(--bg-secondary); color: var(--text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; border: 1px solid var(--border-subtle); cursor: not-allowed; display: flex; align-items: center; justify-content: center; }
+    .btn-out-of-stock { width: 100%; height: 2.25rem; padding: 0 0.75rem; border-radius: 0.75rem; background: var(--bg-secondary); color: var(--accent-gold-dark); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; border: 1px solid var(--border-subtle); cursor: not-allowed; display: flex; align-items: center; justify-content: center; }
     .card-stepper { width: 100%; height: 2.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; background: var(--bg-primary); border: 1px solid var(--accent-gold); border-radius: 0.75rem; padding: 0.2rem 0.25rem; }
     .stepper-btn-dec { width: 1.7rem; height: 1.7rem; border-radius: 0.5rem; background: #FFFFFF; color: var(--text-primary); font-weight: 700; font-size: 0.875rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .stepper-btn-inc { width: 1.7rem; height: 1.7rem; border-radius: 0.5rem; background: var(--text-primary); color: var(--bg-primary); font-weight: 700; font-size: 0.875rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -209,7 +208,7 @@
     #modal-brand-title { font-size: 1.65rem; font-family: var(--font-serif); font-weight: 600; color: var(--text-primary); margin: 0 0 0.25rem; }
     #modal-custom-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1rem; }
     #modal-filter-by-brand-btn { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: var(--accent-gold-dark); background: none; border: none; padding: 0; cursor: pointer; margin-bottom: 1.5rem; }
-    .modal-oos-notice { margin-bottom: 1rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; text-align: center; }
+    .modal-oos-notice { margin-bottom: 1rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: var(--bg-secondary); border: 1px solid rgba(184, 145, 70, 0.35); color: var(--accent-gold-dark); font-size: 0.78rem; font-weight: 600; text-align: center; }
     .quick-add-box { border-top: 1px solid var(--border-subtle); padding-top: 1rem; margin-bottom: 1rem; }
     .quick-add-label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.5rem; }
     .quick-add-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
@@ -333,7 +332,7 @@
       <div class="empty-icon">#</div>
       <h3 class="empty-title">No matching fragrances found</h3>
       <p class="empty-desc">Try searching another style number (#01–#176) or selecting a different brand.</p>
-      <button type="button" id="empty-reset-btn">Show all 176 styles</button>
+      <button type="button" id="empty-reset-btn">Show all available styles</button>
     </div>
   </main>
 
@@ -377,7 +376,7 @@
           <h3 id="modal-brand-title">Dior</h3>
           <p id="modal-custom-subtitle">Catalog Style #01 · USA Warehouse Fast Delivery</p>
           <button type="button" id="modal-filter-by-brand-btn"><span>View all styles from this brand</span><span>→</span></button>
-          <div id="modal-oos-notice" class="modal-oos-notice hidden">Currently Out of Stock · Unavailable for Selection</div>
+          <div id="modal-oos-notice" class="modal-oos-notice hidden">Restocking Soon · Temporarily Unavailable for Selection</div>
           <div class="quick-add-box">
             <label class="quick-add-label">Quick Add Quantity</label>
             <div class="quick-add-grid">
@@ -470,10 +469,8 @@
     const BATCH_SIZE = 24;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_176_v1';
 
-    // Live inventory feed configuration (Option A)
-    // If direct fetch is blocked by CORS or you want to hide cost/stock details from network inspection,
-    // deploy a Cloudflare Worker proxy and set its URL in STOCK_PROXY_URL below.
-    const STOCK_PROXY_URL = 'https://perfume-stock-api.goddessestop.workers.dev/';
+    // 请填入你刚才部署好的 Cloudflare Worker 网址，例如 'https://perfume-stock-api.xxx.workers.dev'
+    const STOCK_PROXY_URL = '';
     const STOCK_DIRECT_URL = 'https://perfume-stock-query-40656.app.workbuddy.host/inventory.json?sharecode=7BWALPSS4U';
     const STOCK_FETCH_TIMEOUT_MS = 8000;
 
@@ -675,6 +672,11 @@ Gucci Bloom Intense`.split('\n');
       return outOfStockIds.has(id);
     }
 
+    function getInStockCatalog() {
+      if (outOfStockIds.size === 0) return visibleCatalog;
+      return visibleCatalog.filter(item => !outOfStockIds.has(item.id));
+    }
+
     function parseYyxId(modelStr) {
       const normalized = String(modelStr || '').replace(/\s+/g, '').toUpperCase();
       const match = /^YYX-0*(\d+)$/.exec(normalized);
@@ -687,7 +689,6 @@ Gucci Bloom Intense`.split('\n');
       const oos = new Set();
       if (!payload || typeof payload !== 'object') return oos;
 
-      // Support stripped Worker response: { outOfStock: [14, 61, ...] }
       if (Array.isArray(payload.outOfStock)) {
         payload.outOfStock.forEach(v => {
           const num = parseInt(String(v).replace(/[^\d]/g, ''), 10);
@@ -696,7 +697,6 @@ Gucci Bloom Intense`.split('\n');
         return oos;
       }
 
-      // Support direct inventory.json format: { models: [...] }
       if (Array.isArray(payload.models)) {
         payload.models.forEach(m => {
           if (!m || !m.model) return;
@@ -1004,15 +1004,16 @@ Gucci Bloom Intense`.split('\n');
 
     function getBrandCounts() {
       const counts = {};
-      visibleCatalog.forEach(item => { counts[item.brand] = (counts[item.brand] || 0) + 1; });
+      const inStockList = getInStockCatalog();
+      inStockList.forEach(item => { counts[item.brand] = (counts[item.brand] || 0) + 1; });
       const sortedBrands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-      return { counts, sortedBrands };
+      return { counts, sortedBrands, inStockTotal: inStockList.length };
     }
 
     function renderBrandPills() {
-      const { counts, sortedBrands } = getBrandCounts();
+      const { counts, sortedBrands, inStockTotal } = getBrandCounts();
       if (activeBrand !== 'All' && !counts[activeBrand]) { activeBrand = 'All'; }
-      let html = `<button type="button" data-brand="All" class="brand-pill ${activeBrand === 'All' ? 'active' : ''}"><span>All</span><span class="pill-count">${visibleCatalog.length}</span></button>`;
+      let html = `<button type="button" data-brand="All" class="brand-pill ${activeBrand === 'All' ? 'active' : ''}"><span>All</span><span class="pill-count">${inStockTotal}</span></button>`;
       sortedBrands.forEach(brand => {
         const isActive = activeBrand === brand;
         const safeBrand = brand.replace(/"/g, '&quot;');
@@ -1025,11 +1026,18 @@ Gucci Bloom Intense`.split('\n');
 
     function getFilteredCatalog() {
       const q = searchQuery.trim().toLowerCase();
+      const hasSearch = q.length > 0;
       const numericQuery = q.replace(/^#/, '').replace(/^yyx-/, '').replace(/^0+/, '');
       const filtered = visibleCatalog.filter(item => {
-        if (showSelectedOnly && !(selection[item.id] > 0 && !isOutOfStock(item.id))) return false;
+        const oos = isOutOfStock(item.id);
+        if (showSelectedOnly) {
+          if (!(selection[item.id] > 0 && !oos)) return false;
+        } else if (!hasSearch && oos) {
+          // Hide out-of-stock styles during normal browsing and brand filtering
+          return false;
+        }
         if (activeBrand !== 'All' && item.brand !== activeBrand) return false;
-        if (!q) return true;
+        if (!hasSearch) return true;
         const codeLower = item.code.toLowerCase();
         const brandLower = item.brand.toLowerCase();
         const noteLower = (item.note || '').toLowerCase();
@@ -1037,8 +1045,8 @@ Gucci Bloom Intense`.split('\n');
         const padded3 = item.padded3;
         return codeLower.includes(q) || brandLower.includes(q) || noteLower.includes(q) || padded3.includes(q) || (numericQuery && idStr === numericQuery);
       });
-      if (outOfStockIds.size === 0) return filtered;
-      // Push out-of-stock styles to the bottom while keeping original catalog order within each group
+      if (!hasSearch || outOfStockIds.size === 0) return filtered;
+      // In search results, display in-stock styles first and restocking-soon styles at the bottom
       return filtered.sort((a, b) => {
         const aOos = isOutOfStock(a.id) ? 1 : 0;
         const bOos = isOutOfStock(b.id) ? 1 : 0;
@@ -1049,7 +1057,7 @@ Gucci Bloom Intense`.split('\n');
 
     function getCardActionMarkup(id, code, qty) {
       if (isOutOfStock(id)) {
-        return `<button type="button" class="btn-out-of-stock" disabled aria-disabled="true">Out of Stock</button>`;
+        return `<button type="button" class="btn-out-of-stock" disabled aria-disabled="true">Restocking Soon</button>`;
       }
       if (qty === 0) {
         return `<button type="button" data-action="add" data-id="${id}" class="btn-add-card"><span>Add to Selection</span></button>`;
@@ -1063,7 +1071,7 @@ Gucci Bloom Intense`.split('\n');
       const isSelected = qty > 0;
       const primaryUrl = getCandidateUrls(item.id, false)[0];
       const isEager = globalIndex < 8;
-      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${oos ? 'is-out-of-stock' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="ml-badge">${item.volume}</span><span class="oos-badge ${oos ? '' : 'hidden'}">Out of Stock</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${item.code} ${item.brand}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${item.brand.toUpperCase()}</div><div class="card-title">${item.note || `${item.brand} ${item.code}`}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item.id, item.code, qty)}</div></div></article>`;
+      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${oos ? 'is-out-of-stock' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="ml-badge">${item.volume}</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${item.code} ${item.brand}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${item.brand.toUpperCase()}</div><div class="card-title">${item.note || `${item.brand} ${item.code}`}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item.id, item.code, qty)}</div></div></article>`;
     }
 
     function appendNextBatch() {
@@ -1077,12 +1085,16 @@ Gucci Bloom Intense`.split('\n');
     function renderCatalogGrid() {
       currentFilteredList = getFilteredCatalog();
       renderedCount = 0;
-      stylesCountBadge.textContent = `${currentFilteredList.length} / ${visibleCatalog.length} styles`;
+      const inStockTotal = getInStockCatalog().length;
+      const hasSearch = searchQuery.trim().length > 0;
+      stylesCountBadge.textContent = hasSearch
+        ? `${currentFilteredList.length} ${currentFilteredList.length === 1 ? 'result' : 'results'}`
+        : `${currentFilteredList.length} / ${inStockTotal} styles`;
       const emptyResetBtn = document.getElementById('empty-reset-btn');
-      if (emptyResetBtn) { emptyResetBtn.textContent = `Show all ${visibleCatalog.length} styles`; }
+      if (emptyResetBtn) { emptyResetBtn.textContent = `Show all ${inStockTotal} available styles`; }
       const filterParts = [];
       if (activeBrand !== 'All') filterParts.push(activeBrand);
-      if (searchQuery.trim()) filterParts.push(`"${searchQuery.trim()}"`);
+      if (hasSearch) filterParts.push(`"${searchQuery.trim()}"`);
       if (showSelectedOnly) filterParts.push('Selected only');
       if (filterParts.length === 0) {
         collectionLabel.textContent = 'The complete collection';
@@ -1111,8 +1123,6 @@ Gucci Bloom Intense`.split('\n');
       const isSelected = qty > 0;
       card.classList.toggle('is-selected', isSelected);
       card.classList.toggle('is-out-of-stock', oos);
-      const oosBadge = card.querySelector('.oos-badge');
-      if (oosBadge) { oosBadge.classList.toggle('hidden', !oos); }
       const pill = card.querySelector(`[data-card-pill="${id}"]`);
       if (pill) { pill.textContent = `✓ ${qty}`; pill.classList.toggle('hidden', !isSelected); }
       const actionWrap = card.querySelector(`[data-card-action-wrap="${id}"]`);
@@ -1195,11 +1205,13 @@ Gucci Bloom Intense`.split('\n');
     }
 
     function getModalNavList() {
-      const list = currentFilteredList.length > 0 ? currentFilteredList : visibleCatalog;
+      const inStockList = getInStockCatalog();
+      const list = currentFilteredList.length > 0 ? currentFilteredList : inStockList;
       const idx = list.findIndex(item => item.id === currentModalProductId);
       if (idx === -1) {
-        const fallbackIdx = visibleCatalog.findIndex(item => item.id === currentModalProductId);
-        return { list: visibleCatalog, idx: fallbackIdx === -1 ? 0 : fallbackIdx };
+        const fallbackList = visibleCatalog;
+        const fallbackIdx = fallbackList.findIndex(item => item.id === currentModalProductId);
+        return { list: fallbackList, idx: fallbackIdx === -1 ? 0 : fallbackIdx };
       }
       return { list, idx };
     }
@@ -1227,11 +1239,12 @@ Gucci Bloom Intense`.split('\n');
       currentModalProductId = numericId;
       const item = catalog[numericId - 1];
       const { list, idx } = getModalNavList();
+      const inStockTotal = getInStockCatalog().length;
       modalImageZoomWrap.classList.remove('zoomed');
       modalCodeBadge.textContent = item.code;
-      modalPositionIndicator.textContent = (list.length < visibleCatalog.length || HIDDEN_SET.size > 0)
+      modalPositionIndicator.textContent = (list.length !== inStockTotal || searchQuery.trim().length > 0 || HIDDEN_SET.size > 0)
         ? `Style ${item.code} (${idx + 1} of ${list.length})`
-        : `Style ${item.code} of ${visibleCatalog.length}`;
+        : `Style ${item.code} of ${inStockTotal}`;
       const showNavBtns = list.length > 1;
       modalPrevBtn.classList.toggle('hidden', !showNavBtns);
       modalNextBtn.classList.toggle('hidden', !showNavBtns);
@@ -1311,9 +1324,10 @@ Gucci Bloom Intense`.split('\n');
         });
         if (removedCount > 0) {
           saveSelection();
-          showToast(`Removed ${removedCount} out-of-stock ${removedCount === 1 ? 'style' : 'styles'} from your selection`);
+          showToast(`Removed ${removedCount} restocking ${removedCount === 1 ? 'style' : 'styles'} from your selection`);
         }
         if (changed || removedCount > 0) {
+          renderBrandPills();
           renderCatalogGrid();
           updateSelectionSummaryUI();
           if (detailsDialog.open) {
@@ -1321,7 +1335,6 @@ Gucci Bloom Intense`.split('\n');
           }
         }
       } catch (err) {
-        // Fallback silently so the catalog remains usable if the stock host is unreachable or blocks CORS
         console.warn('[Catalog] Live stock sync skipped:', err && err.message ? err.message : err);
       } finally {
         if (timer) clearTimeout(timer);
@@ -1518,8 +1531,22 @@ Gucci Bloom Intense`.split('\n');
     document.getElementById('modal-filter-by-brand-btn').addEventListener('click', () => {
       const item = catalog[currentModalProductId - 1];
       if (!item) return;
-      activeBrand = item.brand;
       detailsDialog.close();
+      const hasInStockInBrand = getInStockCatalog().some(x => x.brand === item.brand);
+      if (!hasInStockInBrand) {
+        searchQuery = item.brand;
+        searchInput.value = item.brand;
+        clearSearchBtn.classList.remove('hidden');
+        activeBrand = 'All';
+        renderBrandPills();
+        renderCatalogGrid();
+        showToast(`All ${item.brand} styles are currently restocking soon`);
+        return;
+      }
+      activeBrand = item.brand;
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
       renderBrandPills();
       renderCatalogGrid();
     });
