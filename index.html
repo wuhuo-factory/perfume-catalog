@@ -24,7 +24,7 @@
       history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
-    window.__STOCK_API_URL = 'https://perfume-stock-api.goddessestop.workers.dev/';
+    window.__STOCK_API_URL = './stock.json';
     window.__STOCK_PREFETCH = (function () {
       if (typeof fetch !== 'function') return Promise.resolve(null);
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -489,7 +489,7 @@
     const OOS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
     const INITIAL_STOCK_WAIT_MS = 450;
     const IMG_STALL_THRESHOLD_MS = 6000;
-    const STOCK_API_URL = window.__STOCK_API_URL || 'https://perfume-stock-api.goddessestop.workers.dev/';
+    const STOCK_API_URL = window.__STOCK_API_URL || './stock.json';
 
     const HIDDEN_PRODUCT_IDS = [];
     const HIDDEN_SET = new Set(
