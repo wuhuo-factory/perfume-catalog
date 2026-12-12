@@ -12,52 +12,26 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests openpyxl pillow
+
       - name: Fetch and build stock.json
         env:
-          STOCK_UPSTREAM_URL: ${{ secrets.STOCK_UPSTREAM_URL }}
-        run: |
-          node -e '
-            (async () => {
-              const base = process.env.STOCK_UPSTREAM_URL;
-              if (!base) throw new Error("Missing STOCK_UPSTREAM_URL");
-              const sep = base.includes("?") ? "&" : "?";
-              const res = await fetch(base + sep + "t=" + Date.now());
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              const data = await res.json();
-              const availById = new Map();
-              for (const m of data.models || []) {
-                const match = /^YYX-?0*(\d+)$/i.exec(String(m.model || "").replace(/\s+/g, ""));
-                if (!match) continue;
-                const id = Number(match[1]);
-                if (id < 1 || id > 176) continue;
-                let avail = 0;
-                if (m.warehouses && typeof m.warehouses === "object" && Object.keys(m.warehouses).length > 0) {
-                  for (const v of Object.values(m.warehouses)) {
-                    const n = Number(v);
-                    if (Number.isFinite(n) && n > 0) avail += n;
-                  }
-                } else {
-                  const t = Number(m.total);
-                  if (Number.isFinite(t) && t > 0) avail = t;
-                }
-                availById.set(id, (availById.get(id) || 0) + avail);
-              }
-              const outOfStock = [];
-              for (const [id, avail] of availById.entries()) {
-                if (avail <= 0) outOfStock.push(id);
-              }
-              outOfStock.sort((a, b) => a - b);
-              const fs = require("fs");
-              const nextBody = JSON.stringify({ outOfStock, updatedAt: data.fetched_at || null }) + "\n";
-              const prevBody = fs.existsSync("stock.json") ? fs.readFileSync("stock.json", "utf8") : "";
-              if (prevBody !== nextBody) fs.writeFileSync("stock.json", nextBody);
-            })();
-          '
+          TENCENT_COOKIE: ${{ secrets.TENCENT_COOKIE }}
+        run: python sync_catalog.py
+
       - name: Commit stock.json if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add stock.json
-          git diff --cached --quiet || git commit -m "chore: sync stock status"
+          git diff --cached --quiet || git commit -m "chore: sync live stock (376 SKUs)"
           git push
