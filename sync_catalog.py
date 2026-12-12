@@ -30,7 +30,10 @@ QUERY_PROGRESS_URL = "https://docs.qq.com/v1/export/query_progress"
 REFERER_URL = "https://docs.qq.com/sheet/DZnB3U0VaQmRUbGds?tab=3hhj32&_t=1796975819389&nlc=1"
 EXPORT_PAYLOAD = "exportType=0&switches=%7B%22embedFonts%22%3Afalse%7D&exportSource=client&docId=300000000%24fpwSEZBdTlgl&version=2"
 
-TENCENT_COOKIE = os.environ.get("TENCENT_COOKIE", "").strip()
+_raw_cookie = os.environ.get("TENCENT_COOKIE", "")
+TENCENT_COOKIE = "".join(
+    line.strip().strip('"').strip("'") for line in _raw_cookie.splitlines()
+).replace("\r", "").replace("\n", "").strip()
 
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ"]
 LOCAL_XLSX_PATH = "收购阿里共享表格.xlsx"
