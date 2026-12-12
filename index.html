@@ -512,7 +512,6 @@
     let renderedCount = 0;
 
     // Live inventory state synced from stock.json
-    // Example keys: { "YYX-01": 0, "YYX-02": 173, "L-001": 85, "L-004": 0 }
     let liveStockMap = {};
     let stockLoaded = false;
 
@@ -1205,15 +1204,21 @@ Gucci Bloom Intense`.split('\n');
       return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="ml-badge">${item.volume}</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${item.code} ${item.brand}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${item.brand.toUpperCase()}</div><div class="card-title">${item.note || `${item.brand} ${item.code}`}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
     }
 
-    function appendNextBatch() {
-      if (renderedCount >= currentFilteredList.length) return;
-      const nextSlice = currentFilteredList.slice(renderedCount, renderedCount + BATCH_SIZE);
-      const startIdx = renderedCount;
-      renderedCount += nextSlice.length;
-      perfumesGrid.insertAdjacentHTML('beforeend', nextSlice.map((item, i) => buildCardHtml(item, startIdx + i)).join(''));
+    function fillViewportBatches(minTargetCount = 0) {
+      while (renderedCount < currentFilteredList.length) {
+        const sentinelTop = loadMoreSentinel.getBoundingClientRect().top;
+        if (renderedCount >= minTargetCount && sentinelTop > window.innerHeight + 1200) {
+          break;
+        }
+        const nextSlice = currentFilteredList.slice(renderedCount, renderedCount + BATCH_SIZE);
+        const startIdx = renderedCount;
+        renderedCount += nextSlice.length;
+        perfumesGrid.insertAdjacentHTML('beforeend', nextSlice.map((item, i) => buildCardHtml(item, startIdx + i)).join(''));
+      }
     }
 
-    function renderCatalogGrid() {
+    function renderCatalogGrid(preserveCount = false) {
+      const prevRenderedCount = preserveCount ? renderedCount : 0;
       currentFilteredList = getFilteredCatalog();
       renderedCount = 0;
       stylesCountBadge.textContent = `${currentFilteredList.length} / ${visibleCatalog.length} styles`;
@@ -1238,7 +1243,7 @@ Gucci Bloom Intense`.split('\n');
       }
       emptyFilterState.classList.add('hidden');
       perfumesGrid.innerHTML = '';
-      appendNextBatch();
+      fillViewportBatches(prevRenderedCount);
     }
 
     function updateSingleCardDOM(id) {
@@ -1439,8 +1444,17 @@ Gucci Bloom Intense`.split('\n');
           }
         });
 
+        const prevLoaded = stockLoaded;
+        const prevKeys = Object.keys(liveStockMap);
+        const nextKeys = Object.keys(normalizedMap);
+        const stockChanged = !prevLoaded ||
+          prevKeys.length !== nextKeys.length ||
+          nextKeys.some(k => liveStockMap[k] !== normalizedMap[k]);
+
         liveStockMap = normalizedMap;
         stockLoaded = true;
+
+        if (!stockChanged) return;
 
         // Remove any previously selected items that just hit 0 stock
         let removedAny = false;
@@ -1457,7 +1471,7 @@ Gucci Bloom Intense`.split('\n');
           showToast('Out-of-stock styles were updated to Restocking');
         }
 
-        renderCatalogGrid();
+        renderCatalogGrid(prevLoaded);
         updateSelectionSummaryUI();
 
         if (detailsDialog.open) {
@@ -1471,14 +1485,20 @@ Gucci Bloom Intense`.split('\n');
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
-        if (entries.some(e => e.isIntersecting)) appendNextBatch();
+        if (entries.some(e => e.isIntersecting)) fillViewportBatches();
       }, { rootMargin: '1200px' });
       io.observe(loadMoreSentinel);
-    } else {
-      window.addEventListener('scroll', () => {
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1400) appendNextBatch();
-      }, { passive: true });
     }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        fillViewportBatches();
+      });
+    }, { passive: true });
 
     brandPillsContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-brand]');
@@ -1727,11 +1747,17 @@ Gucci Bloom Intense`.split('\n');
     window.addEventListener('beforeunload', () => { window.scrollTo(0, 0); });
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) window.scrollTo(0, 0);
-      setTimeout(recoverStalledImages, 150);
+      setTimeout(() => {
+        recoverStalledImages();
+        fillViewportBatches();
+      }, 150);
     });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        setTimeout(recoverStalledImages, 150);
+        setTimeout(() => {
+          recoverStalledImages();
+          fillViewportBatches();
+        }, 150);
         fetchLiveStock();
       }
     });
