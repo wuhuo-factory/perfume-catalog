@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>WuHuo Factory · Perfume Catalog</title>
-  <meta name="description" content="Explore 376 designer & niche fragrances from WuHuo Factory. USA warehouse, 2–5 business day delivery. Choose styles, set quantities, and send your selection for a quote." />
+  <meta name="description" content="Explore 230 designer & niche fragrances from WuHuo Factory. USA warehouse, 2–5 business day delivery. Choose styles, set quantities, and send your selection for a quote." />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wuhuo-factory.github.io/perfume-catalog/" />
   <meta property="og:title" content="WuHuo Factory · Perfume Catalog (#01–#176 & L-001–L-200)" />
-  <meta property="og:description" content="Explore 376 fragrances · USA warehouse, 2–5 business day delivery! Choose your styles, set quantities, and send your selection for a quote." />
+  <meta property="og:description" content="Explore 230 fragrances · USA warehouse, 2–5 business day delivery! Choose your styles, set quantities, and send your selection for a quote." />
   <meta property="og:image" content="https://wsrv.nl/?url=https%3A%2F%2Fwuhuo-factory.github.io%2Fperfume-catalog%2Fimages%2F1%25E6%25AD%25A3.webp&w=800&output=jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -287,7 +287,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span aria-live="polite" id="styles-count-badge">376 / 376 styles</span>
+        <span aria-live="polite" id="styles-count-badge">230 / 230 styles</span>
         <button type="button" id="open-selection-btn" aria-label="Open My Selection">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -310,7 +310,7 @@
           <span class="hero-trust-sep">|</span>
           <span class="hero-trust-highlight">2–5 Business Day Delivery</span>
           <span class="hero-trust-sep hero-trust-sep-last">|</span>
-          <span class="hero-trust-full" id="hero-styles-count">370+ Styles Ready</span>
+          <span class="hero-trust-full" id="hero-styles-count">230 Styles Ready</span>
         </div>
       </div>
     </section>
@@ -378,7 +378,7 @@
       <div class="details-info">
         <div>
           <div class="details-top-row">
-            <span id="modal-position-indicator">Style #01 of 376</span>
+            <span id="modal-position-indicator">Style #01 (1 of 230)</span>
             <button type="button" id="close-details-btn" class="modal-close-btn" aria-label="Close details">×</button>
           </div>
           <div class="details-eyebrow">Brand House</div>
@@ -476,14 +476,30 @@
     const ZERO_PAD2_IDS = new Set([6]);
     const DIRECT_STYLES_COUNT = 176;
     const LAO_LUO_STYLES_COUNT = 200;
-    const TOTAL_STYLES = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT; // 376 total styles
+    const TOTAL_STYLES = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT; // 376 internal slots (#01-#176 + L-001..L-200)
     const BATCH_SIZE = 24;
     const STOCK_JSON_URL = './stock.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_376_v1';
     const LEGACY_STORAGE_KEY = 'wuhuo_perfume_selection_176_v1';
 
+    // 54 verified unique non-duplicate Lao Luo warehouse styles (jump IDs preserved)
+    const KEPT_LAOLUO_NUMS = new Set([
+      1, 4, 11, 22, 30, 49, 52, 64, 65, 81, 85,
+      110, 111, 112, 115, 117, 118, 127, 129, 143, 145,
+      149, 150, 151, 152, 154, 158, 159, 160, 161, 164,
+      166, 167, 168, 169, 170, 175, 176, 180, 181, 182,
+      183, 184, 185, 186, 188, 189, 190, 191, 193, 195,
+      196, 199, 200
+    ]);
+
     const HIDDEN_PRODUCT_IDS = [];
+    for (let j = 1; j <= LAO_LUO_STYLES_COUNT; j++) {
+      if (!KEPT_LAOLUO_NUMS.has(j)) {
+        HIDDEN_PRODUCT_IDS.push(DIRECT_STYLES_COUNT + j);
+      }
+    }
+
     const HIDDEN_SET = new Set(
       HIDDEN_PRODUCT_IDS
         .map(v => parseInt(String(v).replace(/[^\d]/g, ''), 10))
@@ -496,7 +512,7 @@
     let renderedCount = 0;
 
     // Live inventory state synced from stock.json
-    // Example keys: { "YYX-01": 0, "YYX-02": 173, "L-001": 85, "L-002": 0 }
+    // Example keys: { "YYX-01": 0, "YYX-02": 173, "L-001": 85, "L-004": 0 }
     let liveStockMap = {};
     let stockLoaded = false;
 
@@ -679,9 +695,63 @@ Carolina Herrera La Bomba
 Gucci Guilty Pour Femme
 Gucci Bloom Intense`.split('\n');
 
-    // Optional metadata overrides for Lao Luo Warehouse L-001 to L-200
-    // Format: { "L-001": { brand: "Dior", name: "Dior Sauvage EDP", volume: "100ML" }, ... }
-    const LAO_LUO_METADATA_OVERRIDES = {};
+    // Verified metadata overrides for the 54 unique Lao Luo Warehouse styles (L-001 to L-200)
+    const LAO_LUO_METADATA_OVERRIDES = {
+      'L-001': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl', volume: '80ML' },
+      'L-004': { brand: 'Chanel', name: 'Chanel Coco Mademoiselle Eau de Parfum Intense', volume: '100ML' },
+      'L-011': { brand: 'Maison Francis Kurkdjian', name: 'MFK Baccarat Rouge 540 Extrait de Parfum', volume: '70ML' },
+      'L-022': { brand: 'Louis Vuitton', name: 'Louis Vuitton Météore', volume: '100ML' },
+      'L-030': { brand: 'Carolina Herrera', name: 'Carolina Herrera Very Good Girl', volume: '80ML' },
+      'L-049': { brand: 'Dior', name: 'Dior Miss Dior Blooming Bouquet', volume: '100ML' },
+      'L-052': { brand: 'Chanel', name: 'Chanel Chance Eau Tendre EDP', volume: '100ML' },
+      'L-064': { brand: 'Paco Rabanne', name: 'Paco Rabanne Invictus Victory Eau de Parfum Extrême', volume: '100ML' },
+      'L-065': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier Le Beau Le Parfum', volume: '125ML' },
+      'L-081': { brand: 'Parfums de Marly', name: 'Parfums de Marly Valaya Exclusif', volume: '75ML' },
+      'L-085': { brand: 'Dior', name: 'Dior Homme Intense', volume: '100ML' },
+      'L-110': { brand: 'Armani', name: 'Armani Acqua di Giò Mini Gift Box', volume: '4x30ML' },
+      'L-111': { brand: 'Versace', name: 'Versace Mini Gift Box', volume: 'SET' },
+      'L-112': { brand: 'Valentino', name: 'Valentino Mini Gift Box', volume: 'SET' },
+      'L-115': { brand: 'Le Labo', name: 'Le Labo Mini Gift Box', volume: '4x30ML' },
+      'L-117': { brand: 'Bond No. 9', name: 'Bond No. 9 New York Nights', volume: '100ML' },
+      'L-118': { brand: 'Bond No. 9', name: 'Bond No. 9 Madison Avenue', volume: '100ML' },
+      'L-127': { brand: 'Prada', name: 'Prada Paradigme', volume: '100ML' },
+      'L-129': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl Sparkling Ice', volume: '80ML' },
+      'L-143': { brand: 'Viktor & Rolf', name: 'Viktor & Rolf Spicebomb', volume: '90ML' },
+      'L-145': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl Blush Tweed Talk', volume: '80ML' },
+      'L-149': { brand: 'Byredo', name: 'Byredo Mojave Ghost', volume: '100ML' },
+      'L-150': { brand: 'Armani', name: 'Armani My Way Intense', volume: '90ML' },
+      'L-151': { brand: "Penhaligon's", name: "Penhaligon's The Tragedy of Lord George", volume: '75ML' },
+      'L-152': { brand: 'Creed', name: 'Creed Aventus For Her', volume: '100ML' },
+      'L-154': { brand: 'Dior', name: 'Dior Miss Dior Essence', volume: '100ML' },
+      'L-158': { brand: 'Paco Rabanne', name: 'Paco Rabanne Fame In Love Parfum Elixir', volume: '80ML' },
+      'L-159': { brand: 'Moschino', name: 'Moschino Toy 2 Pearl', volume: '100ML' },
+      'L-160': { brand: 'Moschino', name: 'Moschino Toy Boy', volume: '100ML' },
+      'L-161': { brand: 'Marc Jacobs', name: 'Marc Jacobs Decadence', volume: '100ML' },
+      'L-164': { brand: 'Prada', name: 'Prada Paradoxe Virtual Flower', volume: '90ML' },
+      'L-166': { brand: 'Versace', name: 'Versace Pour Homme Dylan Blue', volume: '100ML' },
+      'L-167': { brand: 'Dior', name: "Dior J'adore L'Or Essence de Parfum", volume: '100ML' },
+      'L-168': { brand: 'Paco Rabanne', name: 'Paco Rabanne Million Gold For Her', volume: '80ML' },
+      'L-169': { brand: 'Bond No. 9', name: 'Bond No. 9 Gold Street', volume: '100ML' },
+      'L-170': { brand: 'Viktor & Rolf', name: 'Viktor & Rolf Flowerbomb', volume: '100ML' },
+      'L-175': { brand: 'Armani', name: 'Armani Privé Thé Yulong', volume: '100ML' },
+      'L-176': { brand: 'Chanel', name: 'Chanel 1957', volume: '75ML' },
+      'L-180': { brand: 'Paco Rabanne', name: 'Paco Rabanne Phantom In Red Parfum Elixir', volume: '100ML' },
+      'L-181': { brand: 'Stéphane Humbert Lucas', name: 'Stéphane Humbert Lucas God of Fire', volume: '50ML' },
+      'L-182': { brand: 'Burberry', name: 'Burberry Her Elixir de Parfum', volume: '100ML' },
+      'L-183': { brand: 'Valentino', name: 'Valentino Uomo Intense', volume: '100ML' },
+      'L-184': { brand: 'Hermes', name: 'Hermès Un Jardin Sur Le Nil', volume: '100ML' },
+      'L-185': { brand: 'Bond No. 9', name: 'Bond No. 9 The Scent of Peace', volume: '100ML' },
+      'L-186': { brand: 'Burberry', name: 'Burberry Goddess', volume: '100ML' },
+      'L-188': { brand: 'Dolce & Gabbana', name: 'Dolce & Gabbana Your Devotion', volume: '100ML' },
+      'L-189': { brand: 'Jimmy Choo', name: 'Jimmy Choo I Want Choo', volume: '100ML' },
+      'L-190': { brand: 'Jimmy Choo', name: 'Jimmy Choo I Want Choo Forever', volume: '100ML' },
+      'L-191': { brand: 'Mugler', name: 'Mugler Angel', volume: '100ML' },
+      'L-193': { brand: 'Armani', name: 'Emporio Armani Power Of You', volume: '100ML' },
+      'L-195': { brand: 'Maison Margiela', name: 'Maison Margiela Replica Lazy Sunday Morning', volume: '100ML' },
+      'L-196': { brand: 'Ariana Grande', name: 'Ariana Grande Cloud', volume: '100ML' },
+      'L-199': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier Le Beau Paradise Garden', volume: '125ML' },
+      'L-200': { brand: 'Xerjoff', name: 'Xerjoff Naxos', volume: '100ML' }
+    };
 
     const VERIFIED_VOLUMES = { 1: '100ML', 2: '100ML', 3: '100ML', 4: '100ML', 5: '70ML', 6: '100ML', 7: '90ML', 8: '90ML', 9: '100ML', 14: '100ML', 61: '100ML', 171: '100ML' };
 
@@ -829,7 +899,7 @@ Gucci Bloom Intense`.split('\n');
         });
       }
 
-      // 2. Build Lao Luo Warehouse catalog (L-001 - L-200)
+      // 2. Build Lao Luo Warehouse catalog (L-001 - L-200; duplicates filtered via HIDDEN_SET)
       for (let j = 1; j <= LAO_LUO_STYLES_COUNT; j++) {
         const id = DIRECT_STYLES_COUNT + j;
         const code = formatStyleCode(id); // L-001 .. L-200
@@ -1293,9 +1363,9 @@ Gucci Bloom Intense`.split('\n');
       const { list, idx } = getModalNavList();
       modalImageZoomWrap.classList.remove('zoomed');
       modalCodeBadge.textContent = item.code;
-      modalPositionIndicator.textContent = (list.length < visibleCatalog.length || HIDDEN_SET.size > 0)
+      modalPositionIndicator.textContent = list.length < visibleCatalog.length
         ? `Style ${item.code} (${idx + 1} of ${list.length})`
-        : `Style ${item.code} of ${visibleCatalog.length}`;
+        : `Style ${item.code} (${idx + 1} of ${visibleCatalog.length})`;
       const showNavBtns = list.length > 1;
       modalPrevBtn.classList.toggle('hidden', !showNavBtns);
       modalNextBtn.classList.toggle('hidden', !showNavBtns);
