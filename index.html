@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>WUHUO FACTORY · FRAGRANCE WHOLESALE CATALOG</title>
-  <meta name="description" content="Explore 230 designer & niche fragrances from WUHUO FACTORY. US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
+  <meta name="description" content="Explore 361 designer & niche fragrances from WUHUO FACTORY. US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wuhuo-factory.github.io/perfume-catalog/" />
   <meta property="og:title" content="WUHUO FACTORY · FRAGRANCE WHOLESALE CATALOG" />
-  <meta property="og:description" content="Explore 230 fragrances · US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
+  <meta property="og:description" content="Explore 361 fragrances · US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
   <meta property="og:image" content="https://wsrv.nl/?url=https%3A%2F%2Fwuhuo-factory.github.io%2Fperfume-catalog%2Fimages%2F1%25E6%25AD%25A3.webp&w=800&output=jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -256,12 +256,12 @@
           <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
           </svg>
-          <input type="search" id="catalog-search" placeholder="Search #01–#176, L-001–L-200, A20, B203, or brand..." aria-label="Search perfumes by style number or brand" />
+          <input type="search" id="catalog-search" placeholder="Search #01–#176, L-001–L-200, A3, B203, or brand..." aria-label="Search perfumes by style number or brand" />
           <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden">×</button>
         </div>
       </div>
       <div class="header-actions">
-        <span aria-live="polite" id="styles-count-badge">230 / 230 styles</span>
+        <span aria-live="polite" id="styles-count-badge">361 / 361 styles</span>
         <button type="button" id="open-selection-btn" aria-label="Open My Selection">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -280,7 +280,7 @@
         <span class="hero-trust-sep">|</span>
         <span class="hero-trust-highlight">2–5 Business Day Delivery</span>
         <span class="hero-trust-sep hero-trust-sep-last">|</span>
-        <span class="hero-trust-full" id="hero-styles-count">230 Styles Ready</span>
+        <span class="hero-trust-full" id="hero-styles-count">361 Styles Ready</span>
       </div>
       <h1 class="hero-title">LIVE INVENTORY · SAME-DAY SHIPPING</h1>
       <p class="hero-desc">Select styles &amp; quantities, then copy your list for wholesale pricing</p>
@@ -313,7 +313,7 @@
     <div id="empty-filter-state" class="hidden">
       <div class="empty-icon">#</div>
       <h3 class="empty-title">No matching fragrances found</h3>
-      <p class="empty-desc">Try searching another style number (#01–#176, L-001–L-200, A20, B203) or selecting a different brand.</p>
+      <p class="empty-desc">Try searching another style number (#01–#176, L-001–L-200, A3, B203) or selecting a different brand.</p>
       <button type="button" id="empty-reset-btn">Show all styles</button>
     </div>
   </main>
@@ -470,11 +470,17 @@
       135, 137, 139, 140, 155, 157, 163, 165, 174, 179
     ]);
 
-    // 95 deduplicated A & B warehouse styles from 361style
-    const EXTRA_361_AB_RAW = `A20~Armani~Acqua di Giò Profondo~100ML
+    // Newly added A-series codes hosted directly in perfume-catalog/images/
+    const NEW_LOCAL_AB_CODES = new Set(['A3', 'A35', 'A65', 'A209', 'A212', 'A222']);
+
+    // 101 deduplicated A & B warehouse styles
+    const EXTRA_361_AB_RAW = `A3~John Varvatos~Dark Rebel Rider~125ML
+A20~Armani~Acqua di Giò Profondo~100ML
 A25~Parfums de Marly~Perseus~125ML
 A28~Versace~Eros EDP~100ML
+A35~Penhaligon's~The Blazing Mr Sam~75ML
 A51~Prada~Luna Rossa Ocean Le Parfum~100ML
+A65~Dior~Oud Ispahan~100ML
 A77~Dior~Sauvage Parfum~100ML
 A91~Louis Vuitton~On The Beach~100ML
 A94~Carolina Herrera~Good Girl Blush Elixir~80ML
@@ -525,12 +531,15 @@ A201~Tom Ford~Soleil Blanc~100ML
 A204~Versace~Dylan Purple~100ML
 A205~Versace~Dylan Turquoise EDT~100ML
 A206~Versace~Pour Homme EDT~50ML
+A209~Burberry~Goddess Intense~100ML
 A210~Bvlgari~Omnia Amethyste EDT~100ML
+A212~Gucci~Flora Gorgeous Gardenia Intense~100ML
 A213~Maison Margiela~Replica Jazz Club EDT~100ML
 A217~Burberry~Hero EDT~100ML
 A218~Chanel~Paris - Paris~125ML
 A219~Tom Ford~Costa Azzurra Parfum~100ML
 A221~Creed~Royal Mayfair~100ML
+A222~Penhaligon's~The Inimitable William Penhaligon~75ML
 A223~Maison Francis Kurkdjian~724 EDP~70ML
 A224~Dolce & Gabbana~The One For Men EDP~100ML
 A225~Versace~Eau Fraîche Extrême Pour Homme~100ML
@@ -564,8 +573,8 @@ B204~Chanel~6 in 1 Gift Set~4×30ML + 2×10ML
 B205~Chanel~Mini Perfume Set~5×7.5ML
 B208~Yves Saint Laurent~4 in 1 Gift Set~4×30ML
 B211~Louis Vuitton~Attrape-Rêves~100ML`.trim().split('\n');
-
-    const TOTAL_STYLES = BASE_SLOTS_COUNT + EXTRA_361_AB_RAW.length; // 471 slots -> 355 visible styles
+    
+const TOTAL_STYLES = BASE_SLOTS_COUNT + EXTRA_361_AB_RAW.length; // 477 slots -> 361 visible styles
 
     const HIDDEN_PRODUCT_IDS = [];
     for (let j = 1; j <= LAO_LUO_STYLES_COUNT; j++) {
@@ -910,9 +919,9 @@ Gucci Bloom Intense`.split('\n');
       'B204': '6 in 1 Gift Set (4×30ML + 2×10ML)',
       'B205': 'Mini Perfume Set (5×7.5ML)',
       'B208': '4 in 1 Gift Set (4×30ML)'
-    };
+    };    
 
-    function escapeHtml(str) {
+   function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1042,6 +1051,7 @@ Gucci Bloom Intense`.split('\n');
         brand === 'ralph lauren' ||
         brand === 'hugo boss' ||
         brand === 'givenchy' ||
+        brand === 'john varvatos' ||
         brand === "penhaligon's" ||
         brand === 'maison margiela' ||
         brand === 'hermes' ||
@@ -1109,14 +1119,25 @@ Gucci Bloom Intense`.split('\n');
     function getCandidateUrls(id, highRes = false) {
       const item = catalog[id - 1];
 
-      // 1. Extra 361style A & B items -> hosted in perfume-catalog-361style/images/
+      // 1. Extra A & B items -> local repo images/ or perfume-catalog-361style/images/
       if (item && item.warehouse === 'extra361') {
         const c = item.code;
-        const primaryOrigin = `${STYLE361_IMAGE_ORIGIN}${c}.webp`;
+        const repoOrigin = `${REPO_IMAGE_ORIGIN}${c}.webp`;
+        const style361Origin = `${STYLE361_IMAGE_ORIGIN}${c}.webp`;
+        if (NEW_LOCAL_AB_CODES.has(c)) {
+          return Array.from(new Set([
+            makeWsrvUrl(repoOrigin, highRes),
+            `./images/${c}.webp`,
+            repoOrigin,
+            makeWsrvUrl(style361Origin, highRes),
+            style361Origin
+          ]));
+        }
         return Array.from(new Set([
-          makeWsrvUrl(primaryOrigin, highRes),
-          primaryOrigin,
+          makeWsrvUrl(style361Origin, highRes),
+          style361Origin,
           `./images/${c}.webp`,
+          repoOrigin,
           `${STYLE361_IMAGE_ORIGIN}new-${c}.webp`,
           `${STYLE361_IMAGE_ORIGIN}${c}${FILE_SUFFIX_ENC}`
         ]));
@@ -1259,7 +1280,7 @@ Gucci Bloom Intense`.split('\n');
         items.push(item);
       }
 
-      // 3. Append 95 deduplicated A & B styles from 361style
+      // 3. Append 101 deduplicated A & B styles
       EXTRA_361_AB_RAW.forEach((line, idx) => {
         const parts = line.split('~');
         const code = parts[0];
@@ -1286,7 +1307,7 @@ Gucci Bloom Intense`.split('\n');
       visibleCatalog = catalog.filter(item => !HIDDEN_SET.has(item.id));
     }
 
-    // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
+   // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
     function isProductRestocking(itemOrId) {
       if (!stockLoaded) return false;
       const item = typeof itemOrId === 'object' ? itemOrId : catalog[itemOrId - 1];
@@ -1337,6 +1358,7 @@ Gucci Bloom Intense`.split('\n');
       const inStockCount = visibleCatalog.filter(item => !isProductRestocking(item)).length;
       heroStylesCount.textContent = `${inStockCount} ${inStockCount === 1 ? 'Style' : 'Styles'} Ready`;
     }
+
     const collectionLabel = document.getElementById('collection-label');
     const resetFiltersInlineBtn = document.getElementById('reset-filters-inline-btn');
     const emptyFilterState = document.getElementById('empty-filter-state');
@@ -1418,7 +1440,7 @@ Gucci Bloom Intense`.split('\n');
       ids.forEach(id => {
         const item = catalog[id - 1];
         const qty = selection[id];
-        const exportCode = item.stockKey; // YYX-01..YYX-176 or L-001..L-200
+        const exportCode = item.stockKey; // YYX-01..YYX-176, L-001..L-200, or A/B codes
         const quoteLabel = DISPLAY_TITLE_OVERRIDES[item.code]
           ? `${item.brand} ${item.displayTitle}`
           : (item.note || `${item.brand} ${item.displayTitle}`);
@@ -1829,7 +1851,7 @@ Gucci Bloom Intense`.split('\n');
       if (!detailsDialog.open) { pushModalHistoryIfNeeded(); detailsDialog.showModal(); }
     }
 
-    // Fetch real-time stock.json from direct & Lao Luo sheets
+    // Fetch real-time stock.json from direct, Lao Luo & XB sheets
     async function fetchLiveStock() {
       try {
         const res = await fetch(`${STOCK_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
