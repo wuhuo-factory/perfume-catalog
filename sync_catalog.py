@@ -20,7 +20,21 @@ def _safe_fill_from_tree(cls, node):
 Fill.from_tree = _safe_fill_from_tree
 
 # ==================== 配置区（全部敏感凭据均从环境变量读取） ====================
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+def _clean_cookie_env(val):
+    s = (val or "").strip()
+    if s.startswith("(") and s.endswith(")"):
+        s = s[1:-1].strip()
+    s = re.sub(r'"\s*[\r\n]+\s*"', "", s)
+    s = re.sub(r"[\r\n\t]+", " ", s).strip()
+    if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
+        s = s[1:-1].strip()
+    return s
+
+def _clean_line_env(val, default=""):
+    s = re.sub(r"[\r\n\t]+", "", (val or default)).strip()
+    return s.strip('"').strip("'")
+
+GITHUB_TOKEN = _clean_line_env(os.environ.get("GITHUB_TOKEN"))
 GITHUB_OWNER = "wuhuo-factory"
 GITHUB_REPO = "perfume-catalog"
 GITHUB_FILE_PATH = "stock.json"
@@ -28,9 +42,9 @@ GITHUB_FILE_PATH = "stock.json"
 # 腾讯文档接口与加密凭据（需在 GitHub Repository Secrets 中配置）
 EXPORT_OFFICE_URL = "https://docs.qq.com/v1/export/export_office"
 QUERY_PROGRESS_URL = "https://docs.qq.com/v1/export/query_progress"
-TENCENT_COOKIE = os.environ.get("TENCENT_COOKIE", "").strip()
-TENCENT_DOC_ID = os.environ.get("TENCENT_DOC_ID", "").strip()
-TENCENT_REFERER_URL = os.environ.get("TENCENT_REFERER_URL", "https://docs.qq.com/").strip()
+TENCENT_COOKIE = _clean_cookie_env(os.environ.get("TENCENT_COOKIE"))
+TENCENT_DOC_ID = _clean_line_env(os.environ.get("TENCENT_DOC_ID"))
+TENCENT_REFERER_URL = _clean_line_env(os.environ.get("TENCENT_REFERER_URL"), "https://docs.qq.com/")
 
 # 直营表合并计算这四个仓库的可售库存
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
