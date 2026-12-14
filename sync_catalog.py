@@ -19,44 +19,24 @@ def _safe_fill_from_tree(cls, node):
     return res if res is not None else PatternFill()
 Fill.from_tree = _safe_fill_from_tree
 
-# ==================== 配置区 ====================
-# 【只需改这里】把第一步复制的 ghp_ 开头的 GitHub Token 粘贴到双引号里面：
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-
+# ==================== 配置区（全部敏感凭据均从环境变量读取） ====================
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_OWNER = "wuhuo-factory"
 GITHUB_REPO = "perfume-catalog"
 GITHUB_FILE_PATH = "stock.json"
 
-# 腾讯文档接口参数（已填好）
+# 腾讯文档接口与加密凭据（需在 GitHub Repository Secrets 中配置）
 EXPORT_OFFICE_URL = "https://docs.qq.com/v1/export/export_office"
 QUERY_PROGRESS_URL = "https://docs.qq.com/v1/export/query_progress"
-REFERER_URL = "https://docs.qq.com/sheet/DZnB3U0VaQmRUbGds?tab=3hhj32&_t=1796975819389&nlc=1"
-EXPORT_PAYLOAD = "exportType=0&switches=%7B%22embedFonts%22%3Afalse%7D&exportSource=client&docId=300000000%24fpwSEZBdTlgl&version=2"
-
-TENCENT_COOKIE = (
-    "traceid=9a899dad90; TOK=9a899dad90119ae5; hashkey=9a899dad; dark_mode_setting=system; "
-    "backup_cdn_domain=docs.gtimg.com; fingerprint=aae77238bd274e248299c401c81b8f8b9; low_login_enable=1; "
-    "uid=144115234609454851; uid_key=EOP1mMQHGixIZW44NkZ4ZkdFTWt6MGVsMnBHa2VCQWRSS3YxRUduOHR0WmtneFdTWWVBPSKBAmV5SmhiR2NpT2lKQlEwTkJURWNpTENKMGVYQWlPaUpLVjFRaWZRLmV5SlVhVzU1U1VRaU9pSXhORFF4TVRVeU16UTJNRGswTlRRNE5URWlMQ0pXWlhJaU9pSXhJaXdpUkc5dFlXbHVJam9pYzJGaGMxOTBiMk1pTENKU1ppSTZJblZPVVVWQlVTSXNJbVY0Y0NJNk1UYzVPVFUyTnpneE5pd2lhV0YwSWpveE56azJPVGMxT0RFMkxDSnBjM01pT2lKVVpXNWpaVzUwSUVSdlkzTWlmUS5JM2pSbTlDNXRjOHdFdFNKMTNsZml3aTFZT2RRZHVlVkk0M0dudG1tV1ZVKMjzjNoG; "
-    "utype=wx; wx_appid=wx02b8ff0031cec148; openid=oy6SixBP-wAnUZmb-uZfJ9bBgXyc; "
-    "access_token=1__wozrLJsUBnGYSYNcK3g-bYjqBKMOL2icbyYNPzuVrkHkKzx3S6fP79whID9Y4M5guQEtjx6kn-3ZRz3jEt0sYsVB0XQb5UcgF3mh_CskOGj7xZMHg; "
-    "refresh_token=1_M00vvyG07-POr9D4ObLsbw4DE4adK_RK7Yt3WFSCe-oebnF2uXgHkb-STXi5aBDKSps0vucJgJiml0TP11T8rzI0vMLdvsby5dY30A957406rHdOxA; "
-    "env_id=gray-no2; gray_user=true; "
-    "DOC_SID=94e74b7a4c7843e1a6a6a9418dac30aacf638cfbeae34b7fbad1fbb81ee6564b; "
-    "SID=94e74b7a4c7843e1a6a6a9418dac30aacf638cfbeae34b7fbad1fbb81ee6564b; "
-    "a_pk__02=1ac0b073839100646186b268114af6b8f0dea2e0ae; "
-    "a_pk__04=8f9513336186b268114af6b80200000e61ac0b; "
-    "a_sk__10=01546c626030666d6030326565616d3062356531613762646563646737636c36616c65656464; "
-    "loginTime=1796975831975; optimal_cdn_domain=docs.qq.com; "
-    "a_sk__07__0WEB071JJOW4VSP7=015465636d626d63636c6563; "
-    "a_sk__05=01546c61326c6766656732646565366460656c6c676131303137676c676430673635; "
-    "tgw_l7_route=327e173812d7072b4b425717da7004d1"
-)
+TENCENT_COOKIE = os.environ.get("TENCENT_COOKIE", "").strip()
+TENCENT_DOC_ID = os.environ.get("TENCENT_DOC_ID", "").strip()
+TENCENT_REFERER_URL = os.environ.get("TENCENT_REFERER_URL", "https://docs.qq.com/").strip()
 
 # 直营表合并计算这四个仓库的可售库存
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
 
-# 本地文件保存在当前 perfume-sync 文件夹内
-LOCAL_XLSX_PATH = "收购阿里共享表格.xlsx"
+# 运行期临时文件（无需提交到仓库）
+LOCAL_XLSX_PATH = os.environ.get("LOCAL_XLSX_PATH", "inventory_source.xlsx")
 LOCAL_STOCK_JSON = "stock.json"
 IMAGES_OUTPUT_DIR = "images"
 
@@ -64,6 +44,7 @@ IMAGES_OUTPUT_DIR = "images"
 XB_TO_SITE_SKU = {
     "XB1": "YYX-22",
     "XB2": "YYX-58",
+    "XB3": "A3",
     "XB4": "L-049",
     "XB5": "YYX-65",
     "XB6": "YYX-23",
@@ -84,6 +65,7 @@ XB_TO_SITE_SKU = {
     "XB31": "YYX-52",
     "XB32": "YYX-144",
     "XB33": "YYX-18",
+    "XB35": "A35",
     "XB36": "YYX-38",
     "XB39": "YYX-13",
     "XB40": "YYX-43",
@@ -105,6 +87,7 @@ XB_TO_SITE_SKU = {
     "XB59": "YYX-48",
     "XB60": "YYX-66",
     "XB62": "YYX-127",
+    "XB65": "A65",
     "XB66": "YYX-68",
     "XB68": "YYX-33",
     "XB69": "YYX-137",
@@ -194,10 +177,13 @@ XB_TO_SITE_SKU = {
     "XB200": "L-157",
     "XB202": "YYX-100",
     "XB206": "A206",
+    "XB209": "A209",
+    "XB212": "A212",
     "XB213": "A213",
     "XB214": "L-184",
     "XB217": "A217",
     "XB219": "A219",
+    "XB222": "A222",
     "XB225": "A225",
     "XB236": "A236",
     "XB238": "A238",
@@ -206,41 +192,53 @@ XB_TO_SITE_SKU = {
     "XBB207": "YYX-152",
 }
 
-# 网站新增的 93 个 A / B 专属款号（默认库存初始化为 0，确保缺货款显示 2–3 周到货提示）
+# 网站新增的 99 个 A / B 专属款号（默认库存初始化为 0，确保缺货款显示 2–3 周到货提示）
 ALL_SITE_AB_SKUS = [
-    "A20", "A25", "A28", "A51", "A77", "A91", "A94", "A107", "A112", "A113",
-    "A116", "A121", "A124", "A128", "A130", "A131", "A134", "A136", "A142", "A144",
-    "A145", "A152", "A153", "A156", "A159", "A160", "A162", "A164", "A167", "A170",
-    "A171", "A172", "A173", "A174", "A177", "A179", "A181", "A183", "A184", "A185",
-    "A186", "A187", "A189", "A190", "A191", "A193", "A195", "A196", "A198", "A199",
-    "A201", "A204", "A205", "A206", "A210", "A213", "A217", "A218", "A219", "A221",
-    "A223", "A224", "A225", "A226", "A228", "A232", "A233", "A234", "A236", "A238",
-    "A242", "A243", "A246", "A247", "A248", "A249", "A251", "A253", "A255", "A256",
-    "A257", "A260", "A261", "A264", "A266", "A267", "A268", "A270",
+    "A3", "A20", "A25", "A28", "A35", "A51", "A65", "A77", "A91", "A94",
+    "A107", "A112", "A113", "A116", "A121", "A124", "A128", "A130", "A131", "A134",
+    "A136", "A142", "A144", "A145", "A152", "A153", "A156", "A159", "A160", "A162",
+    "A164", "A167", "A170", "A171", "A172", "A173", "A174", "A177", "A179", "A181",
+    "A183", "A184", "A185", "A186", "A187", "A189", "A190", "A191", "A193", "A195",
+    "A196", "A198", "A199", "A201", "A204", "A205", "A206", "A209", "A210", "A212",
+    "A213", "A217", "A218", "A219", "A221", "A222", "A223", "A224", "A225", "A226",
+    "A228", "A232", "A233", "A234", "A236", "A238", "A242", "A243", "A246", "A247",
+    "A248", "A249", "A251", "A253", "A255", "A256", "A257", "A260", "A261", "A264",
+    "A266", "A267", "A268", "A270",
     "B203", "B204", "B205", "B208", "B211",
 ]
-# ================================================
+# ==============================================================================
 
 
 def download_tencent_xlsx(save_path):
     """三步异步导出腾讯文档：提交任务 -> 轮询进度 -> 下载 xlsx"""
+    if not TENCENT_COOKIE:
+        raise RuntimeError("缺少环境变量 TENCENT_COOKIE，请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中配置")
+    if not TENCENT_DOC_ID:
+        raise RuntimeError("缺少环境变量 TENCENT_DOC_ID，请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中配置")
+
+    encoded_doc_id = TENCENT_DOC_ID.replace("$", "%24")
+    export_payload = (
+        f"exportType=0&switches=%7B%22embedFonts%22%3Afalse%7D"
+        f"&exportSource=client&docId={encoded_doc_id}&version=2"
+    )
+
     session = requests.Session()
     headers = {
         "accept": "application/json, text/plain, */*",
         "accept-language": "zh-CN,zh;q=0.9",
         "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
         "origin": "https://docs.qq.com",
-        "referer": REFERER_URL,
+        "referer": TENCENT_REFERER_URL,
         "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
         "cookie": TENCENT_COOKIE,
     }
 
-    r1 = session.post(EXPORT_OFFICE_URL, headers=headers, data=EXPORT_PAYLOAD.encode("utf-8"), timeout=20)
+    r1 = session.post(EXPORT_OFFICE_URL, headers=headers, data=export_payload.encode("utf-8"), timeout=20)
     r1.raise_for_status()
     res1 = r1.json()
     op_id = res1.get("operationId") or (res1.get("data") or {}).get("operationId")
     if not op_id:
-        raise RuntimeError(f"提交导出任务失败（可能是 Cookie 过期），接口返回: {res1}")
+        raise RuntimeError(f"提交导出任务失败（可能是 TENCENT_COOKIE 已过期），接口返回: {res1}")
 
     file_url = None
     last_res2 = {}
@@ -267,7 +265,7 @@ def download_tencent_xlsx(save_path):
     r3 = session.get(file_url, headers=dl_headers, timeout=60)
     r3.raise_for_status()
     if r3.content[:2] != b"PK":
-        raise RuntimeError("下载到的文件不是有效的 Excel 格式，请检查 Cookie 是否过期")
+        raise RuntimeError("下载到的文件不是有效的 Excel 格式，请更新 Secrets 中的 TENCENT_COOKIE")
 
     tmp_path = save_path + ".tmp"
     with open(tmp_path, "wb") as f:
@@ -454,14 +452,14 @@ def extract_laoluo_images(xlsx_path, out_dir):
 
 
 def push_stock_to_github(payload_str, merged_stock):
-    """直接通过 GitHub API 更新仓库里的 stock.json（无需本地安装 git）"""
-    if not GITHUB_TOKEN or "在此粘贴" in GITHUB_TOKEN:
-        print("[WARN] 尚未在脚本顶部填入 GITHUB_TOKEN，已生成本地 stock.json，暂未推送到 GitHub")
+    """通过 GitHub API 更新仓库里的 stock.json"""
+    if not GITHUB_TOKEN:
+        print("[WARN] 未检测到 GITHUB_TOKEN 环境变量，已生成本地 stock.json，跳过 API 推送")
         return
 
     api_url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
     headers = {
-        "Authorization": f"token {GITHUB_TOKEN.strip()}",
+        "Authorization": f"token {GITHUB_TOKEN}",
         "Accept": "application/vnd.github.v3+json",
     }
 
@@ -490,7 +488,7 @@ def push_stock_to_github(payload_str, merged_stock):
 
     r_put = requests.put(api_url, headers=headers, json=body, timeout=25)
     if r_put.status_code in (200, 201):
-        print("[OK] 已直接通过接口将最新 stock.json 更新到 GitHub！")
+        print("[OK] 已通过接口将最新 stock.json 更新到 GitHub！")
     else:
         raise RuntimeError(f"推送 GitHub 失败 ({r_put.status_code}): {r_put.text}")
 
@@ -500,7 +498,7 @@ def run_sync(use_local=False):
         download_tencent_xlsx(LOCAL_XLSX_PATH)
 
     if not os.path.exists(LOCAL_XLSX_PATH):
-        raise FileNotFoundError(f"找不到本地表格文件: {LOCAL_XLSX_PATH}")
+        raise FileNotFoundError(f"找不到表格文件: {LOCAL_XLSX_PATH}")
 
     wb = openpyxl.load_workbook(LOCAL_XLSX_PATH, data_only=True)
     direct_stock = parse_direct_sheet(wb, target_labels=DIRECT_WAREHOUSE_ROWS)
@@ -515,7 +513,7 @@ def run_sync(use_local=False):
         merged_stock[sku] = merged_stock.get(sku, 0) + qty
 
     if len(merged_stock) < 300:
-        raise RuntimeError(f"安全熔断：仅解析出 {len(merged_stock)} 款（预期约 469 款），已保留线上旧版 stock.json！")
+        raise RuntimeError(f"安全熔断：仅解析出 {len(merged_stock)} 款（预期约 475 款），已保留线上旧版 stock.json！")
 
     payload = {
         "updated_at": int(time.time()),
@@ -530,7 +528,7 @@ def run_sync(use_local=False):
     with open(tmp_json, "w", encoding="utf-8") as f:
         f.write(payload_str)
     shutil.move(tmp_json, LOCAL_STOCK_JSON)
-    print(f"[OK] 本地已生成 {LOCAL_STOCK_JSON}（共 {len(merged_stock)} 款）")
+    print(f"[OK] 已生成 {LOCAL_STOCK_JSON}（共 {len(merged_stock)} 款）")
 
     push_stock_to_github(payload_str, merged_stock)
 
