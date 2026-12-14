@@ -116,6 +116,8 @@
     .card-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .style-code-badge { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2; background: rgba(24, 21, 18, 0.86); color: #FAF7F2; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.22rem 0.52rem; border-radius: 6px; }
     @media (min-width: 640px) { .style-code-badge { top: 0.7rem; left: 0.7rem; font-size: 0.76rem; padding: 0.28rem 0.65rem; } }
+    .restock-center-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3; background: rgba(24, 21, 18, 0.86); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); color: #FAF7F2; border: 1px solid rgba(184, 145, 70, 0.68); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.36rem 0.72rem; border-radius: 9999px; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26); }
+    @media (min-width: 640px) { .restock-center-badge { font-size: 0.78rem; padding: 0.44rem 0.9rem; } }
     .selected-qty-pill { position: absolute; bottom: 0.65rem; right: 0.65rem; z-index: 2; background: var(--accent-gold); color: #FFFFFF; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 9999px; box-shadow: 0 2px 10px rgba(184, 145, 70, 0.4); display: flex; align-items: center; gap: 0.25rem; }
     .card-body { padding: 0.68rem 0.75rem 0.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; }
     @media (min-width: 640px) { .card-body { padding: 1.05rem; gap: 0.8rem; } }
@@ -125,13 +127,6 @@
     .card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; margin-top: 0.38rem; }
     .card-vol-text { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-cat-tag { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-gold-dark); background: var(--bg-secondary); border: 1px solid rgba(184, 145, 70, 0.24); padding: 0.12rem 0.42rem; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
-    article.perfume-card.is-restocking { opacity: 0.88; }
-    article.perfume-card.is-restocking .card-image-wrap img { filter: grayscale(100%); opacity: 0.78; }
-    article.perfume-card.is-restocking .style-code-badge { background: rgba(110, 101, 95, 0.82); }
-    article.perfume-card.is-restocking .card-brand,
-    article.perfume-card.is-restocking .card-title,
-    article.perfume-card.is-restocking .card-vol-text { color: var(--text-muted); }
-    article.perfume-card.is-restocking .card-cat-tag { background: #EFEAE2; color: var(--text-muted); border-color: transparent; }
     @media (min-width: 640px) { .card-brand { font-size: 11px; } .card-title { font-size: 0.875rem; } .card-meta-row { margin-top: 0.45rem; } .card-vol-text { font-size: 0.78rem; } .card-cat-tag { font-size: 0.7rem; padding: 0.14rem 0.5rem; } }
     .btn-add-card { width: 100%; height: 2.45rem; padding: 0 0.75rem; border-radius: 0.75rem; background: var(--text-primary); color: var(--bg-primary); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .btn-add-card:hover { background: #2E2924; }
@@ -139,7 +134,7 @@
     .btn-add-card:disabled { background: #D4CEC6; color: #FFFFFF; border: none; cursor: not-allowed; }
     .btn-add-card.is-restocking:hover,
     .btn-add-card:disabled:hover { background: #D4CEC6; }
-    .details-oos-notice { padding: 0.7rem 1rem; border-radius: 0.75rem; background: #EFEAE2; color: #7A7168; font-size: 0.8125rem; font-weight: 600; text-align: center; margin-bottom: 0.75rem; }
+    .details-oos-notice { padding: 0.7rem 1rem; border-radius: 0.75rem; background: #EFEAE2; color: #7A7168; font-size: 0.8125rem; font-weight: 600; text-align: center; margin-bottom: 0.75rem; cursor: not-allowed; }
     .card-stepper { width: 100%; height: 2.45rem; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; background: var(--bg-primary); border: 1px solid var(--accent-gold); border-radius: 0.75rem; padding: 0.22rem 0.28rem; }
     .stepper-btn-dec { width: 1.85rem; height: 1.85rem; border-radius: 0.5rem; background: #FFFFFF; color: var(--text-primary); font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .stepper-btn-inc { width: 1.85rem; height: 1.85rem; border-radius: 0.5rem; background: var(--text-primary); color: var(--bg-primary); font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -345,6 +340,7 @@
   <dialog aria-label="Fragrance details" id="details-dialog">
     <div class="details-grid">
       <div class="details-media zoom-image-container" id="modal-image-zoom-wrap">
+        <span id="modal-restock-center-badge" class="restock-center-badge hidden">Arrives in 2–3 Weeks</span>
         <div id="modal-image-scroll">
           <img id="modal-image" src="" alt="Perfume bottle details" referrerpolicy="no-referrer" decoding="async" />
         </div>
@@ -375,7 +371,7 @@
             <input type="number" id="modal-qty-input" min="0" max="9999" value="0" aria-label="Quantity for this style" />
             <button type="button" id="modal-inc-btn" aria-label="Increase quantity">+</button>
           </div>
-          <div id="modal-restocking-banner" class="details-oos-notice hidden">Currently Out of Stock · Restocking Soon</div>
+          <div id="modal-restocking-banner" class="details-oos-notice hidden">Restocking · Arrives in 2–3 Weeks</div>
           <button type="button" id="modal-open-selection-btn">View My Selection</button>
         </div>
       </div>
@@ -1085,7 +1081,7 @@ Gucci Bloom Intense`.split('\n');
       visibleCatalog = catalog.filter(item => !HIDDEN_SET.has(item.id));
     }
 
-    // Check whether an item is out of stock (0 stock -> Restocking)
+    // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
     function isProductRestocking(itemOrId) {
       if (!stockLoaded) return false;
       const item = typeof itemOrId === 'object' ? itemOrId : catalog[itemOrId - 1];
@@ -1144,6 +1140,7 @@ Gucci Bloom Intense`.split('\n');
     const detailsDialog = document.getElementById('details-dialog');
     const modalImage = document.getElementById('modal-image');
     const modalImageZoomWrap = document.getElementById('modal-image-zoom-wrap');
+    const modalRestockCenterBadge = document.getElementById('modal-restock-center-badge');
     const modalCodeText = document.getElementById('modal-code-text');
     const modalBrandName = document.getElementById('modal-brand-name');
     const modalProductTitle = document.getElementById('modal-product-title');
@@ -1363,13 +1360,8 @@ Gucci Bloom Intense`.split('\n');
         );
       });
 
-      // Sink Restocking (0-stock) items to the bottom while preserving catalog order
-      filtered.sort((a, b) => {
-        const aRestock = isProductRestocking(a) ? 1 : 0;
-        const bRestock = isProductRestocking(b) ? 1 : 0;
-        if (aRestock !== bRestock) return aRestock - bRestock;
-        return a.id - b.id;
-      });
+      // Keep catalog in sequential order without sinking out-of-stock items
+      filtered.sort((a, b) => a.id - b.id);
 
       return filtered;
     }
@@ -1394,7 +1386,7 @@ Gucci Bloom Intense`.split('\n');
       const safeBrand = escapeHtml(item.brand.toUpperCase());
       const safeDisplayTitle = escapeHtml(item.displayTitle);
       const safeAlt = escapeHtml(`${item.code} ${item.brand} ${item.displayTitle}`);
-      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${safeAlt}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${safeBrand}</div><div class="card-title">${safeDisplayTitle}</div><div class="card-meta-row"><span class="card-vol-text">${escapeHtml(item.volume)}</span>${category ? `<span class="card-cat-tag">${category}</span>` : ''}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
+      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="restock-center-badge ${restocking ? '' : 'hidden'}" data-restock-overlay="${item.id}">Arrives in 2–3 Weeks</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${safeAlt}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${safeBrand}</div><div class="card-title">${safeDisplayTitle}</div><div class="card-meta-row"><span class="card-vol-text">${escapeHtml(item.volume)}</span>${category ? `<span class="card-cat-tag">${category}</span>` : ''}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
     }
 
     function fillViewportBatches(minTargetCount = 0) {
@@ -1449,6 +1441,8 @@ Gucci Bloom Intense`.split('\n');
       const isSelected = qty > 0;
       card.classList.toggle('is-selected', isSelected);
       card.classList.toggle('is-restocking', restocking);
+      const restockOverlay = card.querySelector(`[data-restock-overlay="${id}"]`);
+      if (restockOverlay) { restockOverlay.classList.toggle('hidden', !restocking); }
       const pill = card.querySelector(`[data-card-pill="${id}"]`);
       if (pill) { pill.textContent = `✓ ${qty}`; pill.classList.toggle('hidden', !isSelected); }
       const actionWrap = card.querySelector(`[data-card-action-wrap="${id}"]`);
@@ -1507,7 +1501,7 @@ Gucci Bloom Intense`.split('\n');
         saveSelection();
         updateSingleCardDOM(numericId);
         updateSelectionSummaryUI();
-        showToast('This style is currently restocking');
+        showToast('This style arrives in 2–3 weeks');
         return;
       }
       const clamped = Math.max(0, parseInt(newQty, 10) || 0);
@@ -1554,8 +1548,8 @@ Gucci Bloom Intense`.split('\n');
       modalQtyHeader.classList.toggle('hidden', restocking);
       modalStepperRow.classList.toggle('hidden', restocking);
       modalRestockingBanner.classList.toggle('hidden', !restocking);
+      modalRestockCenterBadge.classList.toggle('hidden', !restocking);
       modalClearItemBtn.classList.toggle('hidden', restocking || qty === 0);
-      modalImage.style.filter = restocking ? 'grayscale(100%)' : '';
     }
 
     function openDetailsModal(id) {
