@@ -491,11 +491,11 @@
     const EXACT_NAMES_1_TO_176 = `Dior Sauvage
 Tom Ford Tobacco Vanille
 Chanel Bleu
-Creed Aventus (Black Napoleon)
+Creed Black Napoleon
 MFK Baccarat Rouge 540 EDP
 Valentino Uomo Born In Roma Intense
 YSL Libre
-YSL Black opium
+YSL Black Opium
 Versace Eros
 Carolina Herrera Fearless Queen
 YSL Y EDP
@@ -514,7 +514,7 @@ Chanel Coco Mademoiselle
 GUCCI Bloom
 MFK Baccarat Rouge 540
 Valentino Donna Born in Roma
-Armani acqua di gio
+Armani Acqua di Gio
 Initio Oud for Greatness
 Creed Silver Mountain Water
 YSL MYSLF
@@ -522,10 +522,10 @@ Armani Code Parfum
 Kilian Angels' Share
 Parfums de Marly Althair
 Parfums de Marly Delina
-Prada Paradoxe
+Prada Paradoxe Intense
 Creed Millesime Imperial
-LV Afternoon swim
-LV City of stars
+LV Afternoon Swim
+LV City of Stars
 Tom Ford Lost Cherry
 Tom Ford Fucking Fabulous
 Carolina Herrera Bad Boy Elixir
@@ -539,7 +539,7 @@ Versace Eros Flame
 GUCCI Flora Gorgeous Jasmine
 Chanel Chance Eau Splendide
 Creed Absolu Aventus
-Dior j'adore
+Dior J'adore
 JPG Le Male Le Parfum
 JPG Scandal
 Jean Paul Gaultier Gaultier²
@@ -606,10 +606,10 @@ Le Labo Santal 33
 Burberry My Burberry Blush
 Burberry Her Eau de Toilette
 DG Light Blue Pour Homme Summer Vibes
-DG Light Blue pour Homme
+DG Light Blue Pour Homme
 DG Light Blue
 Kayali Eden Juicy Apple | 01
-Kayali Yum Boujee Marshmallow
+Kayali Yum Boujee Marshmallow | 81
 Versace Eros Energy
 Versace Crystal Noir EDP
 Lancôme La Nuit Trésor Intense
@@ -622,7 +622,7 @@ Creed Love in White
 Victoria's Secret Bombshell
 Viktor & Rolf Spicebomb Night Vision Eau de Parfum
 Givenchy Gentleman Eau de Toilette Intense
-Gucci Flora Gorgeous Gardenia
+GUCCI Flora by Gucci Gorgeous Gardenia
 Jo Malone English Pear & Freesia
 Dior Hypnotic Poison
 Carolina Herrera Bad Boy Cobalt Elixir
@@ -723,12 +723,44 @@ Gucci Bloom Intense`.split('\n');
       'L-200': { brand: 'Xerjoff', name: 'Xerjoff Naxos', volume: '100ML' }
     };
 
+    // Exact capacities verified against Yupoo catalog (#01-#156) while preserving untouched SKUs
     const VERIFIED_VOLUMES = {
-      1: '100ML', 2: '100ML', 3: '100ML', 4: '100ML', 5: '70ML', 6: '100ML',
-      7: '90ML', 8: '90ML', 9: '100ML', 14: '100ML', 61: '100ML',
-      151: '30ML × 4', 152: '30ML × 4', 153: '30ML × 4',
-      154: '30ML × 4', 155: '25ML × 4', 156: '11ML × 5',
+      1: '100ML', 2: '100ML', 3: '100ML', 4: '100ML', 5: '70ML', 6: '100ML', 7: '90ML', 8: '90ML', 9: '100ML', 10: '80ML',
+      11: '100ML', 12: '100ML', 13: '100ML', 14: '100ML', 15: '100ML', 16: '125ML', 17: '100ML', 18: '100ML', 19: '100ML', 20: '125ML',
+      21: '80ML', 22: '100ML', 23: '100ML', 24: '100ML', 25: '70ML', 26: '100ML', 27: '100ML', 28: '90ML', 29: '100ML', 30: '100ML',
+      31: '125ML', 32: '50ML', 33: '125ML', 34: '75ML', 35: '90ML', 36: '100ML', 37: '100ML', 38: '100ML', 39: '100ML', 40: '100ML',
+      41: '100ML', 42: '100ML', 43: '100ML', 44: '90ML', 45: '90ML', 46: '70ML', 47: '90ML', 48: '100ML', 49: '100ML', 50: '100ML',
+      51: '75ML', 52: '100ML', 53: '125ML', 54: '100ML', 55: '100ML', 56: '125ML', 57: '100ML', 58: '100ML', 59: '100ML', 60: '100ML',
+      61: '100ML', 62: '105ML', 63: '105ML', 64: '105ML', 65: '75ML', 66: '100ML', 67: '100ML', 68: '90ML', 69: '100ML', 70: '100ML',
+      71: '100ML', 72: '100ML', 73: '100ML', 74: '100ML', 75: '70ML', 76: '200ML', 77: '100ML', 78: '80ML', 79: '90ML', 80: '75ML',
+      81: '100ML', 82: '100ML', 83: '100ML', 84: '100ML', 85: '100ML', 86: '90ML', 87: '100ML', 88: '100ML', 89: '100ML', 90: '100ML',
+      91: '100ML', 92: '100ML', 93: '100ML', 94: '100ML', 95: '100ML', 96: '100ML', 97: '100ML', 98: '100ML', 99: '100ML', 100: '100ML',
+      101: '100ML', 102: '100ML', 103: '100ML', 104: '125ML', 105: '90ML', 106: '100ML', 107: '100ML', 108: '80ML', 109: '100ML', 110: '100ML',
+      111: '100ML', 112: '125ML', 113: '100ML', 114: '125ML', 115: '100ML', 116: '90ML', 117: '100ML', 118: '125ML', 119: '125ML', 120: '100ML',
+      121: '100ML', 122: '100ML', 123: '100ML', 124: '90ML', 125: '100ML', 126: '125ML', 127: '125ML', 128: '100ML', 129: '100ML', 130: '100ML',
+      131: '75ML', 132: '100ML', 133: '90ML', 134: '100ML', 135: '100ML', 136: '100ML', 137: '100ML', 138: '100ML', 139: '90ML', 140: '100ML',
+      141: '90ML', 142: '100ML', 143: '100ML', 144: '100ML', 145: '125ML', 146: '90ML', 147: '100ML', 148: '100ML', 149: '100ML', 150: '100ML',
+      151: '30ML × 4', 152: '30ML × 4', 153: '30ML × 4', 154: '30ML × 4', 155: '25ML × 4', 156: '11ML × 5',
       171: '100ML'
+    };
+
+    // Exact gender/category overrides verified against Yupoo catalog (#01-#150)
+    const VERIFIED_CATEGORIES = {
+      1: 'Men', 2: 'Unisex', 3: 'Men', 4: 'Men', 5: 'Unisex', 6: 'Men', 7: 'Women', 8: 'Women', 9: 'Men', 10: 'Women',
+      11: 'Men', 12: 'Men', 13: 'Men', 14: 'Men', 15: 'Unisex', 16: 'Men', 17: 'Men', 18: 'Unisex', 19: 'Men', 20: 'Unisex',
+      21: 'Women', 22: 'Women', 23: 'Women', 24: 'Women', 25: 'Unisex', 26: 'Women', 27: 'Men', 28: 'Unisex', 29: 'Unisex', 30: 'Men',
+      31: 'Men', 32: 'Unisex', 33: 'Men', 34: 'Women', 35: 'Women', 36: 'Unisex', 37: 'Unisex', 38: 'Unisex', 39: 'Unisex', 40: 'Unisex',
+      41: 'Men', 42: 'Men', 43: 'Women', 44: 'Unisex', 45: 'Women', 46: 'Unisex', 47: 'Women', 48: 'Men', 49: 'Women', 50: 'Women',
+      51: 'Men', 52: 'Women', 53: 'Men', 54: 'Men', 55: 'Unisex', 56: 'Men', 57: 'Women', 58: 'Women', 59: 'Men', 60: 'Men',
+      61: 'Men', 62: 'Men', 63: 'Unisex', 64: 'Women', 65: 'Women', 66: 'Women', 67: 'Men', 68: 'Women', 69: 'Unisex', 70: 'Men',
+      71: 'Unisex', 72: 'Unisex', 73: 'Unisex', 74: 'Women', 75: 'Unisex', 76: 'Unisex', 77: 'Unisex', 78: 'Women', 79: 'Men', 80: 'Women',
+      81: 'Women', 82: 'Women', 83: 'Men', 84: 'Men', 85: 'Men', 86: 'Men', 87: 'Women', 88: 'Men', 89: 'Men', 90: 'Women',
+      91: 'Women', 92: 'Men', 93: 'Men', 94: 'Men', 95: 'Women', 96: 'Women', 97: 'Women', 98: 'Women', 99: 'Women', 100: 'Women',
+      101: 'Men', 102: 'Men', 103: 'Men', 104: 'Unisex', 105: 'Women', 106: 'Women', 107: 'Men', 108: 'Women', 109: 'Men', 110: 'Women',
+      111: 'Women', 112: 'Men', 113: 'Women', 114: 'Unisex', 115: 'Unisex', 116: 'Women', 117: 'Women', 118: 'Men', 119: 'Men', 120: 'Women',
+      121: 'Unisex', 122: 'Women', 123: 'Men', 124: 'Women', 125: 'Women', 126: 'Men', 127: 'Men', 128: 'Men', 129: 'Men', 130: 'Men',
+      131: 'Women', 132: 'Women', 133: 'Men', 134: 'Men', 135: 'Women', 136: 'Women', 137: 'Women', 138: 'Men', 139: 'Unisex', 140: 'Unisex',
+      141: 'Unisex', 142: 'Men', 143: 'Women', 144: 'Women', 145: 'Men', 146: 'Unisex', 147: 'Unisex', 148: 'Unisex', 149: 'Women', 150: 'Men'
     };
 
     // Differentiate same-brand duplicate names or multi-size variants across the catalog
@@ -740,14 +772,10 @@ Gucci Bloom Intense`.split('\n');
       '#156': 'Mini Gift Box (11ML × 5)',
       '#07': 'Libre (90ML)',
       '#172': 'Libre (125ML)',
-      '#56': 'Le Beau (125ML)',
-      '#111': 'Le Beau (100ML)',
       '#81': 'Her Elixir de Parfum (100ML)',
       'L-182': 'Her Elixir de Parfum (100ML · Alt. Style)',
-      '#112': 'Goddess (125ML)',
-      'L-186': 'Goddess (100ML)',
-      '#135': 'Flora Gorgeous Gardenia (100ML)',
-      '#149': 'Flora Gorgeous Gardenia (100ML · Alt. Style)',
+      '#113': 'Goddess (100ML)',
+      'L-186': 'Goddess (100ML · Alt. Style)',
       '#157': 'I Want Choo (100ML)',
       'L-189': 'I Want Choo (100ML · Alt. Style)'
     };
@@ -797,6 +825,7 @@ Gucci Bloom Intense`.split('\n');
 
     function getProductCategory(item) {
       if (!item) return '';
+      if (VERIFIED_CATEGORIES[item.id]) return VERIFIED_CATEGORIES[item.id];
       const vol = (item.volume || '').toUpperCase();
       const brand = (item.brand || '').toLowerCase();
       const t = (item.note || '').toLowerCase();
