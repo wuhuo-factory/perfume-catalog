@@ -65,17 +65,16 @@
     @media (min-width: 640px) { main { padding: 1.75rem 1.5rem 6rem; } }
     @media (min-width: 1024px) { main { padding: 2rem 2rem 6rem; } }
     .hero-section { width: 100%; margin: 0; background-color: #181512; background-image: radial-gradient(circle at 50% -15%, rgba(184, 145, 70, 0.28) 0%, transparent 64%), radial-gradient(circle at 85% 110%, rgba(140, 103, 40, 0.16) 0%, transparent 52%); border-bottom: 1px solid rgba(184, 145, 70, 0.45); box-shadow: 0 14px 34px -16px rgba(24, 21, 18, 0.38); }
-    .hero-banner { max-width: 72rem; margin: 0 auto; text-align: center; padding: 1.8rem 0.75rem 1.2rem; }
-    .hero-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(0.78rem, 4.1vw, 1.5rem); line-height: 1.18; letter-spacing: 0.02em; color: #E2C178; background: linear-gradient(180deg, #F5E0A3 0%, #D8B468 55%, #B89146 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 0.85rem; white-space: nowrap; }
-    .hero-desc { font-size: 0.84rem; color: #CFC6BB; line-height: 1.5; max-width: 21.5rem; margin: 0 auto 1.25rem; }
-    .hero-trust-strip { border-top: 1px solid rgba(184, 145, 70, 0.28); padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.38rem 0.6rem; font-size: 0.78rem; font-weight: 500; color: #EFE8DD; }
-    .hero-trust-dot { width: 0.42rem; height: 0.42rem; border-radius: 9999px; background: #D8B468; display: inline-block; margin-right: 0.38rem; vertical-align: middle; }
-    .hero-trust-sep { color: rgba(184, 145, 70, 0.45); }
+    .hero-banner { max-width: 72rem; margin: 0 auto; text-align: center; padding: 1.25rem 0.75rem 1.55rem; }
+    .hero-trust-strip { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.55rem; padding: 0.38rem 0.9rem; margin: 0 auto 0.95rem; border-radius: 0.85rem; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(184, 145, 70, 0.24); font-size: 0.72rem; font-weight: 500; color: #B8AFA4; letter-spacing: 0.01em; }
+    .hero-trust-sep { color: rgba(184, 145, 70, 0.38); }
     .hero-trust-sep-last { display: none; }
     .hero-trust-full { flex-basis: 100%; }
-    .hero-trust-highlight { color: #E6C782; font-weight: 600; }
+    .hero-trust-highlight { color: #DEC184; font-weight: 600; }
+    .hero-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(0.84rem, 4.35vw, 1.55rem); line-height: 1.16; letter-spacing: 0.03em; color: #E8C87A; background: linear-gradient(180deg, #FFF2C6 0%, #E6C372 52%, #C29640 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 16px rgba(184, 145, 70, 0.25)); margin: 0 0 0.8rem; white-space: nowrap; }
+    .hero-desc { font-size: 0.85rem; color: #D8CFC4; line-height: 1.5; max-width: 22rem; margin: 0 auto; }
     .hero-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--accent-gold); flex-shrink: 0; }
-    @media (min-width: 640px) { .hero-banner { padding: 3.35rem 2rem 2rem; } .hero-title { font-size: clamp(1.45rem, 3.6vw, 2.55rem); letter-spacing: 0.04em; margin-bottom: 0.95rem; white-space: nowrap; } .hero-desc { font-size: 1.04rem; max-width: 36rem; margin-bottom: 2.1rem; } .hero-trust-strip { padding-top: 1.3rem; gap: 1.35rem; font-size: 0.875rem; } .hero-trust-sep-last { display: inline; } .hero-trust-full { flex-basis: auto; } }
+    @media (min-width: 640px) { .hero-banner { padding: 1.85rem 2rem 2.55rem; } .hero-trust-strip { padding: 0.42rem 1.25rem; margin-bottom: 1.25rem; border-radius: 9999px; gap: 0.85rem; font-size: 0.8rem; } .hero-trust-sep-last { display: inline; } .hero-trust-full { flex-basis: auto; } .hero-title { font-size: clamp(1.65rem, 3.9vw, 2.85rem); letter-spacing: 0.045em; margin-bottom: 1rem; white-space: nowrap; } .hero-desc { font-size: 1.05rem; max-width: 38rem; margin: 0 auto; } }
 
     /* Brand Filter */
     .brand-nav { margin-bottom: 0.95rem; }
@@ -276,15 +275,15 @@
 
   <section class="hero-section">
     <div class="hero-banner">
-      <h1 class="hero-title">LIVE INVENTORY · SAME-DAY SHIPPING</h1>
-      <p class="hero-desc">Select styles &amp; quantities, then copy your list for wholesale pricing.</p>
       <div class="hero-trust-strip">
-        <span><span class="hero-trust-dot"></span>US Warehouse</span>
+        <span>US In-Stock Warehouse</span>
         <span class="hero-trust-sep">|</span>
         <span class="hero-trust-highlight">2–5 Business Day Delivery</span>
         <span class="hero-trust-sep hero-trust-sep-last">|</span>
         <span class="hero-trust-full" id="hero-styles-count">230 Styles Ready</span>
       </div>
+      <h1 class="hero-title">LIVE INVENTORY · SAME-DAY SHIPPING</h1>
+      <p class="hero-desc">Select styles &amp; quantities, then copy your list for wholesale pricing</p>
     </div>
   </section>
 
