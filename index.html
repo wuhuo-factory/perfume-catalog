@@ -256,7 +256,7 @@
           <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
           </svg>
-          <input type="search" id="catalog-search" placeholder="Search #01–#176, L-001–L-200, A20, B203, or brand..." aria-label="Search perfumes by style number or brand" />
+          <input type="search" id="catalog-search" placeholder="Search #01–#176, L-001–L-200, or brand..." aria-label="Search perfumes by style number or brand" />
           <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden">×</button>
         </div>
       </div>
@@ -313,7 +313,7 @@
     <div id="empty-filter-state" class="hidden">
       <div class="empty-icon">#</div>
       <h3 class="empty-title">No matching fragrances found</h3>
-      <p class="empty-desc">Try searching another style number (#01–#176, L-001–L-200, A20, B203) or selecting a different brand.</p>
+      <p class="empty-desc">Try searching another style number (#01–#176, L-001–L-200) or selecting a different brand.</p>
       <button type="button" id="empty-reset-btn">Show all styles</button>
     </div>
   </main>
@@ -439,12 +439,11 @@
 
     const REPO_HOST_PATH = 'wuhuo-factory.github.io/perfume-catalog/images/';
     const REPO_IMAGE_ORIGIN = `https://${REPO_HOST_PATH}`;
-    const STYLE361_IMAGE_ORIGIN = 'https://wuhuo-factory.github.io/perfume-catalog-361style/images/';
     const FILE_SUFFIX_ENC = '%E6%AD%A3.webp';
     const ZERO_PAD2_IDS = new Set([6]);
     const DIRECT_STYLES_COUNT = 176;
     const LAO_LUO_STYLES_COUNT = 200;
-    const BASE_SLOTS_COUNT = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT; // 376 internal slots (#01-#176 + L-001..L-200)
+    const TOTAL_STYLES = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT; // 376 internal slots (#01-#176 + L-001..L-200)
     const MINI_FILTER_KEY = 'Mini Sets';
     const BATCH_SIZE = 24;
     const STOCK_JSON_URL = './stock.json';
@@ -452,8 +451,8 @@
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_376_v1';
     const LEGACY_STORAGE_KEY = 'wuhuo_perfume_selection_176_v1';
 
-    // Original 54 Lao Luo styles hosted in perfume-catalog/images/L-xxx.webp
-    const ORIGINAL_54_LAOLUO_NUMS = new Set([
+    // 54 verified unique non-duplicate Lao Luo warehouse styles (jump IDs preserved)
+    const KEPT_LAOLUO_NUMS = new Set([
       1, 4, 11, 22, 30, 49, 52, 64, 65, 81, 85,
       110, 111, 112, 115, 117, 118, 127, 129, 143, 145,
       149, 150, 151, 152, 154, 158, 159, 160, 161, 164,
@@ -461,111 +460,6 @@
       183, 184, 185, 186, 188, 189, 190, 191, 193, 195,
       196, 199, 200
     ]);
-
-    // 84 verified unique Lao Luo warehouse styles (54 original + 30 deduplicated from 361style)
-    const KEPT_LAOLUO_NUMS = new Set([
-      ...ORIGINAL_54_LAOLUO_NUMS,
-      12, 16, 36, 42, 50, 54, 58, 62, 83, 87,
-      88, 92, 99, 103, 104, 113, 116, 121, 124, 132,
-      135, 137, 139, 140, 155, 157, 163, 165, 174, 179
-    ]);
-
-    // 95 deduplicated A & B warehouse styles from 361style
-    const EXTRA_361_AB_RAW = `A20~Armani~Acqua di Giò Profondo~100ML
-A25~Parfums de Marly~Perseus~125ML
-A28~Versace~Eros EDP~100ML
-A51~Prada~Luna Rossa Ocean Le Parfum~100ML
-A77~Dior~Sauvage Parfum~100ML
-A91~Louis Vuitton~On The Beach~100ML
-A94~Carolina Herrera~Good Girl Blush Elixir~80ML
-A107~Parfums de Marly~Safanad~75ML
-A112~Carolina Herrera~Good Girl Colormania Collector Edition~80ML
-A113~Carolina Herrera~Good Girl Dazzling Garden~80ML
-A116~Givenchy~Gentleman EDP~100ML
-A121~Creed~Spring Flower~100ML
-A124~Paco Rabanne~1 Million Parfum~100ML
-A128~Creed~Aventus Cologne~100ML
-A130~Creed~Carmina~100ML
-A131~Creed~Centaurus~100ML
-A134~Paco Rabanne~Phantom Intense~100ML
-A136~Carolina Herrera~Very Good Girl Elixir EDP~80ML
-A142~Armani~Acqua di Giò Elixir~100ML
-A144~Gucci~Flora Gorgeous Magnolia~100ML
-A145~Gucci~Flora Gorgeous Orchid~100ML
-A152~Chanel~Allure Homme Sport EDT~100ML
-A153~Armani~Stronger With You Sandalwood~100ML
-A156~Marc Jacobs~Daisy Eau So Fresh EDT~75ML
-A159~Versace~Dylan Blue Pour Femme Parfum~100ML
-A160~Valentino~Donna Extradose~100ML
-A162~Yves Saint Laurent~Libre Vanille Couture~90ML
-A164~Carolina Herrera~Good Girl Blush Bowtastic EDP~80ML
-A167~Valentino~Uomo Yellow Dream~100ML
-A170~Kayali~Pistachio Gelato | 33~100ML
-A171~Versace~Crystal Emerald~90ML
-A172~Jean Paul Gaultier~Le Male Lover~125ML
-A173~Jean Paul Gaultier~Le Male Pride Edition~125ML
-A174~Azzaro~Forever Wanted Elixir~100ML
-A177~Armani~Stronger With You Amber~100ML
-A179~Creed~Green Irish Tweed~100ML
-A181~Creed~Royal Princess Oud~100ML
-A183~Tom Ford~Electric Cherry~100ML
-A184~Lancome~La Vie Est Belle L'Elixir~100ML
-A185~Calvin Klein~CK One EDT~100ML
-A186~Parfums de Marly~Pegasus~100ML
-A187~Prada~Paradoxe Radical Essence Parfum~90ML
-A189~Dior~Miss Dior Rose N'Roses~100ML
-A190~Dior~Sauvage Eau Forte~100ML
-A191~Xerjoff~Soprano~100ML
-A193~Creed~Fragaria~100ML
-A195~Dior~Joy Eau de Parfum Intense~90ML
-A196~Dior~Addict Eau de Parfum~100ML
-A198~Yves Saint Laurent~Libre Flowers & Flames~90ML
-A199~Yves Saint Laurent~Blouse~75ML
-A201~Tom Ford~Soleil Blanc~100ML
-A204~Versace~Dylan Purple~100ML
-A205~Versace~Dylan Turquoise EDT~100ML
-A206~Versace~Pour Homme EDT~50ML
-A210~Bvlgari~Omnia Amethyste EDT~100ML
-A213~Maison Margiela~Replica Jazz Club EDT~100ML
-A217~Burberry~Hero EDT~100ML
-A218~Chanel~Paris - Paris~125ML
-A219~Tom Ford~Costa Azzurra Parfum~100ML
-A221~Creed~Royal Mayfair~100ML
-A223~Maison Francis Kurkdjian~724 EDP~70ML
-A224~Dolce & Gabbana~The One For Men EDP~100ML
-A225~Versace~Eau Fraîche Extrême Pour Homme~100ML
-A226~Dior~Miss Dior Rose Essence~100ML
-A228~Carolina Herrera~Good Girl Supreme EDP~80ML
-A232~Armani~Acqua di Giò Absolu~125ML
-A233~Dior~J'adore Parfum d'Eau~100ML
-A234~Paco Rabanne~1 Million Lucky EDT~100ML
-A236~Carolina Herrera~Good Girl Jasmine Absolute EDP~80ML
-A238~Xerjoff~Accento~100ML
-A242~Gucci~Bamboo~75ML
-A243~Yves Saint Laurent~Manifesto EDP~90ML
-A246~Bvlgari~Man In Black Parfum~100ML
-A247~Maison Francis Kurkdjian~Gentle Fluidity Silver~70ML
-A248~Parfums de Marly~Oriana~75ML
-A249~Parfums de Marly~Palatine~75ML
-A251~Prada~Luna Rossa Black~100ML
-A253~Marc Jacobs~Daisy Dream EDT~100ML
-A255~Coach~Floral~90ML
-A256~Prada~Candy Florale EDT~80ML
-A257~Coach~New York~90ML
-A260~Creed~Eladaria~75ML
-A261~Creed~Wild Vetiver~100ML
-A264~Carolina Herrera~La Bomba EDP Intensa~80ML
-A266~Valentino~Hair & Body Mist Vanilla Bliss~100ML
-A267~Valentino~Hair & Body Mist Salty Pistachio~100ML
-A268~Chanel~Bleu de Chanel Parfum Gift Box~100ML
-A270~Kilian~Love Don't Be Shy EDP~50ML
-B203~Chanel~Mini Perfume Set~12×7.5ML
-B204~Chanel~6 in 1 Gift Set~4×30ML + 2×10ML
-B205~Chanel~Mini Perfume Set~5×7.5ML
-B208~Yves Saint Laurent~4 in 1 Gift Set~4×30ML
-B211~Louis Vuitton~Attrape-Rêves~100ML`.trim().split('\n');
-
-    const TOTAL_STYLES = BASE_SLOTS_COUNT + EXTRA_361_AB_RAW.length; // 471 slots -> 355 visible styles
 
     const HIDDEN_PRODUCT_IDS = [];
     for (let j = 1; j <= LAO_LUO_STYLES_COUNT; j++) {
@@ -768,51 +662,27 @@ Carolina Herrera La Bomba
 Gucci Guilty Pour Femme
 Gucci Bloom Intense`.split('\n');
 
-    // Verified metadata for all 84 unique Lao Luo Warehouse styles (L-001 to L-200)
+    // Verified metadata overrides for the 54 unique Lao Luo Warehouse styles (L-001 to L-200)
     const LAO_LUO_METADATA_OVERRIDES = {
       'L-001': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl', volume: '80ML' },
       'L-004': { brand: 'Chanel', name: 'Chanel Coco Mademoiselle Eau de Parfum Intense', volume: '100ML' },
       'L-011': { brand: 'Maison Francis Kurkdjian', name: 'MFK Baccarat Rouge 540 Extrait de Parfum', volume: '70ML' },
-      'L-012': { brand: 'Paco Rabanne', name: 'Paco Rabanne 1 Million Royal', volume: '100ML' },
-      'L-016': { brand: 'Yves Saint Laurent', name: 'Yves Saint Laurent MYSLF Le Parfum', volume: '100ML' },
       'L-022': { brand: 'Louis Vuitton', name: 'Louis Vuitton Météore', volume: '100ML' },
       'L-030': { brand: 'Carolina Herrera', name: 'Carolina Herrera Very Good Girl', volume: '80ML' },
-      'L-036': { brand: 'Carolina Herrera', name: 'Carolina Herrera 212 Sexy Men', volume: '100ML' },
-      'L-042': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier Le Male Elixir Absolu', volume: '125ML' },
       'L-049': { brand: 'Dior', name: 'Dior Miss Dior Blooming Bouquet', volume: '100ML' },
-      'L-050': { brand: 'Armani', name: 'Armani Acqua di Giò Profumo', volume: '100ML' },
       'L-052': { brand: 'Chanel', name: 'Chanel Chance Eau Tendre EDP', volume: '100ML' },
-      'L-054': { brand: 'Parfums de Marly', name: 'Parfums de Marly Greenley', volume: '125ML' },
-      'L-058': { brand: 'Xerjoff', name: 'Xerjoff Alexandria II', volume: '100ML' },
-      'L-062': { brand: 'Louis Vuitton', name: 'Louis Vuitton Orage', volume: '100ML' },
       'L-064': { brand: 'Paco Rabanne', name: 'Paco Rabanne Invictus Victory Eau de Parfum Extrême', volume: '100ML' },
       'L-065': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier Le Beau Le Parfum', volume: '125ML' },
       'L-081': { brand: 'Parfums de Marly', name: 'Parfums de Marly Valaya Exclusif', volume: '75ML' },
-      'L-083': { brand: 'Louis Vuitton', name: "Louis Vuitton L'Immensité", volume: '100ML' },
       'L-085': { brand: 'Dior', name: 'Dior Homme Intense', volume: '100ML' },
-      'L-087': { brand: 'Burberry', name: 'Burberry Hero Eau de Parfum', volume: '100ML' },
-      'L-088': { brand: 'Paco Rabanne', name: 'Paco Rabanne Million Gold For Her Parfum', volume: '100ML' },
-      'L-092': { brand: 'Yves Saint Laurent', name: "Yves Saint Laurent L'Homme EDP", volume: '100ML' },
-      'L-099': { brand: 'Le Labo', name: 'Le Labo Another 13', volume: '100ML' },
-      'L-103': { brand: 'Valentino', name: 'Valentino Uomo Born in Roma Ivory', volume: '100ML' },
-      'L-104': { brand: 'Valentino', name: 'Valentino Donna Born in Roma Ivory EDP', volume: '100ML' },
       'L-110': { brand: 'Armani', name: 'Armani Acqua di Giò Mini Gift Box', volume: '30ML × 4' },
       'L-111': { brand: 'Versace', name: 'Versace Mini Gift Box', volume: 'SET' },
       'L-112': { brand: 'Valentino', name: 'Valentino Mini Gift Box', volume: 'SET' },
-      'L-113': { brand: 'Chanel', name: 'Chanel 9-Piece Set (9×7.5ML)', volume: '9×7.5ML' },
       'L-115': { brand: 'Le Labo', name: 'Le Labo Mini Gift Box', volume: '30ML × 4' },
-      'L-116': { brand: 'Paco Rabanne', name: 'Paco Rabanne Million 4-Piece Set (4×30ML)', volume: '4×30ML' },
       'L-117': { brand: 'Bond No. 9', name: 'Bond No. 9 New York Nights', volume: '100ML' },
       'L-118': { brand: 'Bond No. 9', name: 'Bond No. 9 Madison Avenue', volume: '100ML' },
-      'L-121': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier 4-Piece Set (4×40ML)', volume: '4×40ML' },
-      'L-124': { brand: 'Fragrance Favorites', name: 'Discovery Gift Set for Her, 12-Piece Set (12×5ML)', volume: '12×5ML' },
       'L-127': { brand: 'Prada', name: 'Prada Paradigme', volume: '100ML' },
       'L-129': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl Sparkling Ice', volume: '80ML' },
-      'L-132': { brand: 'Louis Vuitton', name: 'Louis Vuitton Coeur Battant EDP', volume: '100ML' },
-      'L-135': { brand: 'Valentino', name: 'Valentino Born in Roma Donna Yellow Dream EDP', volume: '100ML' },
-      'L-137': { brand: 'Louis Vuitton', name: 'Louis Vuitton California Dream EDP', volume: '100ML' },
-      'L-139': { brand: 'Chanel', name: "Chanel Bleu de Chanel L'Exclusif Parfum", volume: '100ML' },
-      'L-140': { brand: 'Yves Saint Laurent', name: 'Yves Saint Laurent Y Le Parfum', volume: '100ML' },
       'L-143': { brand: 'Viktor & Rolf', name: 'Viktor & Rolf Spicebomb', volume: '90ML' },
       'L-145': { brand: 'Carolina Herrera', name: 'Carolina Herrera Good Girl Blush Tweed Talk', volume: '80ML' },
       'L-149': { brand: 'Byredo', name: 'Byredo Mojave Ghost', volume: '100ML' },
@@ -820,24 +690,18 @@ Gucci Bloom Intense`.split('\n');
       'L-151': { brand: "Penhaligon's", name: "Penhaligon's The Tragedy of Lord George", volume: '75ML' },
       'L-152': { brand: 'Creed', name: 'Creed Aventus For Her', volume: '100ML' },
       'L-154': { brand: 'Dior', name: 'Dior Miss Dior Essence', volume: '100ML' },
-      'L-155': { brand: 'Afnan', name: 'Afnan 9 PM EDP', volume: '100ML' },
-      'L-157': { brand: 'Yves Saint Laurent', name: 'Yves Saint Laurent Libre Berry Crush EDP Fruitée', volume: '90ML' },
       'L-158': { brand: 'Paco Rabanne', name: 'Paco Rabanne Fame In Love Parfum Elixir', volume: '80ML' },
       'L-159': { brand: 'Moschino', name: 'Moschino Toy 2 Pearl', volume: '100ML' },
       'L-160': { brand: 'Moschino', name: 'Moschino Toy Boy', volume: '100ML' },
       'L-161': { brand: 'Marc Jacobs', name: 'Marc Jacobs Decadence', volume: '100ML' },
-      'L-163': { brand: 'Afnan', name: 'Afnan 9 PM Pour Femme EDP', volume: '100ML' },
       'L-164': { brand: 'Prada', name: 'Prada Paradoxe Virtual Flower', volume: '90ML' },
-      'L-165': { brand: 'Paco Rabanne', name: 'Paco Rabanne Pure XS EDP', volume: '80ML' },
       'L-166': { brand: 'Versace', name: 'Versace Pour Homme Dylan Blue', volume: '100ML' },
       'L-167': { brand: 'Dior', name: "Dior J'adore L'Or Essence de Parfum", volume: '100ML' },
       'L-168': { brand: 'Paco Rabanne', name: 'Paco Rabanne Million Gold For Her', volume: '80ML' },
       'L-169': { brand: 'Bond No. 9', name: 'Bond No. 9 Gold Street', volume: '100ML' },
       'L-170': { brand: 'Viktor & Rolf', name: 'Viktor & Rolf Flowerbomb', volume: '100ML' },
-      'L-174': { brand: 'Paco Rabanne', name: 'Paco Rabanne 1 Million Elixir Parfum Intense', volume: '100ML' },
       'L-175': { brand: 'Armani', name: 'Armani Privé Thé Yulong', volume: '100ML' },
       'L-176': { brand: 'Chanel', name: 'Chanel 1957', volume: '75ML' },
-      'L-179': { brand: 'Louis Vuitton', name: 'Louis Vuitton Les Sables Roses EDP', volume: '100ML' },
       'L-180': { brand: 'Paco Rabanne', name: 'Paco Rabanne Phantom In Red Parfum Elixir', volume: '100ML' },
       'L-181': { brand: 'Stéphane Humbert Lucas', name: 'Stéphane Humbert Lucas God of Fire', volume: '50ML' },
       'L-182': { brand: 'Burberry', name: 'Burberry Her Elixir de Parfum', volume: '100ML' },
@@ -899,17 +763,11 @@ Gucci Bloom Intense`.split('\n');
     // Differentiate same-brand duplicate names (milliliter labels retained only for Gift Sets)
     const DISPLAY_TITLE_OVERRIDES = {
       '#25': 'Baccarat Rouge 540 (Alt. Style)',
-      '#112': 'Le Beau (Alt. Style)',
       '#154': 'Mini Gift Box (30ML × 4)',
       '#156': 'Mini Gift Box (11ML × 5)',
-      '#172': 'Libre (Alt. Style)',
       'L-182': 'Her Elixir de Parfum (Alt. Style)',
       'L-186': 'Goddess (Alt. Style)',
-      'L-189': 'I Want Choo (Alt. Style)',
-      'B203': 'Mini Perfume Set (12×7.5ML)',
-      'B204': '6 in 1 Gift Set (4×30ML + 2×10ML)',
-      'B205': 'Mini Perfume Set (5×7.5ML)',
-      'B208': '4 in 1 Gift Set (4×30ML)'
+      'L-189': 'I Want Choo (Alt. Style)'
     };
 
     function escapeHtml(str) {
@@ -966,7 +824,7 @@ Gucci Bloom Intense`.split('\n');
       const brand = (item.brand || '').toLowerCase();
       const t = (item.note || '').toLowerCase();
 
-      if (vol.includes('×') || vol.includes('X') || vol === 'SET' || /\b(mini gift box|mini perfume set|discovery set|discovery gift set|piece set|in 1 gift set|eau de parfum gift set)\b/i.test(t)) {
+      if (vol.includes('×') || vol.includes('X') || vol === 'SET' || /\b(mini gift box|mini perfume set|discovery set|piece set)\b/i.test(t)) {
         return 'Gift Set';
       }
 
@@ -977,7 +835,6 @@ Gucci Bloom Intense`.split('\n');
         brand === 'xerjoff' ||
         brand === 'byredo' ||
         brand === 'le labo' ||
-        brand === 'calvin klein' ||
         brand === 'stéphane humbert lucas' ||
         brand === 'stephane humbert lucas'
       ) {
@@ -987,10 +844,6 @@ Gucci Bloom Intense`.split('\n');
       if (brand === 'bond no. 9') {
         if (t.includes('sutton place')) return 'Men';
         if (t.includes('madison avenue')) return 'Women';
-        return 'Unisex';
-      }
-      if (brand === 'kilian') {
-        if (t.includes("love don't be shy")) return 'Women';
         return 'Unisex';
       }
       if (brand === 'louis vuitton') {
@@ -1015,7 +868,7 @@ Gucci Bloom Intense`.split('\n');
 
       if (
         t.includes('gaultier²') ||
-        /gris dior|babycat|\bblouse\b|club de nuit untold|th[eé] yulong|\b1957\b|paris - paris|toy 2 pearl|pride edition|jardin sur le nil|lazy sunday morning|stronger with you amber/i.test(t)
+        /gris dior|babycat|\bblouse\b|club de nuit untold|th[eé] yulong|\b1957\b|paris - paris|toy 2 pearl|pride edition|jardin sur le nil|lazy sunday morning/i.test(t)
       ) {
         return 'Unisex';
       }
@@ -1026,13 +879,12 @@ Gucci Bloom Intense`.split('\n');
         brand === 'marc jacobs' ||
         brand === 'jo malone' ||
         brand === 'mugler' ||
-        brand === 'coach' ||
         brand === 'ariana grande' ||
         brand === "victoria's secret" ||
         t.includes('n°5') ||
         t.trim() === 'gucci guilty' ||
         t.trim() === 'dg light blue' ||
-        /\b(for her|pour femme|woman|female|donna|miss dior|j'adore|hypnotic poison|joy|addict|coco|chance|gabrielle|libre|black opium|mon paris|manifesto|good girl|fearless queen|untamed queen|la bomba|paradoxe|candy|my way|s[iì] passione|power of you|bloom|flora|bamboo|bright crystal|crystal noir|crystal emerald|dylan purple|dylan turquoise|devotion|la belle|gaultier divine|scandal|fame|pure xs|her|goddess|my burberry|omnia|hair & body mist|flowerbomb|cloud)\b/i.test(t)
+        /\b(for her|pour femme|woman|female|donna|miss dior|j'adore|hypnotic poison|coco|chance|gabrielle|libre|black opium|mon paris|good girl|fearless queen|untamed queen|la bomba|paradoxe|candy|my way|s[iì] passione|power of you|bloom|flora|bright crystal|crystal noir|devotion|la belle|gaultier divine|scandal|fame|her|goddess|my burberry|flowerbomb|cloud)\b/i.test(t)
       ) {
         return 'Women';
       }
@@ -1043,12 +895,9 @@ Gucci Bloom Intense`.split('\n');
         brand === 'hugo boss' ||
         brand === 'givenchy' ||
         brand === "penhaligon's" ||
-        brand === 'maison margiela' ||
         brand === 'hermes' ||
-        brand === 'bvlgari' ||
         brand === 'armaf' ||
-        brand === 'afnan' ||
-        /\b(for men|pour homme|homme|uomo|men|man|boy|sauvage|fahrenheit|bleu|eros|invictus|1 million|phantom|le male|le beau|ultra male|acqua di gi|stronger with you|code|y edp|y elixir|y le parfum|myslf|luna rossa|paradigme|spicebomb|hero|the one|light blue pour homme)\b/i.test(t)
+        /\b(for men|pour homme|homme|uomo|men|man|boy|sauvage|fahrenheit|bleu|eros|invictus|1 million|phantom|le male|le beau|ultra male|acqua di gi|stronger with you|code|y edp|y elixir|myslf|luna rossa|paradigme|spicebomb|light blue pour homme)\b/i.test(t)
       ) {
         return 'Men';
       }
@@ -1061,7 +910,7 @@ Gucci Bloom Intense`.split('\n');
     }
 
     function isLaoLuoId(id) {
-      return id > DIRECT_STYLES_COUNT && id <= BASE_SLOTS_COUNT;
+      return id > DIRECT_STYLES_COUNT;
     }
 
     function getLaoLuoIndex(id) {
@@ -1090,55 +939,26 @@ Gucci Bloom Intense`.split('\n');
       return `${base}${FILE_SUFFIX_ENC}`;
     }
 
-    function makeWsrvUrl(originUrl, highRes = false) {
-      const width = highRes ? 900 : 300;
-      const quality = highRes ? 82 : 72;
-      return `https://wsrv.nl/?url=${encodeURIComponent(originUrl)}&w=${width}&q=${quality}&output=webp&maxage=31d`;
-    }
-
     function getShardedCdnUrls(id, highRes = false) {
       const fileName = getPrimaryFileName(id);
       const originUrl = `${REPO_IMAGE_ORIGIN}${fileName}`;
+      const encodedOriginUrl = encodeURIComponent(originUrl);
+      const width = highRes ? 900 : 300;
+      const quality = highRes ? 82 : 72;
       return [
-        makeWsrvUrl(originUrl, highRes),
+        `https://wsrv.nl/?url=${encodedOriginUrl}&w=${width}&q=${quality}&output=webp&maxage=31d`,
         `./images/${fileName}`,
         originUrl
       ];
     }
 
     function getCandidateUrls(id, highRes = false) {
-      const item = catalog[id - 1];
-
-      // 1. Extra 361style A & B items -> hosted in perfume-catalog-361style/images/
-      if (item && item.warehouse === 'extra361') {
-        const c = item.code;
-        const primaryOrigin = `${STYLE361_IMAGE_ORIGIN}${c}.webp`;
-        return Array.from(new Set([
-          makeWsrvUrl(primaryOrigin, highRes),
-          primaryOrigin,
-          `./images/${c}.webp`,
-          `${STYLE361_IMAGE_ORIGIN}new-${c}.webp`,
-          `${STYLE361_IMAGE_ORIGIN}${c}${FILE_SUFFIX_ENC}`
-        ]));
-      }
-
-      // 2. Lao Luo items (L-001..L-200)
       if (isLaoLuoId(id)) {
         const lCode = formatStyleCode(id);
         const lNum = getLaoLuoIndex(id);
-        const lPad3 = String(lNum).padStart(3, '0');
-        const style361Origin = `${STYLE361_IMAGE_ORIGIN}${lPad3}.webp`;
         const shardedCdns = getShardedCdnUrls(id, highRes);
-        const style361Urls = [
-          makeWsrvUrl(style361Origin, highRes),
-          style361Origin,
-          `./images/${lPad3}.webp`
-        ];
-        const primaryUrls = ORIGINAL_54_LAOLUO_NUMS.has(lNum)
-          ? [...shardedCdns, ...style361Urls]
-          : [...style361Urls, ...shardedCdns];
         return Array.from(new Set([
-          ...primaryUrls,
+          ...shardedCdns,
           `./images/${lCode}.webp`,
           `${REPO_IMAGE_ORIGIN}${lCode}.webp`,
           `./images/${lCode}${FILE_SUFFIX_ENC}`,
@@ -1147,7 +967,6 @@ Gucci Bloom Intense`.split('\n');
         ]));
       }
 
-      // 3. Direct warehouse items (#01-#176)
       const primaryFile = getPrimaryFileName(id);
       const n1 = String(id);
       const n2 = String(id).padStart(2, '0');
@@ -1258,29 +1077,6 @@ Gucci Bloom Intense`.split('\n');
         item.category = getProductCategory(item);
         items.push(item);
       }
-
-      // 3. Append 95 deduplicated A & B styles from 361style
-      EXTRA_361_AB_RAW.forEach((line, idx) => {
-        const parts = line.split('~');
-        const code = parts[0];
-        const brand = parts[1];
-        const note = parts[2];
-        const volume = parts[3] || '100ML';
-        const id = BASE_SLOTS_COUNT + idx + 1;
-        const item = {
-          id,
-          code,
-          stockKey: code,
-          padded3: code.toLowerCase(),
-          warehouse: 'extra361',
-          brand,
-          note: `${brand} ${note}`,
-          volume
-        };
-        item.displayTitle = getDisplayTitle(item);
-        item.category = getProductCategory(item);
-        items.push(item);
-      });
 
       catalog = items;
       visibleCatalog = catalog.filter(item => !HIDDEN_SET.has(item.id));
@@ -1558,10 +1354,7 @@ Gucci Bloom Intense`.split('\n');
           return codeLower.includes(normalizedQ) || codeCompact.includes(normalizedQ) || (numericQuery && lIdxStr === numericQuery);
         }
 
-        const localNumStr = isLaoLuoId(item.id)
-          ? String(getLaoLuoIndex(item.id))
-          : (item.id <= DIRECT_STYLES_COUNT ? String(item.id) : '');
-
+        const localNumStr = isLaoLuoId(item.id) ? String(getLaoLuoIndex(item.id)) : String(item.id);
         return (
           codeLower.includes(normalizedQ) ||
           codeCompact.includes(normalizedQ) ||
