@@ -1126,6 +1126,13 @@ Gucci Bloom Intense`.split('\n');
     const toggleSelectedOnlyBtn = document.getElementById('toggle-selected-only-btn');
     const toggleInStockOnlyBtn = document.getElementById('toggle-instock-only-btn');
     const stylesCountBadge = document.getElementById('styles-count-badge');
+    const heroStylesCount = document.getElementById('hero-styles-count');
+
+    function updateHeroInStockCount() {
+      if (!heroStylesCount) return;
+      const inStockCount = visibleCatalog.filter(item => !isProductRestocking(item)).length;
+      heroStylesCount.textContent = `${inStockCount} ${inStockCount === 1 ? 'Style' : 'Styles'} Ready`;
+    }
     const collectionLabel = document.getElementById('collection-label');
     const resetFiltersInlineBtn = document.getElementById('reset-filters-inline-btn');
     const emptyFilterState = document.getElementById('empty-filter-state');
@@ -1645,6 +1652,7 @@ Gucci Bloom Intense`.split('\n');
 
         liveStockMap = normalizedMap;
         stockLoaded = true;
+        updateHeroInStockCount();
 
         if (!stockChanged) return;
 
@@ -1955,6 +1963,7 @@ Gucci Bloom Intense`.split('\n');
     });
 
     buildCatalog();
+    updateHeroInStockCount();
     renderBrandPills();
     renderCatalogGrid();
     updateSelectionSummaryUI();
