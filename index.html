@@ -19,7 +19,9 @@
   <link rel="preconnect" href="https://wsrv.nl" crossorigin />
 
   <script>
-    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
     window.scrollTo(0, 0);
   </script>
 
@@ -676,10 +678,10 @@ Gucci Bloom Intense`.split('\n');
       'L-065': { brand: 'Jean Paul Gaultier', name: 'Jean Paul Gaultier Le Beau Le Parfum', volume: '125ML' },
       'L-081': { brand: 'Parfums de Marly', name: 'Parfums de Marly Valaya Exclusif', volume: '75ML' },
       'L-085': { brand: 'Dior', name: 'Dior Homme Intense', volume: '100ML' },
-      'L-110': { brand: 'Armani', name: 'Armani Acqua di Giò Mini Gift Box', volume: '4x30ML' },
+      'L-110': { brand: 'Armani', name: 'Armani Acqua di Giò Mini Gift Box', volume: '30ML × 4' },
       'L-111': { brand: 'Versace', name: 'Versace Mini Gift Box', volume: 'SET' },
       'L-112': { brand: 'Valentino', name: 'Valentino Mini Gift Box', volume: 'SET' },
-      'L-115': { brand: 'Le Labo', name: 'Le Labo Mini Gift Box', volume: '4x30ML' },
+      'L-115': { brand: 'Le Labo', name: 'Le Labo Mini Gift Box', volume: '30ML × 4' },
       'L-117': { brand: 'Bond No. 9', name: 'Bond No. 9 New York Nights', volume: '100ML' },
       'L-118': { brand: 'Bond No. 9', name: 'Bond No. 9 Madison Avenue', volume: '100ML' },
       'L-127': { brand: 'Prada', name: 'Prada Paradigme', volume: '100ML' },
@@ -721,7 +723,34 @@ Gucci Bloom Intense`.split('\n');
       'L-200': { brand: 'Xerjoff', name: 'Xerjoff Naxos', volume: '100ML' }
     };
 
-    const VERIFIED_VOLUMES = { 1: '100ML', 2: '100ML', 3: '100ML', 4: '100ML', 5: '70ML', 6: '100ML', 7: '90ML', 8: '90ML', 9: '100ML', 14: '100ML', 61: '100ML', 171: '100ML' };
+    const VERIFIED_VOLUMES = {
+      1: '100ML', 2: '100ML', 3: '100ML', 4: '100ML', 5: '70ML', 6: '100ML',
+      7: '90ML', 8: '90ML', 9: '100ML', 14: '100ML', 61: '100ML',
+      151: '30ML × 4', 152: '30ML × 4', 153: '30ML × 4',
+      154: '30ML × 4', 155: '25ML × 4', 156: '11ML × 5',
+      171: '100ML'
+    };
+
+    // Differentiate same-brand duplicate names or multi-size variants across the catalog
+    const DISPLAY_TITLE_OVERRIDES = {
+      '#05': 'Baccarat Rouge 540 EDP (70ML)',
+      '#25': 'Baccarat Rouge 540 (70ML · Alt. Style)',
+      '#76': 'Baccarat Rouge 540 (200ML)',
+      '#154': 'Mini Gift Box (30ML × 4)',
+      '#156': 'Mini Gift Box (11ML × 5)',
+      '#07': 'Libre (90ML)',
+      '#172': 'Libre (125ML)',
+      '#56': 'Le Beau (125ML)',
+      '#111': 'Le Beau (100ML)',
+      '#81': 'Her Elixir de Parfum (100ML)',
+      'L-182': 'Her Elixir de Parfum (100ML · Alt. Style)',
+      '#112': 'Goddess (125ML)',
+      'L-186': 'Goddess (100ML)',
+      '#135': 'Flora Gorgeous Gardenia (100ML)',
+      '#149': 'Flora Gorgeous Gardenia (100ML · Alt. Style)',
+      '#157': 'I Want Choo (100ML)',
+      'L-189': 'I Want Choo (100ML · Alt. Style)'
+    };
 
     function escapeHtml(str) {
       return String(str || '')
@@ -737,6 +766,9 @@ Gucci Bloom Intense`.split('\n');
 
     function getDisplayTitle(item) {
       if (!item) return '';
+      if (DISPLAY_TITLE_OVERRIDES[item.code]) {
+        return DISPLAY_TITLE_OVERRIDES[item.code];
+      }
       let name = item.note || `${item.brand} ${item.code}`;
       const aliases = {
         'Maison Francis Kurkdjian': ['Maison Francis Kurkdjian', 'MFK'],
@@ -997,6 +1029,7 @@ Gucci Bloom Intense`.split('\n');
           volume: VERIFIED_VOLUMES[id] || (id % 2 === 0 ? '125ML' : '100ML')
         };
         item.displayTitle = getDisplayTitle(item);
+        item.category = getProductCategory(item);
         items.push(item);
       }
 
@@ -1018,6 +1051,7 @@ Gucci Bloom Intense`.split('\n');
           volume: meta.volume || '100ML'
         };
         item.displayTitle = getDisplayTitle(item);
+        item.category = getProductCategory(item);
         items.push(item);
       }
 
@@ -1150,7 +1184,10 @@ Gucci Bloom Intense`.split('\n');
         const item = catalog[id - 1];
         const qty = selection[id];
         const exportCode = item.stockKey; // YYX-01..YYX-176 or L-001..L-200
-        lines.push(`${exportCode} - ${item.note || item.brand} × ${qty}`);
+        const quoteLabel = DISPLAY_TITLE_OVERRIDES[item.code]
+          ? `${item.brand} ${item.displayTitle}`
+          : (item.note || `${item.brand} ${item.displayTitle}`);
+        lines.push(`${exportCode} - ${quoteLabel} × ${qty}`);
         if (TARGET_BRANDS.includes(item.brand)) { brandTotals[item.brand] = (brandTotals[item.brand] || 0) + qty; }
       });
       const matchedBrands = TARGET_BRANDS.filter(brand => brandTotals[brand] > 0).sort((a, b) => brandTotals[b] - brandTotals[a]);
@@ -1242,7 +1279,7 @@ Gucci Bloom Intense`.split('\n');
       let html = `<button type="button" data-brand="All" class="brand-pill ${activeBrand === 'All' ? 'active' : ''}"><span>All</span><span class="pill-count">${visibleCatalog.length}</span></button>`;
       if (miniCount > 0) {
         const safeMini = escapeHtml(MINI_FILTER_KEY);
-        html += `<button type="button" data-brand="${safeMini}" class="brand-pill ${activeBrand === MINI_FILTER_KEY ? 'active' : ''}"><span>${safeMini}</span></button>`;
+        html += `<button type="button" data-brand="${safeMini}" class="brand-pill ${activeBrand === MINI_FILTER_KEY ? 'active' : ''}"><span>${safeMini}</span><span class="pill-count">${miniCount}</span></button>`;
       }
       sortedBrands.forEach(brand => {
         const isActive = activeBrand === brand;
@@ -1277,6 +1314,7 @@ Gucci Bloom Intense`.split('\n');
         const brandLower = normalizeSearchText(item.brand);
         const noteLower = normalizeSearchText(item.note || '');
         const displayLower = normalizeSearchText(item.displayTitle || '');
+        const categoryLower = normalizeSearchText(item.category || '');
         const padded3 = item.padded3;
 
         if (isLQuery) {
@@ -1293,6 +1331,7 @@ Gucci Bloom Intense`.split('\n');
           brandLower.includes(q) ||
           noteLower.includes(q) ||
           displayLower.includes(q) ||
+          categoryLower.includes(q) ||
           padded3.includes(normalizedQ) ||
           (numericQuery && localNumStr === numericQuery)
         );
@@ -1325,10 +1364,10 @@ Gucci Bloom Intense`.split('\n');
       const isSelected = qty > 0;
       const primaryUrl = getCandidateUrls(item.id, false)[0];
       const isEager = globalIndex < 8;
-      const category = getProductCategory(item);
+      const category = item.category || getProductCategory(item);
       const safeBrand = escapeHtml(item.brand.toUpperCase());
       const safeDisplayTitle = escapeHtml(item.displayTitle);
-      const safeAlt = escapeHtml(`${item.code} ${item.note || item.brand}`);
+      const safeAlt = escapeHtml(`${item.code} ${item.brand} ${item.displayTitle}`);
       return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${safeAlt}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${safeBrand}</div><div class="card-title">${safeDisplayTitle}</div><div class="card-meta-row"><span class="card-vol-text">${escapeHtml(item.volume)}</span>${category ? `<span class="card-cat-tag">${category}</span>` : ''}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
     }
 
@@ -1507,7 +1546,7 @@ Gucci Bloom Intense`.split('\n');
       modalCodeText.textContent = item.code;
       modalBrandName.textContent = item.brand;
       modalProductTitle.textContent = item.displayTitle;
-      const category = getProductCategory(item);
+      const category = item.category || getProductCategory(item);
       modalSpecSubtitle.textContent = category ? `${item.volume} · ${category}` : item.volume;
       modalFilterBrandLabel.textContent = isMiniPerfume(item) ? `View all ${MINI_FILTER_KEY}` : `View all ${item.brand} styles`;
       syncModalStockControls(item);
@@ -1518,7 +1557,7 @@ Gucci Bloom Intense`.split('\n');
       const cachedThumb = rawCardSrc && !rawCardSrc.startsWith('data:') ? rawCardSrc : '';
       modalImage.dataset.pid = String(numericId);
       modalImage.dataset.stage = '0';
-      modalImage.alt = `${item.code} ${item.note || item.brand}`;
+      modalImage.alt = `${item.code} ${item.brand} ${item.displayTitle}`;
       modalQtyInput.value = String(isProductRestocking(item) ? 0 : qty);
       if (cachedThumb) {
         modalImage.onload = null;
