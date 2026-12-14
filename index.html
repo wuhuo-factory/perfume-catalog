@@ -763,21 +763,14 @@ Gucci Bloom Intense`.split('\n');
       141: 'Unisex', 142: 'Men', 143: 'Women', 144: 'Women', 145: 'Men', 146: 'Unisex', 147: 'Unisex', 148: 'Unisex', 149: 'Women', 150: 'Men'
     };
 
-    // Differentiate same-brand duplicate names or multi-size variants across the catalog
+    // Differentiate same-brand duplicate names (milliliter labels retained only for Gift Sets)
     const DISPLAY_TITLE_OVERRIDES = {
-      '#05': 'Baccarat Rouge 540 EDP (70ML)',
-      '#25': 'Baccarat Rouge 540 (70ML · Alt. Style)',
-      '#76': 'Baccarat Rouge 540 (200ML)',
+      '#25': 'Baccarat Rouge 540 (Alt. Style)',
       '#154': 'Mini Gift Box (30ML × 4)',
       '#156': 'Mini Gift Box (11ML × 5)',
-      '#07': 'Libre (90ML)',
-      '#172': 'Libre (125ML)',
-      '#81': 'Her Elixir de Parfum (100ML)',
-      'L-182': 'Her Elixir de Parfum (100ML · Alt. Style)',
-      '#113': 'Goddess (100ML)',
-      'L-186': 'Goddess (100ML · Alt. Style)',
-      '#157': 'I Want Choo (100ML)',
-      'L-189': 'I Want Choo (100ML · Alt. Style)'
+      'L-182': 'Her Elixir de Parfum (Alt. Style)',
+      'L-186': 'Goddess (Alt. Style)',
+      'L-189': 'I Want Choo (Alt. Style)'
     };
 
     function escapeHtml(str) {
@@ -820,7 +813,11 @@ Gucci Bloom Intense`.split('\n');
           }
         }
       }
-      return name.replace(/\s*\(Female\)\s*$/i, '').trim();
+      name = name.replace(/\s*\(Female\)\s*$/i, '').trim();
+      if (getProductCategory(item) !== 'Gift Set') {
+        name = name.replace(/\s*\(?\d+\s*ML\)?/gi, '').trim();
+      }
+      return name;
     }
 
     function getProductCategory(item) {
