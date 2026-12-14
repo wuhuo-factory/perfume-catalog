@@ -112,7 +112,7 @@ def to_int_qty(val):
 def parse_direct_sheet(wb, target_labels=None):
     """解析直营香水库存表 (YYX-01 ~ YYX-176)，支持多仓库存自动相加"""
     if target_labels is None:
-        target_labels = ["CA", "YX", "CJ"]
+        target_labels = ["CA", "YX", "CJ", "03CA"]
     elif isinstance(target_labels, str):
         target_labels = [target_labels]
 
