@@ -35,7 +35,7 @@ TENCENT_COOKIE = "".join(
     line.strip().strip('"').strip("'") for line in _raw_cookie.splitlines()
 ).replace("\r", "").replace("\n", "").strip()
 
-DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ"]
+DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
 LOCAL_XLSX_PATH = "收购阿里共享表格.xlsx"
 LOCAL_STOCK_JSON = "stock.json"
 IMAGES_OUTPUT_DIR = "images"
