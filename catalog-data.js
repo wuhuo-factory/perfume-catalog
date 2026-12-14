@@ -675,9 +675,49 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Carolina Herrera Good Girl",
       "volume": "80ML"
     },
+    "L-002": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Oud Wood",
+      "volume": "100ML"
+    },
+    "L-003": {
+      "brand": "Creed",
+      "name": "Creed Aventus",
+      "volume": "100ML"
+    },
     "L-004": {
       "brand": "Chanel",
       "name": "Chanel Coco Mademoiselle Eau de Parfum Intense",
+      "volume": "100ML"
+    },
+    "L-005": {
+      "brand": "Versace",
+      "name": "Versace Eros Parfum",
+      "volume": "100ML"
+    },
+    "L-006": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born In Roma",
+      "volume": "100ML"
+    },
+    "L-007": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton Imagination",
+      "volume": "100ML"
+    },
+    "L-008": {
+      "brand": "Dior",
+      "name": "Dior Sauvage Elixir",
+      "volume": "100ML"
+    },
+    "L-009": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Fucking Fabulous",
+      "volume": "100ML"
+    },
+    "L-010": {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne Phantom",
       "volume": "100ML"
     },
     "L-011": {
@@ -690,9 +730,49 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Paco Rabanne 1 Million Royal",
       "volume": "100ML"
     },
+    "L-013": {
+      "brand": "Dior",
+      "name": "Dior Sauvage EDP",
+      "volume": "100ML"
+    },
+    "L-014": {
+      "brand": "Creed",
+      "name": "Creed Virgin Island Water",
+      "volume": "100ML"
+    },
+    "L-015": {
+      "brand": "Chanel",
+      "name": "Chanel Bleu de Chanel EDP",
+      "volume": "100ML"
+    },
     "L-016": {
       "brand": "Yves Saint Laurent",
       "name": "Yves Saint Laurent MYSLF Le Parfum",
+      "volume": "100ML"
+    },
+    "L-017": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born In Roma Intense",
+      "volume": "100ML"
+    },
+    "L-018": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Tobacco Vanille",
+      "volume": "100ML"
+    },
+    "L-019": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Le Male Elixir",
+      "volume": "125ML"
+    },
+    "L-020": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born in Roma Green Stravaganza",
+      "volume": "100ML"
+    },
+    "L-021": {
+      "brand": "Creed",
+      "name": "Creed Millésime Impérial",
       "volume": "100ML"
     },
     "L-022": {
@@ -700,20 +780,135 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Louis Vuitton Météore",
       "volume": "100ML"
     },
+    "L-023": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton Ombre Nomade",
+      "volume": "100ML"
+    },
+    "L-024": {
+      "brand": "Valentino",
+      "name": "Valentino Donna Born in Roma Green Stravaganza",
+      "volume": "100ML"
+    },
+    "L-025": {
+      "brand": "Initio",
+      "name": "Initio Oud for Greatness",
+      "volume": "90ML"
+    },
+    "L-026": {
+      "brand": "Armani",
+      "name": "Armani Stronger With You Absolutely",
+      "volume": "100ML"
+    },
+    "L-027": {
+      "brand": "Dior",
+      "name": "Dior Miss Dior Eau de Parfum",
+      "volume": "100ML"
+    },
+    "L-028": {
+      "brand": "Xerjoff",
+      "name": "Xerjoff Erba Pura",
+      "volume": "100ML"
+    },
+    "L-029": {
+      "brand": "Creed",
+      "name": "Creed Absolu Aventus",
+      "volume": "75ML"
+    },
     "L-030": {
       "brand": "Carolina Herrera",
       "name": "Carolina Herrera Very Good Girl",
       "volume": "80ML"
+    },
+    "L-031": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent MYSLF",
+      "volume": "100ML"
+    },
+    "L-032": {
+      "brand": "Prada",
+      "name": "Prada Paradoxe Intense",
+      "volume": "90ML"
+    },
+    "L-033": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Black Orchid",
+      "volume": "100ML"
+    },
+    "L-034": {
+      "brand": "Creed",
+      "name": "Creed Himalaya",
+      "volume": "100ML"
+    },
+    "L-035": {
+      "brand": "Burberry",
+      "name": "Burberry Her",
+      "volume": "100ML"
     },
     "L-036": {
       "brand": "Carolina Herrera",
       "name": "Carolina Herrera 212 Sexy Men",
       "volume": "100ML"
     },
+    "L-037": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Y EDP",
+      "volume": "100ML"
+    },
+    "L-038": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Black Opium",
+      "volume": "90ML"
+    },
+    "L-039": {
+      "brand": "Valentino",
+      "name": "Valentino Donna Born in Roma",
+      "volume": "100ML"
+    },
+    "L-040": {
+      "brand": "Gucci",
+      "name": "Gucci Flora Gorgeous Jasmine",
+      "volume": "100ML"
+    },
+    "L-041": {
+      "brand": "Versace",
+      "name": "Versace Eros Flame",
+      "volume": "100ML"
+    },
     "L-042": {
       "brand": "Jean Paul Gaultier",
       "name": "Jean Paul Gaultier Le Male Elixir Absolu",
       "volume": "125ML"
+    },
+    "L-043": {
+      "brand": "Versace",
+      "name": "Versace Eros EDP",
+      "volume": "100ML"
+    },
+    "L-044": {
+      "brand": "Parfums de Marly",
+      "name": "Parfums de Marly Layton",
+      "volume": "125ML"
+    },
+    "L-045": {
+      "brand": "Parfums de Marly",
+      "name": "Parfums de Marly Delina",
+      "volume": "75ML"
+    },
+    "L-046": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Libre",
+      "volume": "90ML"
+    },
+    "L-047": {
+      "brand": "Parfums de Marly",
+      "name": "Parfums de Marly Althaïr",
+      "volume": "125ML"
+    },
+    "L-048": {
+      "brand": "Dior",
+      "name": "Dior J'adore",
+      "volume": "100ML"
     },
     "L-049": {
       "brand": "Dior",
@@ -725,9 +920,19 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Armani Acqua di Giò Profumo",
       "volume": "100ML"
     },
+    "L-051": {
+      "brand": "Chanel",
+      "name": "Chanel Chance Eau Splendide",
+      "volume": "100ML"
+    },
     "L-052": {
       "brand": "Chanel",
       "name": "Chanel Chance Eau Tendre EDP",
+      "volume": "100ML"
+    },
+    "L-053": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton Afternoon Swim",
       "volume": "100ML"
     },
     "L-054": {
@@ -735,15 +940,50 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Parfums de Marly Greenley",
       "volume": "125ML"
     },
+    "L-055": {
+      "brand": "Creed",
+      "name": "Creed Silver Mountain Water",
+      "volume": "100ML"
+    },
+    "L-056": {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "MFK Baccarat Rouge 540",
+      "volume": "70ML"
+    },
+    "L-057": {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "MFK Baccarat Rouge 540 Extrait",
+      "volume": "200ML"
+    },
     "L-058": {
       "brand": "Xerjoff",
       "name": "Xerjoff Alexandria II",
+      "volume": "100ML"
+    },
+    "L-059": {
+      "brand": "Chanel",
+      "name": "Chanel Coco Mademoiselle",
+      "volume": "100ML"
+    },
+    "L-060": {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "MFK Oud Silk Mood",
+      "volume": "70ML"
+    },
+    "L-061": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Lost Cherry",
       "volume": "100ML"
     },
     "L-062": {
       "brand": "Louis Vuitton",
       "name": "Louis Vuitton Orage",
       "volume": "100ML"
+    },
+    "L-063": {
+      "brand": "Carolina Herrera",
+      "name": "Carolina Herrera Good Girl Blush",
+      "volume": "80ML"
     },
     "L-064": {
       "brand": "Paco Rabanne",
@@ -755,20 +995,110 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Jean Paul Gaultier Le Beau Le Parfum",
       "volume": "125ML"
     },
+    "L-066": {
+      "brand": "Carolina Herrera",
+      "name": "Carolina Herrera Bad Boy Elixir",
+      "volume": "100ML"
+    },
+    "L-067": {
+      "brand": "Prada",
+      "name": "Prada Luna Rossa Ocean Le Parfum",
+      "volume": "100ML"
+    },
+    "L-068": {
+      "brand": "Le Labo",
+      "name": "Le Labo Santal 33",
+      "volume": "100ML"
+    },
+    "L-069": {
+      "brand": "Valentino",
+      "name": "Valentino Donna Born In Roma Intense",
+      "volume": "100ML"
+    },
+    "L-070": {
+      "brand": "Bond No. 9",
+      "name": "Bond No. 9 TriBeCa",
+      "volume": "100ML"
+    },
+    "L-071": {
+      "brand": "Bond No. 9",
+      "name": "Bond No. 9 Lafayette Street",
+      "volume": "100ML"
+    },
+    "L-072": {
+      "brand": "Initio",
+      "name": "Initio Side Effect",
+      "volume": "90ML"
+    },
+    "L-073": {
+      "brand": "Azzaro",
+      "name": "Azzaro The Most Wanted Parfum",
+      "volume": "100ML"
+    },
+    "L-074": {
+      "brand": "Dolce & Gabbana",
+      "name": "Dolce & Gabbana Light Blue Pour Homme",
+      "volume": "125ML"
+    },
+    "L-075": {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne 1 Million",
+      "volume": "100ML"
+    },
+    "L-076": {
+      "brand": "Hugo Boss",
+      "name": "Hugo Boss Bottled Absolu",
+      "volume": "100ML"
+    },
+    "L-077": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born in Roma Extradose",
+      "volume": "100ML"
+    },
+    "L-078": {
+      "brand": "Armani",
+      "name": "Armani Stronger With You Intensely",
+      "volume": "100ML"
+    },
+    "L-079": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Gaultier Divine",
+      "volume": "100ML"
+    },
+    "L-080": {
+      "brand": "Lancome",
+      "name": "Lancome La Vie Est Belle",
+      "volume": "75ML"
+    },
     "L-081": {
       "brand": "Parfums de Marly",
       "name": "Parfums de Marly Valaya Exclusif",
       "volume": "75ML"
+    },
+    "L-082": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Neroli Portofino",
+      "volume": "100ML"
     },
     "L-083": {
       "brand": "Louis Vuitton",
       "name": "Louis Vuitton L'Immensité",
       "volume": "100ML"
     },
+    "L-084": {
+      "brand": "Gucci",
+      "name": "Gucci Bloom",
+      "volume": "100ML"
+    },
     "L-085": {
       "brand": "Dior",
       "name": "Dior Homme Intense",
       "volume": "100ML"
+    },
+    "L-086": {
+      "brand": "Kilian",
+      "name": "Kilian Angels' Share",
+      "volume": "50ML"
     },
     "L-087": {
       "brand": "Burberry",
@@ -780,14 +1110,74 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Paco Rabanne Million Gold For Her Parfum",
       "volume": "100ML"
     },
+    "L-089": {
+      "brand": "Armani",
+      "name": "Armani Sì Passione",
+      "volume": "100ML"
+    },
+    "L-090": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Ombré Leather",
+      "volume": "100ML"
+    },
+    "L-091": {
+      "brand": "Armani",
+      "name": "Armani Acqua di Giò",
+      "volume": "100ML"
+    },
     "L-092": {
       "brand": "Yves Saint Laurent",
       "name": "Yves Saint Laurent L'Homme EDP",
       "volume": "100ML"
     },
+    "L-093": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Mon Paris",
+      "volume": "90ML"
+    },
+    "L-094": {
+      "brand": "Hermes",
+      "name": "Hermès Terre d'Hermès",
+      "volume": "100ML"
+    },
+    "L-095": {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne Invictus",
+      "volume": "100ML"
+    },
+    "L-096": {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Vanilla Sex",
+      "volume": "100ML"
+    },
+    "L-097": {
+      "brand": "Kayali",
+      "name": "Kayali Yum Boujee Marshmallow | 81",
+      "volume": "100ML"
+    },
+    "L-098": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Libre Intense",
+      "volume": "90ML"
+    },
     "L-099": {
       "brand": "Le Labo",
       "name": "Le Labo Another 13",
+      "volume": "100ML"
+    },
+    "L-100": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent MYSLF L'Absolu",
+      "volume": "100ML"
+    },
+    "L-101": {
+      "brand": "Gucci",
+      "name": "Gucci Flora Gorgeous Gardenia",
+      "volume": "100ML"
+    },
+    "L-102": {
+      "brand": "Dior",
+      "name": "Dior Hypnotic Poison",
       "volume": "100ML"
     },
     "L-103": {
@@ -799,6 +1189,31 @@ window.WUHUO_CATALOG_DATA = {
       "brand": "Valentino",
       "name": "Valentino Donna Born in Roma Ivory EDP",
       "volume": "100ML"
+    },
+    "L-105": {
+      "brand": "Gucci",
+      "name": "Gucci Guilty Pour Femme",
+      "volume": "90ML"
+    },
+    "L-106": {
+      "brand": "Gucci",
+      "name": "Gucci Guilty Pour Homme",
+      "volume": "90ML"
+    },
+    "L-107": {
+      "brand": "Dior",
+      "name": "Dior Mini Gift Box",
+      "volume": "SET"
+    },
+    "L-108": {
+      "brand": "Creed",
+      "name": "Creed Mini Gift Box",
+      "volume": "30ML × 4"
+    },
+    "L-109": {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "MFK Mini Gift Box",
+      "volume": "30ML × 4"
     },
     "L-110": {
       "brand": "Armani",
@@ -820,6 +1235,11 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Chanel 9-Piece Set (9×7.5ML)",
       "volume": "9×7.5ML"
     },
+    "L-114": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton Mini Gift Box",
+      "volume": "30ML × 4"
+    },
     "L-115": {
       "brand": "Le Labo",
       "name": "Le Labo Mini Gift Box",
@@ -840,19 +1260,54 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Bond No. 9 Madison Avenue",
       "volume": "100ML"
     },
+    "L-119": {
+      "brand": "Bond No. 9",
+      "name": "Bond No. 9 Greenwich Village",
+      "volume": "100ML"
+    },
+    "L-120": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Ultra Male",
+      "volume": "125ML"
+    },
     "L-121": {
       "brand": "Jean Paul Gaultier",
       "name": "Jean Paul Gaultier 4-Piece Set (4×40ML)",
       "volume": "4×40ML"
+    },
+    "L-122": {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "MFK Grand Soir",
+      "volume": "70ML"
+    },
+    "L-123": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Le Male Le Parfum",
+      "volume": "125ML"
     },
     "L-124": {
       "brand": "Fragrance Favorites",
       "name": "Discovery Gift Set for Her, 12-Piece Set (12×5ML)",
       "volume": "12×5ML"
     },
+    "L-125": {
+      "brand": "Valentino",
+      "name": "Valentino Purple Melancholia Uomo",
+      "volume": "100ML"
+    },
+    "L-126": {
+      "brand": "Valentino",
+      "name": "Valentino Purple Melancholia Donna",
+      "volume": "100ML"
+    },
     "L-127": {
       "brand": "Prada",
       "name": "Prada Paradigme",
+      "volume": "100ML"
+    },
+    "L-128": {
+      "brand": "Carolina Herrera",
+      "name": "Carolina Herrera Bad Boy Cobalt Elixir",
       "volume": "100ML"
     },
     "L-129": {
@@ -860,9 +1315,29 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Carolina Herrera Good Girl Sparkling Ice",
       "volume": "80ML"
     },
+    "L-130": {
+      "brand": "Kayali",
+      "name": "Kayali Vanilla | 28",
+      "volume": "100ML"
+    },
+    "L-131": {
+      "brand": "Versace",
+      "name": "Versace Bright Crystal",
+      "volume": "90ML"
+    },
     "L-132": {
       "brand": "Louis Vuitton",
       "name": "Louis Vuitton Coeur Battant EDP",
+      "volume": "100ML"
+    },
+    "L-133": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born In Roma Rockstud Noir",
+      "volume": "100ML"
+    },
+    "L-134": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Scandal Pour Homme Le Parfum",
       "volume": "100ML"
     },
     "L-135": {
@@ -870,10 +1345,20 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Valentino Born in Roma Donna Yellow Dream EDP",
       "volume": "100ML"
     },
+    "L-136": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton City of Stars",
+      "volume": "100ML"
+    },
     "L-137": {
       "brand": "Louis Vuitton",
       "name": "Louis Vuitton California Dream EDP",
       "volume": "100ML"
+    },
+    "L-138": {
+      "brand": "Yves Saint Laurent",
+      "name": "Yves Saint Laurent Black Opium",
+      "volume": "90ML"
     },
     "L-139": {
       "brand": "Chanel",
@@ -885,15 +1370,45 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Yves Saint Laurent Y Le Parfum",
       "volume": "100ML"
     },
+    "L-141": {
+      "brand": "Carolina Herrera",
+      "name": "Carolina Herrera La Bomba",
+      "volume": "80ML"
+    },
+    "L-142": {
+      "brand": "Carolina Herrera",
+      "name": "Carolina Herrera 212 Men",
+      "volume": "100ML"
+    },
     "L-143": {
       "brand": "Viktor & Rolf",
       "name": "Viktor & Rolf Spicebomb",
+      "volume": "90ML"
+    },
+    "L-144": {
+      "brand": "Viktor & Rolf",
+      "name": "Viktor & Rolf Spicebomb Extreme",
       "volume": "90ML"
     },
     "L-145": {
       "brand": "Carolina Herrera",
       "name": "Carolina Herrera Good Girl Blush Tweed Talk",
       "volume": "80ML"
+    },
+    "L-146": {
+      "brand": "Valentino",
+      "name": "Valentino Uomo Born In Roma Coral Fantasy",
+      "volume": "100ML"
+    },
+    "L-147": {
+      "brand": "Valentino",
+      "name": "Valentino Donna Born In Roma Coral Fantasy",
+      "volume": "100ML"
+    },
+    "L-148": {
+      "brand": "Byredo",
+      "name": "Byredo Rose of No Man's Land",
+      "volume": "100ML"
     },
     "L-149": {
       "brand": "Byredo",
@@ -915,6 +1430,11 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Creed Aventus For Her",
       "volume": "100ML"
     },
+    "L-153": {
+      "brand": "Dolce & Gabbana",
+      "name": "Dolce & Gabbana Light Blue Summer Vibes",
+      "volume": "125ML"
+    },
     "L-154": {
       "brand": "Dior",
       "name": "Dior Miss Dior Essence",
@@ -923,6 +1443,11 @@ window.WUHUO_CATALOG_DATA = {
     "L-155": {
       "brand": "Afnan",
       "name": "Afnan 9 PM EDP",
+      "volume": "100ML"
+    },
+    "L-156": {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne Invictus Victory Elixir",
       "volume": "100ML"
     },
     "L-157": {
@@ -949,6 +1474,11 @@ window.WUHUO_CATALOG_DATA = {
       "brand": "Marc Jacobs",
       "name": "Marc Jacobs Decadence",
       "volume": "100ML"
+    },
+    "L-162": {
+      "brand": "Armani",
+      "name": "Armani Code EDP",
+      "volume": "125ML"
     },
     "L-163": {
       "brand": "Afnan",
@@ -990,6 +1520,21 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Viktor & Rolf Flowerbomb",
       "volume": "100ML"
     },
+    "L-171": {
+      "brand": "Chanel",
+      "name": "Chanel N°5 EDP",
+      "volume": "100ML"
+    },
+    "L-172": {
+      "brand": "Dior",
+      "name": "Dior Fahrenheit",
+      "volume": "100ML"
+    },
+    "L-173": {
+      "brand": "Chanel",
+      "name": "Chanel Bleu de Chanel Parfum",
+      "volume": "100ML"
+    },
     "L-174": {
       "brand": "Paco Rabanne",
       "name": "Paco Rabanne 1 Million Elixir Parfum Intense",
@@ -1004,6 +1549,16 @@ window.WUHUO_CATALOG_DATA = {
       "brand": "Chanel",
       "name": "Chanel 1957",
       "volume": "75ML"
+    },
+    "L-177": {
+      "brand": "Chanel",
+      "name": "Chanel Coco Noir",
+      "volume": "100ML"
+    },
+    "L-178": {
+      "brand": "Louis Vuitton",
+      "name": "Louis Vuitton Météore",
+      "volume": "100ML"
     },
     "L-179": {
       "brand": "Louis Vuitton",
@@ -1045,6 +1600,11 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Burberry Goddess",
       "volume": "100ML"
     },
+    "L-187": {
+      "brand": "Lancome",
+      "name": "Lancome La Vie Est Belle L'Elixir",
+      "volume": "100ML"
+    },
     "L-188": {
       "brand": "Dolce & Gabbana",
       "name": "Dolce & Gabbana Your Devotion",
@@ -1065,9 +1625,19 @@ window.WUHUO_CATALOG_DATA = {
       "name": "Mugler Angel",
       "volume": "100ML"
     },
+    "L-192": {
+      "brand": "Dior",
+      "name": "Dior Sauvage EDT",
+      "volume": "100ML"
+    },
     "L-193": {
       "brand": "Armani",
       "name": "Emporio Armani Power Of You",
+      "volume": "100ML"
+    },
+    "L-194": {
+      "brand": "Chanel",
+      "name": "Chanel Gabrielle",
       "volume": "100ML"
     },
     "L-195": {
@@ -1079,6 +1649,16 @@ window.WUHUO_CATALOG_DATA = {
       "brand": "Ariana Grande",
       "name": "Ariana Grande Cloud",
       "volume": "100ML"
+    },
+    "L-197": {
+      "brand": "Jo Milano",
+      "name": "Jo Milano Game of Spades Wildcard",
+      "volume": "100ML"
+    },
+    "L-198": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Jean Paul Gaultier Le Beau Narcisse",
+      "volume": "125ML"
     },
     "L-199": {
       "brand": "Jean Paul Gaultier",
@@ -1411,6 +1991,9 @@ window.WUHUO_CATALOG_DATA = {
     "B206": "Mini Gift Box (30ML × 4)",
     "B207": "Mini Gift Box (30ML × 4)",
     "B208": "4 in 1 Gift Set (4×30ML)",
-    "B209": "Mini Gift Box (30ML × 4)"
+    "B209": "Mini Gift Box (30ML × 4)",
+    "L-108": "Mini Gift Box (30ML × 4)",
+    "L-109": "Mini Gift Box (30ML × 4)",
+    "L-114": "Mini Gift Box (30ML × 4)"
   }
 };
