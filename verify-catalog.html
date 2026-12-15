@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WUHUO Catalog 677款 图文核对器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #0f172a; color: #e2e8f0; }
+  header { position: sticky; top: 0; z-index: 20; background: #1e293b; border-bottom: 1px solid #334155; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  h1 { margin: 0; font-size: 16px; color: #f8fafc; margin-right: 8px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { border: 1px solid #475569; background: #0f172a; color: #cbd5e1; padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .tab.active { background: #3b82f6; border-color: #3b82f6; color: #fff; font-weight: 600; }
+  .tab.warn { border-color: #f59e0b; color: #fcd34d; }
+  .tab.warn.active { background: #d97706; color: #fff; }
+  .tab.err { border-color: #ef4444; color: #fca5a5; }
+  .tab.err.active { background: #dc2626; color: #fff; }
+  input.search { background: #0f172a; border: 1px solid #475569; color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px; width: 200px; }
+  .spacer { flex: 1; }
+  .btn { border: none; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: #10b981; color: #052e16; }
+  .btn-primary:hover { background: #34d399; }
+  .btn-secondary { background: #334155; color: #f8fafc; }
+  .stats { font-size: 12px; color: #94a3b8; width: 100%; display: flex; gap: 16px; flex-wrap: wrap; }
+  main { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.flagged { border-color: #f59e0b; box-shadow: 0 0 0 1px #f59e0b inset; }
+  .card.missing-img { border-color: #ef4444; box-shadow: 0 0 0 1px #ef4444 inset; }
+  .card.edited { border-color: #10b981; }
+  .img-wrap { position: relative; background: #fff; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .img-err { display: none; color: #dc2626; font-size: 13px; font-weight: 700; text-align: center; padding: 12px; background: #fef2f2; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; }
+  .card.missing-img .img-wrap img { display: none; }
+  .card.missing-img .img-err { display: flex; }
+  .badge { position: absolute; top: 8px; left: 8px; background: rgba(15,23,42,0.88); color: #f8fafc; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; }
+  .badge-cat { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+  .cat-Men { background: #1d4ed8; color: #fff; }
+  .cat-Women { background: #be185d; color: #fff; }
+  .cat-Unisex { background: #6d28d9; color: #fff; }
+  .cat-GiftSet { background: #b45309; color: #fff; }
+  .flag-note { background: #451a03; color: #fcd34d; font-size: 12px; padding: 6px 10px; border-bottom: 1px solid #78350f; }
+  .fields { padding: 10px; display: grid; gap: 7px; }
+  .row { display: grid; grid-template-columns: 58px 1fr; gap: 6px; align-items: center; }
+  .row label { font-size: 12px; color: #94a3b8; }
+  .row input, .row select { width: 100%; background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 5px 7px; border-radius: 5px; font-size: 12.5px; }
+  .row input:focus, .row select:focus { outline: none; border-color: #3b82f6; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>WUHUO 677款 图文校对器</h1>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-filter="all">全部 (677)</button>
+    <button class="tab warn" data-filter="flagged">⚠️ 待核对 (<span id="cnt-flag">0</span>)</button>
+    <button class="tab err" data-filter="missing">❌ 缺图 (<span id="cnt-miss">0</span>)</button>
+    <button class="tab" data-filter="direct">#01-#176</button>
+    <button class="tab" data-filter="laoluo">L-001..200</button>
+    <button class="tab" data-filter="pdf">A1..B211</button>
+  </div>
+  <input class="search" id="search" placeholder="搜索编号 / 品牌 / 英文名..." />
+  <div class="spacer"></div>
+  <button class="btn btn-secondary" id="btn-img-pattern" title="若 #01-#176 图片名为 01.webp 或 1.jpg，系统会自动尝试多种后缀">自动匹配图片</button>
+  <button class="btn btn-primary" id="btn-export">导出 catalog-data.js</button>
+  <div class="stats" id="stats">正在加载 catalog-data.js ...</div>
+</header>
+<main id="grid"></main>
+
+<script src="./catalog-data.js"></script>
+<script>
+(function() {
+  const DATA = window.WUHUO_CATALOG_DATA;
+  if (!DATA) {
+    document.getElementById("stats").textContent = "❌ 未找到 catalog-data.js，请将本文件和 catalog-data.js、images/ 文件夹放在同一目录后再打开。";
+    return;
+  }
+
+  const flags = DATA.reviewFlags || {};
+  const items = [];
+
+  // 1. Direct #1..#176
+  for (let i = 0; i < DATA.directCount; i++) {
+    const num = i + 1;
+    const pad2 = String(num).padStart(2, "0");
+    const pad3 = String(num).padStart(3, "0");
+    const code = "#" + pad2;
+    items.push({
+      group: "direct",
+      idx: i,
+      num,
+      code,
+      brand: DATA.directBrands[i] || "",
+      name: DATA.directNames[i] || "",
+      volume: (DATA.verifiedVolumes && DATA.verifiedVolumes[String(num)]) || "",
+      category: (DATA.verifiedCategories && DATA.verifiedCategories[String(num)]) || "Unisex",
+      flag: flags[code] || "",
+      imgCandidates: [
+        `images/${num === 6 ? pad2 : num}%E6%AD%A3.webp`,
+        `images/${num}%E6%AD%A3.webp`,
+        `images/${pad2}%E6%AD%A3.webp`,
+        `images/${num}.webp`, `images/${pad2}.webp`, `images/${pad3}.webp`,
+        `images/${num}.jpg`,  `images/${pad2}.jpg`,  `images/${num}.png`
+      ],
+      missing: false,
+      edited: false
+    });
+  }
+
+  // 2. Lao Luo L-001..L-200
+  for (let i = 1; i <= DATA.laoLuoCount; i++) {
+    const code = "L-" + String(i).padStart(3, "0");
+    const ov = (DATA.laoLuoOverrides && DATA.laoLuoOverrides[code]) || {};
+    items.push({
+      group: "laoluo",
+      code,
+      brand: ov.brand || "",
+      name: ov.name || "",
+      volume: ov.volume || "",
+      category: ov.category || "Unisex",
+      flag: flags[code] || "",
+      imgCandidates: [`images/${code}.webp`, `images/${code}.png`, `images/${code}.jpg`],
+      missing: false,
+      edited: false
+    });
+  }
+
+  // 3. PDF A1..A290 + B201..B211
+  (DATA.pdfAbRaw || []).forEach((row, idx) => {
+    const parts = row.split("~");
+    const code = parts[0];
+    const cat = parts[4] || (DATA.pdfAbCategories && DATA.pdfAbCategories[code]) || "Unisex";
+    items.push({
+      group: "pdf",
+      idx,
+      code,
+      brand: parts[1] || "",
+      name: parts[2] || "",
+      volume: parts[3] || "",
+      category: cat,
+      flag: flags[code] || "",
+      imgCandidates: [`images/${code}.webp`, `images/${code}.png`, `images/${code}.jpg`],
+      missing: false,
+      edited: false
+    });
+  });
+
+  let activeFilter = "all";
+  let query = "";
+  const grid = document.getElementById("grid");
+
+  function updateCounters() {
+    const missCount = items.filter(x => x.missing).length;
+    const flagCount = items.filter(x => x.flag).length;
+    const editCount = items.filter(x => x.edited).length;
+    document.getElementById("cnt-miss").textContent = missCount;
+    document.getElementById("cnt-flag").textContent = flagCount;
+    const byCat = { Men: 0, Women: 0, Unisex: 0, "Gift Set": 0 };
+    items.forEach(x => { byCat[x.category] = (byCat[x.category] || 0) + 1; });
+    document.getElementById("stats").textContent =
+      `总计 ${items.length} 款 ｜ Men: ${byCat.Men} · Women: ${byCat.Women} · Unisex: ${byCat.Unisex} · Gift Set: ${byCat["Gift Set"]} ｜ 已修改: ${editCount} ｜ 缺图: ${missCount}`;
+  }
+
+  function loadWithFallback(imgEl, cardEl, item) {
+    let idx = 0;
+    function tryNext() {
+      if (idx >= item.imgCandidates.length) {
+        item.missing = true;
+        cardEl.classList.add("missing-img");
+        updateCounters();
+        return;
+      }
+      imgEl.src = item.imgCandidates[idx++];
+    }
+    imgEl.onerror = tryNext;
+    imgEl.onload = () => {
+      item.missing = false;
+      cardEl.classList.remove("missing-img");
+      updateCounters();
+    };
+    tryNext();
+  }
+
+  function render() {
+    grid.innerHTML = "";
+    const q = query.trim().toLowerCase();
+    const list = items.filter(it => {
+      if (activeFilter === "flagged" && !it.flag) return false;
+      if (activeFilter === "missing" && !it.missing) return false;
+      if (activeFilter === "direct" && it.group !== "direct") return false;
+      if (activeFilter === "laoluo" && it.group !== "laoluo") return false;
+      if (activeFilter === "pdf" && it.group !== "pdf") return false;
+      if (q) {
+        const hay = `${it.code} ${it.brand} ${it.name} ${it.volume} ${it.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const frag = document.createDocumentFragment();
+    list.forEach(it => {
+      const card = document.createElement("div");
+      card.className = "card" + (it.flag ? " flagged" : "") + (it.missing ? " missing-img" : "") + (it.edited ? " edited" : "");
+      const catCls = "cat-" + it.category.replace(/\s+/g, "");
+      card.innerHTML = `
+        <div class="img-wrap">
+          <img loading="lazy" alt="${it.code}" />
+          <div class="img-err"><div>❌ 找不到图片</div><div style="font-size:11px;margin-top:4px;font-weight:400;">已尝试: ${it.imgCandidates[0]}</div></div>
+          <span class="badge">${it.code}</span>
+          <span class="badge-cat ${catCls}">${it.category}</span>
+        </div>
+        ${it.flag ? `<div class="flag-note">⚠️ ${it.flag}</div>` : ""}
+        <div class="fields">
+          <div class="row"><label>品牌</label><input data-k="brand" value="${it.brand.replace(/"/g, '&quot;')}" /></div>
+          <div class="row"><label>产品名</label><input data-k="name" value="${it.name.replace(/"/g, '&quot;')}" /></div>
+          <div class="two-col">
+            <div class="row" style="grid-template-columns:42px 1fr;"><label>容量</label><input data-k="volume" value="${it.volume.replace(/"/g, '&quot;')}" /></div>
+            <div class="row" style="grid-template-columns:42px 1fr;"><label>人群</label>
+              <select data-k="category">
+                <option value="Men" ${it.category==="Men"?"selected":""}>Men</option>
+                <option value="Women" ${it.category==="Women"?"selected":""}>Women</option>
+                <option value="Unisex" ${it.category==="Unisex"?"selected":""}>Unisex</option>
+                <option value="Gift Set" ${it.category==="Gift Set"?"selected":""}>Gift Set</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+      const imgEl = card.querySelector("img");
+      loadWithFallback(imgEl, card, it);
+
+      card.querySelectorAll("input, select").forEach(el => {
+        el.addEventListener("input", () => {
+          it[el.dataset.k] = el.value.trim();
+          it.edited = true;
+          card.classList.add("edited");
+          if (el.dataset.k === "category") {
+            const b = card.querySelector(".badge-cat");
+            b.textContent = it.category;
+            b.className = "badge-cat cat-" + it.category.replace(/\s+/g, "");
+          }
+          updateCounters();
+        });
+      });
+
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+    updateCounters();
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  document.getElementById("search").addEventListener("input", e => {
+    query = e.target.value;
+    render();
+  });
+
+  document.getElementById("btn-export").addEventListener("click", () => {
+    const out = {
+      directCount: DATA.directCount,
+      laoLuoCount: DATA.laoLuoCount,
+      directBrands: [],
+      directNames: [],
+      verifiedVolumes: {},
+      verifiedCategories: {},
+      laoLuoOverrides: {},
+      pdfAbRaw: [],
+      pdfAbCategories: {},
+      displayTitleOverrides: DATA.displayTitleOverrides || {}
+    };
+    items.forEach(it => {
+      if (it.group === "direct") {
+        out.directBrands[it.idx] = it.brand;
+        out.directNames[it.idx] = it.name;
+        out.verifiedVolumes[String(it.num)] = it.volume;
+        out.verifiedCategories[String(it.num)] = it.category;
+      } else if (it.group === "laoluo") {
+        out.laoLuoOverrides[it.code] = {
+          brand: it.brand,
+          name: it.name,
+          volume: it.volume,
+          category: it.category
+        };
+      } else if (it.group === "pdf") {
+        out.pdfAbRaw.push(`${it.code}~${it.brand}~${it.name}~${it.volume}~${it.category}`);
+        out.pdfAbCategories[it.code] = it.category;
+      }
+    });
+    const content =
+      "// WUHUO FACTORY Fragrance Catalog Data (677 Styles: #01-#176 + L-001..L-200 + A1..A290 + B201..B211)\n" +
+      "window.WUHUO_CATALOG_DATA = " + JSON.stringify(out, null, 2) + ";\n";
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "catalog-data.js";
+    a.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
