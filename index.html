@@ -450,6 +450,7 @@
     const MINI_FILTER_KEY = 'Mini Sets';
     const BATCH_SIZE = 24;
     const STOCK_JSON_URL = './stock.json';
+    const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
     const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
@@ -867,6 +868,7 @@
     }
 
     // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
+    // Applies uniformly to all 677 styles (#01-#176, L-001..L-200, A1..A290, B201..B211).
     function isProductRestocking(itemOrId) {
       if (!stockLoaded) return false;
       const item = typeof itemOrId === 'object' ? itemOrId : catalog[itemOrId - 1];
@@ -1420,26 +1422,73 @@
       if (!detailsDialog.open) { pushModalHistoryIfNeeded(); detailsDialog.showModal(); }
     }
 
-    // Fetch real-time stock.json
+    function normalizeLiveStockKey(rawKey) {
+      const s = String(rawKey || '').trim().toUpperCase().replace(/[\s\.\u3002]+$/g, '').replace(/\s+/g, '');
+      // Lao Luo: L-001 / L1 / L-1 / CN-prefix 001 -> L-001
+      let m = s.match(/^(?:\u9999\u6C34|L-?)(\d+)$/);
+      if (m) {
+        return 'L-' + String(parseInt(m[1], 10)).padStart(3, '0');
+      }
+      // Direct warehouse: YYX-01 / YYX-1 / YYX-001 / #01 -> YYX-01..YYX-176
+      m = s.match(/^(?:YYX-?|#)(\d+)$/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        return 'YYX-' + (n < 100 ? String(n).padStart(2, '0') : String(n));
+      }
+      // LA 90670 WMS A/B series: A1 / A01 / A80. / B201 / B-201 -> A1..A290, B201..B211
+      m = s.match(/^([AB])-?0*(\d+)$/);
+      if (m) {
+        return m[1] + String(parseInt(m[2], 10));
+      }
+      return '';
+    }
+
+    async function fetchStockSource(url, ts) {
+      try {
+        const res = await fetch(`${url}?t=${ts}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const raw = (data && data.stock) ? data.stock : data;
+        if (!raw || typeof raw !== 'object') return null;
+        const map = {};
+        Object.keys(raw).forEach(rawKey => {
+          const qty = Number(raw[rawKey]);
+          if (isNaN(qty)) return;
+          const normKey = normalizeLiveStockKey(rawKey);
+          if (!normKey) return;
+          map[normKey] = (map[normKey] || 0) + Math.max(0, qty);
+        });
+        return map;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Fetch real-time stock.json (5 warehouses) and snapshot stock_ab.json (A/B warehouse) in parallel
     async function fetchLiveStock() {
       try {
-        const res = await fetch(`${STOCK_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const rawStock = (data && data.stock) ? data.stock : data;
-        if (!rawStock || typeof rawStock !== 'object') return;
+        const ts = Date.now();
+        const [mainMap, abMap] = await Promise.all([
+          fetchStockSource(STOCK_JSON_URL, ts),
+          fetchStockSource(STOCK_AB_JSON_URL, ts)
+        ]);
+        if (!mainMap && !abMap) return;
 
         const normalizedMap = {};
-        Object.keys(rawStock).forEach(rawKey => {
-          const cleanKey = String(rawKey).trim().toUpperCase();
-          const qty = Number(rawStock[rawKey]);
-          if (isNaN(qty)) return;
-          if (/^\u9999\u6C34\d{3}$/.test(cleanKey)) {
-            normalizedMap[cleanKey.replace('\u9999\u6C34', 'L-')] = qty;
-          } else {
-            normalizedMap[cleanKey] = qty;
-          }
-        });
+        const hasAbOverride = !!(abMap && Object.keys(abMap).length > 0);
+
+        if (mainMap) {
+          Object.keys(mainMap).forEach(k => {
+            // If dedicated stock_ab.json is present, let it own A/B keys so stale XB entries cannot override it
+            if (hasAbOverride && /^[AB]\d+$/.test(k)) return;
+            normalizedMap[k] = (normalizedMap[k] || 0) + mainMap[k];
+          });
+        }
+        if (hasAbOverride) {
+          Object.keys(abMap).forEach(k => {
+            normalizedMap[k] = (normalizedMap[k] || 0) + abMap[k];
+          });
+        }
 
         const prevLoaded = stockLoaded;
         const prevKeys = Object.keys(liveStockMap);
