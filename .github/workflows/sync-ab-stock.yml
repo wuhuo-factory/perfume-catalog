@@ -1,0 +1,41 @@
+name: Sync AB Stock Snapshot
+
+on:
+  push:
+    paths:
+      - 'ab_stock/**'
+      - 'update_ab_stock.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ab-stock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl
+
+      - name: Generate stock_ab.json from latest Excel in ab_stock/
+        run: python update_ab_stock.py
+
+      - name: Commit updated stock_ab.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet stock_ab.json; then
+            echo "No changes in stock_ab.json"
+          else
+            git add stock_ab.json
+            git commit -m "chore: update stock_ab.json from latest AB Excel"
+            git push
+          fi
