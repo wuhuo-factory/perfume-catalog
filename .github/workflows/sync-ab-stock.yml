@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 
 permissions:
+  concurrency:
+  group: stock-sync-main
+  cancel-in-progress: false
   contents: write
 
 jobs:
@@ -37,5 +40,5 @@ jobs:
           else
             git add stock_ab.json
             git commit -m "chore: update stock_ab.json from latest AB Excel"
+            git pull --rebase origin main
             git push
-          fi
