@@ -11,15 +11,19 @@ import openpyxl
 from openpyxl.styles.fills import Fill, PatternFill
 from PIL import Image
 
-# 兼容腾讯文档导出 Excel 中的空 <fill/> 样式标签
+# Handle empty <fill/> style nodes exported from Tencent Docs spreadsheets
 _orig_fill_from_tree = Fill.from_tree
+
+
 @classmethod
 def _safe_fill_from_tree(cls, node):
     res = _orig_fill_from_tree(node)
     return res if res is not None else PatternFill()
+
+
 Fill.from_tree = _safe_fill_from_tree
 
-# ==================== 配置区（全部敏感凭据均从环境变量读取） ====================
+# ==================== Configuration (all secrets from env) ====================
 def _clean_cookie_env(val):
     s = (val or "").strip()
     if s.startswith("(") and s.endswith(")"):
@@ -30,205 +34,72 @@ def _clean_cookie_env(val):
         s = s[1:-1].strip()
     return s
 
+
 def _clean_line_env(val, default=""):
     s = re.sub(r"[\r\n\t]+", "", (val or default)).strip()
     return s.strip('"').strip("'")
+
 
 GITHUB_TOKEN = _clean_line_env(os.environ.get("GITHUB_TOKEN"))
 GITHUB_OWNER = "wuhuo-factory"
 GITHUB_REPO = "perfume-catalog"
 GITHUB_FILE_PATH = "stock.json"
 
-# 腾讯文档接口与加密凭据（需在 GitHub Repository Secrets 中配置）
+# Tencent Docs export endpoints and credentials (configured via GitHub Secrets)
 EXPORT_OFFICE_URL = "https://docs.qq.com/v1/export/export_office"
 QUERY_PROGRESS_URL = "https://docs.qq.com/v1/export/query_progress"
 TENCENT_COOKIE = _clean_cookie_env(os.environ.get("TENCENT_COOKIE"))
 TENCENT_DOC_ID = _clean_line_env(os.environ.get("TENCENT_DOC_ID"))
 TENCENT_REFERER_URL = _clean_line_env(os.environ.get("TENCENT_REFERER_URL"), "https://docs.qq.com/")
 
-# 直营表合并计算这四个仓库的可售库存
+# Four direct US warehouses aggregated for YYX-01..YYX-176 (A/B 301 styles are synced via stock_ab.json)
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
 
-# 运行期临时文件（无需提交到仓库）
+# 376 real-time SKUs synced into stock.json (176 Direct + 200 Partner L-series)
+DIRECT_KEYS = [f"YYX-{i:02d}" if i < 100 else f"YYX-{i}" for i in range(1, 177)]
+PARTNER_KEYS = [f"L-{i:03d}" for i in range(1, 201)]
+
+# Unicode-escaped tokens for matching source workbook sheet names and SKU prefixes
+TOK_PERFUME = "\u9999\u6c34"
+TOK_US_WH = "\u7f8e\u4ed3"
+TOK_PARTNER_TAG = "\u8001\u7f57"
+TOK_PARTNER_SHEET = "\u8001\u7f57\u501f\u8d27\u5e93\u5b58"
+
+# Runtime paths
 LOCAL_XLSX_PATH = os.environ.get("LOCAL_XLSX_PATH", "inventory_source.xlsx")
 LOCAL_STOCK_JSON = "stock.json"
 IMAGES_OUTPUT_DIR = "images"
-
-# XB库存 精确映射表（XB编号 -> 网站款号）
-XB_TO_SITE_SKU = {
-    "XB1": "YYX-22",
-    "XB2": "YYX-58",
-    "XB3": "A3",
-    "XB4": "L-049",
-    "XB5": "YYX-65",
-    "XB6": "YYX-23",
-    "XB7": "YYX-47",
-    "XB9": "YYX-51",
-    "XB12": "YYX-61",
-    "XB15": "YYX-45",
-    "XB18": "YYX-39",
-    "XB19": "YYX-67",
-    "XB20": "YYX-27",
-    "XB21": "YYX-161",
-    "XB22": "YYX-29",
-    "XB23": "YYX-40",
-    "XB26": "YYX-24",
-    "XB27": "YYX-138",
-    "XB29": "YYX-50",
-    "XB30": "YYX-07",
-    "XB31": "YYX-52",
-    "XB32": "YYX-144",
-    "XB33": "YYX-18",
-    "XB35": "A35",
-    "XB36": "YYX-38",
-    "XB39": "YYX-13",
-    "XB40": "YYX-43",
-    "XB42": "YYX-34",
-    "XB43": "YYX-142",
-    "XB44": "YYX-36",
-    "XB46": "YYX-37",
-    "XB47": "YYX-42",
-    "XB49": "YYX-108",
-    "XB50": "YYX-176",
-    "XB51": "A51",
-    "XB52": "YYX-135",
-    "XB53": "YYX-44",
-    "XB54": "YYX-169",
-    "XB55": "L-117",
-    "XB56": "YYX-54",
-    "XB57": "A251",
-    "XB58": "YYX-96",
-    "XB59": "YYX-48",
-    "XB60": "YYX-66",
-    "XB62": "YYX-127",
-    "XB65": "A65",
-    "XB66": "YYX-68",
-    "XB68": "YYX-33",
-    "XB69": "YYX-137",
-    "XB71": "YYX-78",
-    "XB72": "YYX-69",
-    "XB73": "YYX-73",
-    "XB74": "YYX-115",
-    "XB75": "YYX-128",
-    "XB76": "YYX-129",
-    "XB79": "YYX-25",
-    "XB80": "L-139",
-    "XB81": "YYX-136",
-    "XB82": "YYX-79",
-    "XB83": "YYX-53",
-    "XB84": "YYX-41",
-    "XB85": "YYX-31",
-    "XB86": "YYX-111",
-    "XB87": "L-085",
-    "XB88": "YYX-107",
-    "XB90": "YYX-28",
-    "XB91": "A91",
-    "XB93": "L-062",
-    "XB95": "YYX-131",
-    "XB96": "YYX-70",
-    "XB98": "YYX-117",
-    "XB100": "YYX-19",
-    "XB101": "YYX-132",
-    "XB104": "L-016",
-    "XB105": "YYX-145",
-    "XB106": "L-004",
-    "XB107": "A107",
-    "XB110": "YYX-99",
-    "XB113": "A113",
-    "XB114": "YYX-133",
-    "XB115": "YYX-85",
-    "XB118": "YYX-149",
-    "XB120": "YYX-134",
-    "XB121": "A121",
-    "XB122": "L-104",
-    "XB127": "YYX-165",
-    "XB128": "YYX-04",
-    "XB129": "YYX-77",
-    "XB131": "A131",
-    "XB132": "YYX-20",
-    "XB133": "YYX-81",
-    "XB137": "YYX-119",
-    "XB139": "L-174",
-    "XB140": "YYX-84",
-    "XB141": "YYX-103",
-    "XB143": "L-050",
-    "XB144": "A144",
-    "XB145": "A145",
-    "XB147": "YYX-143",
-    "XB149": "YYX-71",
-    "XB150": "YYX-120",
-    "XB151": "YYX-109",
-    "XB152": "A152",
-    "XB153": "A153",
-    "XB154": "L-092",
-    "XB156": "A156",
-    "XB157": "YYX-98",
-    "XB158": "YYX-166",
-    "XB159": "L-166",
-    "XB160": "A160",
-    "XB161": "L-103",
-    "XB163": "A164",
-    "XB165": "A159",
-    "XB166": "YYX-148",
-    "XB167": "A167",
-    "XB168": "YYX-74",
-    "XB170": "A170",
-    "XB176": "L-164",
-    "XB178": "YYX-150",
-    "XB179": "A179",
-    "XB180": "YYX-147",
-    "XB182": "L-099",
-    "XB183": "A183",
-    "XB184": "A184",
-    "XB185": "A185",
-    "XB186": "A186",
-    "XB188": "YYX-122",
-    "XB189": "A189",
-    "XB192": "YYX-101",
-    "XB197": "YYX-114",
-    "XB198": "L-179",
-    "XB199": "A199",
-    "XB200": "L-157",
-    "XB202": "YYX-100",
-    "XB206": "A206",
-    "XB209": "A209",
-    "XB212": "A212",
-    "XB213": "A213",
-    "XB214": "L-184",
-    "XB217": "A217",
-    "XB219": "A219",
-    "XB222": "A222",
-    "XB225": "A225",
-    "XB236": "A236",
-    "XB238": "A238",
-    "XB239": "L-149",
-    "XBB206": "L-115",
-    "XBB207": "YYX-152",
-}
-
-# 网站新增的 99 个 A / B 专属款号（默认库存初始化为 0，确保缺货款显示 2–3 周到货提示）
-ALL_SITE_AB_SKUS = [
-    "A3", "A20", "A25", "A28", "A35", "A51", "A65", "A77", "A91", "A94",
-    "A107", "A112", "A113", "A116", "A121", "A124", "A128", "A130", "A131", "A134",
-    "A136", "A142", "A144", "A145", "A152", "A153", "A156", "A159", "A160", "A162",
-    "A164", "A167", "A170", "A171", "A172", "A173", "A174", "A177", "A179", "A181",
-    "A183", "A184", "A185", "A186", "A187", "A189", "A190", "A191", "A193", "A195",
-    "A196", "A198", "A199", "A201", "A204", "A205", "A206", "A209", "A210", "A212",
-    "A213", "A217", "A218", "A219", "A221", "A222", "A223", "A224", "A225", "A226",
-    "A228", "A232", "A233", "A234", "A236", "A238", "A242", "A243", "A246", "A247",
-    "A248", "A249", "A251", "A253", "A255", "A256", "A257", "A260", "A261", "A264",
-    "A266", "A267", "A268", "A270",
-    "B203", "B204", "B205", "B208", "B211",
-]
 # ==============================================================================
 
 
+def normalize_direct_key(raw_val):
+    s = str(raw_val or "").strip().upper().replace(" ", "")
+    m = re.match(r"^YYX-?0*(\d+)$", s)
+    if not m:
+        return None
+    n = int(m.group(1))
+    if 1 <= n <= 176:
+        return f"YYX-{n:02d}" if n < 100 else f"YYX-{n}"
+    return None
+
+
+def normalize_partner_key(raw_val):
+    s = str(raw_val or "").strip().upper().replace(" ", "")
+    m = re.match(rf"^(?:{TOK_PERFUME}|L-?)0*(\d+)$", s)
+    if not m:
+        return None
+    n = int(m.group(1))
+    if 1 <= n <= 200:
+        return f"L-{n:03d}"
+    return None
+
+
 def download_tencent_xlsx(save_path):
-    """三步异步导出腾讯文档：提交任务 -> 轮询进度 -> 下载 xlsx"""
+    """Export spreadsheet asynchronously: submit job -> poll status -> download xlsx."""
     if not TENCENT_COOKIE:
-        raise RuntimeError("缺少环境变量 TENCENT_COOKIE，请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中配置")
+        raise RuntimeError("Missing env var TENCENT_COOKIE in GitHub Actions Secrets.")
     if not TENCENT_DOC_ID:
-        raise RuntimeError("缺少环境变量 TENCENT_DOC_ID，请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中配置")
+        raise RuntimeError("Missing env var TENCENT_DOC_ID in GitHub Actions Secrets.")
 
     encoded_doc_id = TENCENT_DOC_ID.replace("$", "%24")
     export_payload = (
@@ -239,11 +110,14 @@ def download_tencent_xlsx(save_path):
     session = requests.Session()
     headers = {
         "accept": "application/json, text/plain, */*",
-        "accept-language": "zh-CN,zh;q=0.9",
+        "accept-language": "en-US,en;q=0.9",
         "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
         "origin": "https://docs.qq.com",
         "referer": TENCENT_REFERER_URL,
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+        "user-agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+        ),
         "cookie": TENCENT_COOKIE,
     }
 
@@ -252,7 +126,7 @@ def download_tencent_xlsx(save_path):
     res1 = r1.json()
     op_id = res1.get("operationId") or (res1.get("data") or {}).get("operationId")
     if not op_id:
-        raise RuntimeError(f"提交导出任务失败（可能是 TENCENT_COOKIE 已过期），接口返回: {res1}")
+        raise RuntimeError(f"Export request failed (TENCENT_COOKIE may be expired): {res1}")
 
     file_url = None
     last_res2 = {}
@@ -267,7 +141,7 @@ def download_tencent_xlsx(save_path):
             break
 
     if not file_url:
-        raise RuntimeError(f"等待表格生成超时，最后一次进度返回: {last_res2}")
+        raise RuntimeError(f"Timed out waiting for export file URL. Last response: {last_res2}")
 
     dl_headers = {
         "user-agent": headers["user-agent"],
@@ -279,13 +153,13 @@ def download_tencent_xlsx(save_path):
     r3 = session.get(file_url, headers=dl_headers, timeout=60)
     r3.raise_for_status()
     if r3.content[:2] != b"PK":
-        raise RuntimeError("下载到的文件不是有效的 Excel 格式，请更新 Secrets 中的 TENCENT_COOKIE")
+        raise RuntimeError("Downloaded file is not a valid XLSX archive. Refresh TENCENT_COOKIE.")
 
     tmp_path = save_path + ".tmp"
     with open(tmp_path, "wb") as f:
         f.write(r3.content)
     shutil.move(tmp_path, save_path)
-    print(f"[OK] 表格下载成功 ({len(r3.content) // 1024} KB)")
+    print(f"[OK] Downloaded spreadsheet ({len(r3.content) // 1024} KB)")
 
 
 def to_int_qty(val):
@@ -299,19 +173,19 @@ def to_int_qty(val):
 
 
 def parse_direct_sheet(wb, target_labels=None):
-    """解析直营香水库存表 (YYX-01 ~ YYX-176)，支持多仓库存自动相加"""
+    """Parse Direct US Warehouse sheet (YYX-01..YYX-176), summing CA+YX+CJ+03CA."""
     if target_labels is None:
-        target_labels = ["CA", "YX", "CJ"]
+        target_labels = list(DIRECT_WAREHOUSE_ROWS)
     elif isinstance(target_labels, str):
         target_labels = [target_labels]
 
     sheet_name = next(
-        (s for s in wb.sheetnames if ("香水" in s or "美仓" in s) and "老罗" not in s),
-        None
+        (s for s in wb.sheetnames if (TOK_PERFUME in s or TOK_US_WH in s) and TOK_PARTNER_TAG not in s),
+        None,
     )
     if not sheet_name:
-        print(f"[WARN] 未找到直营香水库存 Sheet，现有标签: {wb.sheetnames}")
-        return {}
+        print(f"[WARN] Direct warehouse sheet not found. Total sheets: {len(wb.sheetnames)}")
+        return {}, 0
 
     ws = wb[sheet_name]
     yyx_cols = {}
@@ -320,17 +194,18 @@ def parse_direct_sheet(wb, target_labels=None):
     for r in range(1, ws.max_row + 1):
         for c in range(1, ws.max_column + 1):
             val = str(ws.cell(r, c).value or "").strip()
-            if re.match(r"^YYX-\d+$", val, re.I):
-                yyx_cols[c] = val.upper()
+            norm_code = normalize_direct_key(val)
+            if norm_code:
+                yyx_cols[c] = norm_code
             if val in label_rows_map:
                 label_rows_map[val].append(r)
 
     if not yyx_cols:
-        print("[WARN] 直营表未匹配到 YYX 列")
-        return {}
+        print("[WARN] No YYX SKU columns matched in direct warehouse sheet.")
+        return {}, 0
 
     sample_cols = sorted(yyx_cols.keys())[:5]
-    result = {code: 0 for code in yyx_cols.values()}
+    parsed = {code: 0 for code in yyx_cols.values()}
     matched_labels = []
 
     for lbl in target_labels:
@@ -347,87 +222,60 @@ def parse_direct_sheet(wb, target_labels=None):
                 break
 
         if not stock_row_idx:
-            print(f"[WARN] 无法定位 '{lbl}' 对应的库存数字行")
+            print(f"[WARN] Could not locate quantity row for warehouse '{lbl}'")
             continue
 
         matched_labels.append(lbl)
         for col_idx, code in yyx_cols.items():
             qty = to_int_qty(ws.cell(stock_row_idx, col_idx).value)
-            result[code] += (qty if qty is not None else 0)
+            parsed[code] += qty if qty is not None else 0
 
-    print(f"[OK] 直营表 ({sheet_name} -> {'+'.join(matched_labels)}) 解析完成: {len(result)} 款")
-    return result
+    # Fill all 176 direct keys explicitly (missing entries default to 0 -> Restocking)
+    result = {k: parsed.get(k, 0) for k in DIRECT_KEYS}
+    in_stock = sum(1 for v in result.values() if v > 0)
+    print(f"[OK] Direct sheet ({'+'.join(matched_labels)}) parsed: matched={len(parsed)}, in_stock={in_stock}/176")
+    return result, len(parsed)
 
 
-def parse_laoluo_sheet(wb):
-    """解析老罗借货库存表 (香水001~香水200 -> L-001~L-200)"""
-    if "老罗借货库存" not in wb.sheetnames:
-        print("[WARN] 未找到 '老罗借货库存' Sheet")
-        return {}
+def parse_partner_sheet(wb):
+    """Parse Partner L-series sheet (200 styles -> L-001..L-200)."""
+    if TOK_PARTNER_SHEET not in wb.sheetnames:
+        print("[WARN] Partner inventory sheet not found.")
+        return {}, 0
 
-    ws = wb["老罗借货库存"]
-    result = {}
+    ws = wb[TOK_PARTNER_SHEET]
+    parsed = {}
 
     for r in range(1, ws.max_row):
         for c in range(1, ws.max_column + 1):
             val = str(ws.cell(r, c).value or "").strip()
-            m = re.match(r"^香水(\d{3})$", val)
-            if m:
-                l_code = f"L-{m.group(1)}"
+            l_code = normalize_partner_key(val)
+            if l_code:
                 qty = to_int_qty(ws.cell(r + 1, c).value)
-                result[l_code] = qty if qty is not None else 0
+                parsed[l_code] = qty if qty is not None else 0
 
-    print(f"[OK] 老罗仓表解析完成: {len(result)} 款")
-    return result
-
-
-def parse_xb_sheet(wb):
-    """解析 XB库存 表（A列 SKU -> 映射至网站款号，C列 Available Inventory/可用库存）"""
-    default_zeros = {sku: 0 for sku in ALL_SITE_AB_SKUS}
-    sheet_name = next((s for s in wb.sheetnames if s.strip() == "XB库存"), None)
-    if not sheet_name:
-        sheet_name = next((s for s in wb.sheetnames if "XB库存" in s), None)
-    if not sheet_name:
-        print("[WARN] 未找到 'XB库存' Sheet，跳过 XB 合并")
-        return {}, default_zeros
-
-    ws = wb[sheet_name]
-    xb_stock = {}
-    matched_rows = 0
-    ab_set = set(ALL_SITE_AB_SKUS)
-
-    for row in ws.iter_rows(min_row=2, values_only=True):
-        if not row or not row[0]:
-            continue
-        xb_code = str(row[0]).strip().upper()
-        site_sku = XB_TO_SITE_SKU.get(xb_code) or (xb_code if xb_code in ab_set else None)
-        if not site_sku:
-            continue
-        raw_qty = row[2] if len(row) > 2 else None
-        qty = to_int_qty(raw_qty)
-        xb_stock[site_sku] = xb_stock.get(site_sku, 0) + (qty if qty is not None else 0)
-        matched_rows += 1
-
-    in_stock_count = sum(1 for v in xb_stock.values() if v > 0)
-    print(f"[OK] XB库存表 ({sheet_name}) 解析完成: 匹配 {matched_rows} 行 -> 归入 {len(xb_stock)} 个网站款号（其中有货 {in_stock_count} 款）")
-    return xb_stock, default_zeros
+    # Fill all 200 partner keys explicitly (missing entries default to 0 -> Restocking)
+    result = {k: parsed.get(k, 0) for k in PARTNER_KEYS}
+    in_stock = sum(1 for v in result.values() if v > 0)
+    print(f"[OK] Partner L-series sheet parsed: matched={len(parsed)}, in_stock={in_stock}/200")
+    return result, len(parsed)
 
 
-def extract_laoluo_images(xlsx_path, out_dir):
-    """一次性提取老罗借货库存表中的 200 张香水图并转为 L-001.webp ~ L-200.webp"""
+def extract_partner_images(xlsx_path, out_dir):
+    """One-time helper to extract L-001.webp..L-200.webp images from source workbook."""
     os.makedirs(out_dir, exist_ok=True)
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
-    if "老罗借货库存" not in wb.sheetnames:
-        raise RuntimeError("表格中未找到 '老罗借货库存' Sheet")
+    if TOK_PARTNER_SHEET not in wb.sheetnames:
+        raise RuntimeError("Partner inventory sheet not found in workbook.")
 
-    ws = wb["老罗借货库存"]
+    ws = wb[TOK_PARTNER_SHEET]
     model_positions = {}
     for r in range(1, ws.max_row + 1):
         for c in range(1, ws.max_column + 1):
             val = str(ws.cell(r, c).value or "").strip()
-            m = re.match(r"^香水(\d{3})$", val)
-            if m:
-                model_positions[(r - 1, c - 1)] = f"L-{m.group(1)}"
+            l_code = normalize_partner_key(val)
+            if l_code:
+                model_positions[(r - 1, c - 1)] = l_code
 
     saved_count = 0
     for img in getattr(ws, "_images", []):
@@ -462,13 +310,17 @@ def extract_laoluo_images(xlsx_path, out_dir):
         pil_img.save(out_file, "WEBP", quality=84)
         saved_count += 1
 
-    print(f"[DONE] 图片提取完成，共导出 {saved_count} 张图片至 {os.path.abspath(out_dir)}")
+    print(f"[DONE] Extracted {saved_count} images to {os.path.abspath(out_dir)}")
 
 
 def push_stock_to_github(payload_str, merged_stock):
-    """通过 GitHub API 更新仓库里的 stock.json"""
+    """Push stock.json via GitHub API for local runs; skip inside GitHub Actions."""
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+        print("[INFO] Running inside GitHub Actions; skipping direct API push.")
+        return
+
     if not GITHUB_TOKEN:
-        print("[WARN] 未检测到 GITHUB_TOKEN 环境变量，已生成本地 stock.json，跳过 API 推送")
+        print("[INFO] GITHUB_TOKEN not set; saved local stock.json only.")
         return
 
     api_url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
@@ -486,12 +338,12 @@ def push_stock_to_github(payload_str, merged_stock):
             remote_content = base64.b64decode(remote_info.get("content", "")).decode("utf-8")
             remote_data = json.loads(remote_content)
             if remote_data.get("stock") == merged_stock:
-                print("[INFO] 线上库存无变化，跳过推送")
+                print("[INFO] Remote stock.json unchanged; skipping push.")
                 return
         except Exception:
             pass
     elif r_get.status_code not in (404,):
-        raise RuntimeError(f"读取 GitHub stock.json 失败 ({r_get.status_code}): {r_get.text}")
+        raise RuntimeError(f"Failed to fetch remote stock.json ({r_get.status_code}): {r_get.text}")
 
     body = {
         "message": f"chore: sync live stock ({time.strftime('%Y-%m-%d %H:%M:%S')})",
@@ -502,9 +354,9 @@ def push_stock_to_github(payload_str, merged_stock):
 
     r_put = requests.put(api_url, headers=headers, json=body, timeout=25)
     if r_put.status_code in (200, 201):
-        print("[OK] 已通过接口将最新 stock.json 更新到 GitHub！")
+        print("[OK] Pushed updated stock.json to GitHub via API.")
     else:
-        raise RuntimeError(f"推送 GitHub 失败 ({r_put.status_code}): {r_put.text}")
+        raise RuntimeError(f"GitHub API push failed ({r_put.status_code}): {r_put.text}")
 
 
 def run_sync(use_local=False):
@@ -512,44 +364,50 @@ def run_sync(use_local=False):
         download_tencent_xlsx(LOCAL_XLSX_PATH)
 
     if not os.path.exists(LOCAL_XLSX_PATH):
-        raise FileNotFoundError(f"找不到表格文件: {LOCAL_XLSX_PATH}")
+        raise FileNotFoundError(f"Source workbook not found: {LOCAL_XLSX_PATH}")
 
     wb = openpyxl.load_workbook(LOCAL_XLSX_PATH, data_only=True)
-    direct_stock = parse_direct_sheet(wb, target_labels=DIRECT_WAREHOUSE_ROWS)
-    laoluo_stock = parse_laoluo_sheet(wb)
-    xb_stock, xb_default_zeros = parse_xb_sheet(wb)
+    direct_stock, direct_matched = parse_direct_sheet(wb, target_labels=DIRECT_WAREHOUSE_ROWS)
+    partner_stock, partner_matched = parse_partner_sheet(wb)
+
+    # Per-warehouse circuit breaker: abort if either sheet failed to parse cleanly
+    if direct_matched < 150 or partner_matched < 180:
+        raise RuntimeError(
+            f"Safety abort: direct_matched={direct_matched}/176, "
+            f"partner_matched={partner_matched}/200. Keeping previous stock.json."
+        )
 
     merged_stock = {}
-    merged_stock.update(xb_default_zeros)
     merged_stock.update(direct_stock)
-    merged_stock.update(laoluo_stock)
-    for sku, qty in xb_stock.items():
-        merged_stock[sku] = merged_stock.get(sku, 0) + qty
+    merged_stock.update(partner_stock)
 
-    if len(merged_stock) < 300:
-        raise RuntimeError(f"安全熔断：仅解析出 {len(merged_stock)} 款（预期约 475 款），已保留线上旧版 stock.json！")
-
+    in_stock_skus = sum(1 for v in merged_stock.values() if v > 0)
     payload = {
         "updated_at": int(time.time()),
         "updated_str": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "direct_source": f"{'+'.join(DIRECT_WAREHOUSE_ROWS)}+L+XB",
+        "direct_source": f"{'+'.join(DIRECT_WAREHOUSE_ROWS)}+L",
         "total_skus": len(merged_stock),
-        "stock": merged_stock
+        "in_stock_skus": in_stock_skus,
+        "catalog_total_with_ab": len(merged_stock) + 301,
+        "stock": merged_stock,
     }
 
-    payload_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    payload_str = json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
     tmp_json = LOCAL_STOCK_JSON + ".tmp"
     with open(tmp_json, "w", encoding="utf-8") as f:
         f.write(payload_str)
     shutil.move(tmp_json, LOCAL_STOCK_JSON)
-    print(f"[OK] 已生成 {LOCAL_STOCK_JSON}（共 {len(merged_stock)} 款）")
+    print(
+        f"[OK] Wrote {LOCAL_STOCK_JSON}: total={len(merged_stock)} "
+        f"(in_stock={in_stock_skus}); combined with stock_ab.json (301) = 677 styles."
+    )
 
     push_stock_to_github(payload_str, merged_stock)
 
 
 if __name__ == "__main__":
     if "--extract-images" in sys.argv:
-        extract_laoluo_images(LOCAL_XLSX_PATH, IMAGES_OUTPUT_DIR)
+        extract_partner_images(LOCAL_XLSX_PATH, IMAGES_OUTPUT_DIR)
     elif "--local" in sys.argv:
         run_sync(use_local=True)
     else:
