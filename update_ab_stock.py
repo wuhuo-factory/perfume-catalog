@@ -3,10 +3,11 @@
 Parse WMS Excel export (e.g. 12.12库存.xlsx) into stock_ab.json for all 301 A/B catalog SKUs.
 Usage:
   python update_ab_stock.py 12.12库存.xlsx
-  python update_ab_stock.py                  # auto-picks latest .xlsx in ./ab_stock/
+  python update_ab_stock.py                  # auto-picks most recently committed/modified .xlsx in ./ab_stock/
 """
 import json
 import re
+import subprocess
 import sys
 import warnings
 from datetime import datetime, timezone
@@ -38,6 +39,20 @@ def find_column(columns, keywords):
     return None
 
 
+def get_git_commit_ts(path: Path) -> int:
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%ct", "--", str(path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        out = res.stdout.strip()
+        return int(out) if out.isdigit() else 0
+    except Exception:
+        return 0
+
+
 def pick_latest_excel(folder: Path) -> Path:
     candidates = [
         p for p in folder.glob("*.xlsx")
@@ -45,11 +60,11 @@ def pick_latest_excel(folder: Path) -> Path:
     ]
     if not candidates:
         raise FileNotFoundError(f"No .xlsx file found in {folder}")
-    # Sort by date pattern in filename (e.g. 12.14 / 2026-12-14) if present, else mtime
+
+    # Pick by latest git commit timestamp (immune to Dec->Jan filename rollover), fallback to mtime & name
     def sort_key(p: Path):
-        m = re.search(r"(\d{1,2})[.\-_](\d{1,2})", p.stem)
-        date_tuple = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
-        return (date_tuple, p.stat().st_mtime, p.name)
+        return (get_git_commit_ts(p), p.stat().st_mtime, p.name)
+
     return sorted(candidates, key=sort_key)[-1]
 
 
