@@ -8,10 +8,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  concurrency:
+  contents: write
+
+concurrency:
   group: stock-sync-main
   cancel-in-progress: false
-  contents: write
 
 jobs:
   update-ab-stock:
@@ -19,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,8 +40,13 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git diff --quiet stock_ab.json; then
             echo "No changes in stock_ab.json"
-          else
-            git add stock_ab.json
-            git commit -m "chore: update stock_ab.json from latest AB Excel"
-            git pull --rebase origin main
-            git push
+            exit 0
+          fi
+          git add stock_ab.json
+          git commit -m "chore: update stock_ab.json from latest AB Excel"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          exit 1
