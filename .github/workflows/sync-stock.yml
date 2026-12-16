@@ -37,7 +37,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet stock.json; then
+            echo "No changes in stock.json"
+            exit 0
+          fi
           git add stock.json
-          git diff --cached --quiet || git commit -m "chore: sync live stock (475 SKUs)"
-          git pull --rebase origin main
-          git push
+          git commit -m "chore: sync live stock"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          exit 1
