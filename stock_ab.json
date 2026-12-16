@@ -1,9 +1,7 @@
 {
-  "updated_at": "2026-12-16T06:14:10Z",
-  "source_file": "12.12库存.xlsx",
-  "warehouses": [
-    "美国洛杉矶(90670)"
-  ],
+  "updated_at": "2026-12-16T06:22:46Z",
+  "snapshot_tag": "12.12",
+  "warehouse_group": "US-LA-90670",
   "total_skus": 301,
   "in_stock_skus": 198,
   "restocking_skus": 103,
