@@ -6,10 +6,66 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: write
+
 concurrency:
   group: stock-sync-main
   cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests openpyxl pillow
+
+      - name: Fetch and build stock.json
+        env:
+          TENCENT_COOKIE: ${{ secrets.TENCENT_COOKIE }}
+          TENCENT_DOC_ID: ${{ secrets.TENCENT_DOC_ID }}
+          TENCENT_REFERER_URL: ${{ secrets.TENCENT_REFERER_URL }}
+        run: python sync_catalog.py
+
+      - name: Commit stock.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet stock.json; then
+            echo "No changes in stock.json"
+            exit 0
+          fi
+          git add stock.json
+          git commit -m "chore: sync live stock"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          exit 1
+YAML
+
+
+name: Sync Perfume Stock
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
   contents: write
+
+concurrency:
+  group: stock-sync-main
+  cancel-in-progress: false
 
 jobs:
   sync:
