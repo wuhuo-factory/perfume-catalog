@@ -132,8 +132,7 @@
     article.perfume-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; height: 100%; box-shadow: var(--shadow-soft); position: relative; contain: layout style paint; content-visibility: auto; contain-intrinsic-size: 220px 330px; }
     article.perfume-card.is-selected { border-color: var(--accent-gold); box-shadow: 0 12px 32px -8px rgba(184, 145, 70, 0.22); }
     .card-image-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; background: #EFE9DE; overflow: hidden; cursor: pointer; }
-    .card-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 0; transition: opacity 0.18s ease-out; }
-    .card-image-wrap img.is-loaded { opacity: 1; }
+    .card-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .style-code-badge { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2; background: rgba(24, 21, 18, 0.86); color: #FAF7F2; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.22rem 0.52rem; border-radius: 6px; }
     @media (min-width: 640px) { .style-code-badge { top: 0.7rem; left: 0.7rem; font-size: 0.76rem; padding: 0.28rem 0.65rem; } }
     .restock-bottom-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.38rem; padding: 0.42rem 0.5rem; background: rgba(250, 247, 242, 0.96); border-top: 1px solid rgba(184, 145, 70, 0.42); color: var(--text-primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; }
@@ -490,19 +489,20 @@
     const LOCAL_IMAGES_DIR = './images/';
     const LOCAL_THUMBS_DIR = './images/thumbs/';
     // Automatically set to true by optimize_images.py after local thumbnails are generated in ./images/thumbs/
-    const USE_LOCAL_THUMBS = true;
+    const USE_LOCAL_THUMBS = false;
     const FILE_SUFFIX_ENC = '%E6%AD%A3.webp';
     const ZERO_PAD2_IDS = new Set([6]);
     const DIRECT_STYLES_COUNT = DATA.directCount || 176;
     const LAO_LUO_STYLES_COUNT = DATA.laoLuoCount || 200;
     const BASE_SLOTS_COUNT = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT;
     const MINI_FILTER_KEY = 'Mini Sets';
-    const BATCH_SIZE = 16;
+    const BATCH_SIZE = 20;
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
     const MIN_IN_STOCK_QTY = 28;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
+    const STORAGE_KEY_STOCK_CACHE = 'wuhuo_stock_cache_v1';
     const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
 
     const EXACT_BRANDS_1_TO_176 = DATA.directBrands || [];
@@ -787,7 +787,6 @@
 
     window.__onCatalogImgLoad = function (imgEl) {
       imgEl.dataset.ok = '1';
-      imgEl.classList.add('is-loaded');
     };
 
     window.__onCatalogImgErr = function (imgEl, id) {
@@ -800,7 +799,6 @@
       } else {
         imgEl.onerror = null;
         imgEl.dataset.ok = '1';
-        imgEl.classList.add('is-loaded');
         const item = catalog[id - 1];
         imgEl.src = createFallbackSvgDataUri(item ? item.code : formatStyleCode(id), item ? item.brand : '');
       }
@@ -1351,8 +1349,9 @@
       const qty = restocking ? 0 : (selection[item.id] || 0);
       const isSelected = qty > 0;
       const primaryUrl = getCandidateUrls(item.id, false)[0];
-      const isAboveFold = globalIndex < 6;
-      const loadAttr = isAboveFold ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
+      const loadAttr = globalIndex < 10
+        ? 'loading="eager" fetchpriority="high"'
+        : (globalIndex < 20 ? 'loading="lazy"' : 'loading="lazy" fetchpriority="low"');
       const category = item.category || getProductCategory(item);
       const safeBrand = escapeHtml(item.brand.toUpperCase());
       const safeDisplayTitle = escapeHtml(item.displayTitle);
@@ -1642,6 +1641,54 @@
       }
     }
 
+    function saveCachedStockSnapshot(stockMap, whMap) {
+      try {
+        localStorage.setItem(STORAGE_KEY_STOCK_CACHE, JSON.stringify({
+          ts: Date.now(),
+          stock: stockMap,
+          warehouses: whMap
+        }));
+      } catch (e) {}
+    }
+
+    function hydrateCachedStockSnapshot() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STOCK_CACHE);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.stock || typeof parsed.stock !== 'object') return;
+        // Ignore cache older than 24 hours
+        if (Date.now() - Number(parsed.ts || 0) > 86400000) return;
+        liveStockMap = parsed.stock;
+        const whMap = {};
+        WAREHOUSE_CODES.forEach(wh => {
+          whMap[wh] = (parsed.warehouses && parsed.warehouses[wh]) ? parsed.warehouses[wh] : {};
+        });
+        liveWarehouseStockMap = whMap;
+        stockLoaded = true;
+      } catch (e) {}
+    }
+
+    // Patch stock badges & buttons in place without wiping <img> DOM nodes when filtered order is unchanged
+    function syncStockToGridInPlace(prevLoaded) {
+      const nextFiltered = getFilteredCatalog();
+      const sameList =
+        currentFilteredList.length === nextFiltered.length &&
+        nextFiltered.every((item, idx) => currentFilteredList[idx] && currentFilteredList[idx].id === item.id);
+
+      if (!sameList) {
+        renderCatalogGrid(prevLoaded);
+        return;
+      }
+
+      currentFilteredList = nextFiltered;
+      const cards = perfumesGrid.querySelectorAll('article[data-product-id]');
+      cards.forEach(card => {
+        const id = parseInt(card.getAttribute('data-product-id'), 10);
+        if (!isNaN(id)) updateSingleCardDOM(id);
+      });
+    }
+
     // Fetch real-time stock.json (WH-CA/WH-YX/WH-CJ/WH-03CA/WH-L) and stock_ab.json (WH-WEST) in parallel
     async function fetchLiveStock() {
       try {
@@ -1703,6 +1750,7 @@
         liveStockMap = normalizedMap;
         liveWarehouseStockMap = nextWhMap;
         stockLoaded = true;
+        saveCachedStockSnapshot(normalizedMap, nextWhMap);
         updateHeroInStockCount();
 
         if (!stockChanged) return;
@@ -1722,7 +1770,7 @@
         }
 
         renderFilterControls();
-        renderCatalogGrid(prevLoaded);
+        syncStockToGridInPlace(prevLoaded);
         updateSelectionSummaryUI();
 
         if (detailsDialog.open) {
@@ -2044,6 +2092,7 @@
     });
 
     buildCatalog();
+    hydrateCachedStockSnapshot();
     updateHeroInStockCount();
     renderFilterControls();
     renderCatalogGrid();
@@ -2052,6 +2101,12 @@
     setInterval(fetchLiveStock, STOCK_POLL_INTERVAL_MS);
     setTimeout(recoverBrokenImages, 3500);
     window.scrollTo(0, 0);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   })();
   </script>
 </body>
