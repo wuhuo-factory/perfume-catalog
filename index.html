@@ -12,17 +12,26 @@
   <meta property="og:url" content="https://wuhuo-factory.github.io/perfume-catalog/" />
   <meta property="og:title" content="WUHUO FACTORY · FRAGRANCE WHOLESALE CATALOG" />
   <meta property="og:description" content="Explore 677 fragrances · US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
-  <meta property="og:image" content="https://wsrv.nl/?url=https%3A%2F%2Fwuhuo-factory.github.io%2Fperfume-catalog%2Fimages%2F1%25E6%25AD%25A3.webp&w=800&output=jpg" />
+  <meta property="og:image" content="https://wuhuo-factory.github.io/perfume-catalog/images/1%E6%AD%A3.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181512'/%3E%3Crect x='25' y='10' width='14' height='6' rx='2' fill='none' stroke='%23B89146' stroke-width='3.5'/%3E%3Cpath d='M28 16v5h8v-5' fill='none' stroke='%23B89146' stroke-width='3.5'/%3E%3Crect x='16' y='21' width='32' height='31' rx='6' fill='none' stroke='%23B89146' stroke-width='3.5'/%3E%3Crect x='23' y='30' width='18' height='13' rx='2.5' fill='none' stroke='%23B89146' stroke-width='3'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://wsrv.nl" crossorigin />
+  <link rel="preload" href="./catalog-data.js" as="script" />
 
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
     window.scrollTo(0, 0);
+    (function () {
+      var ts = Date.now();
+      var loadJson = function (u) {
+        return fetch(u + '?t=' + ts, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      };
+      window.__earlyStockPromise = Promise.all([loadJson('./stock.json'), loadJson('./stock_ab.json')]);
+    })();
   </script>
 
   <style>
@@ -120,13 +129,14 @@
     @media (min-width: 640px) { #perfumes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
     @media (min-width: 960px) { #perfumes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; } }
     @media (min-width: 1360px) { #perfumes-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; } }
-    article.perfume-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; height: 100%; box-shadow: var(--shadow-soft); position: relative; }
+    article.perfume-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; height: 100%; box-shadow: var(--shadow-soft); position: relative; contain: layout style paint; content-visibility: auto; contain-intrinsic-size: 220px 330px; }
     article.perfume-card.is-selected { border-color: var(--accent-gold); box-shadow: 0 12px 32px -8px rgba(184, 145, 70, 0.22); }
-    .card-image-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; background: #F6F2EA; overflow: hidden; cursor: pointer; }
-    .card-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .card-image-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; background: #EFE9DE; overflow: hidden; cursor: pointer; }
+    .card-image-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 0; transition: opacity 0.18s ease-out; }
+    .card-image-wrap img.is-loaded { opacity: 1; }
     .style-code-badge { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2; background: rgba(24, 21, 18, 0.86); color: #FAF7F2; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.22rem 0.52rem; border-radius: 6px; }
     @media (min-width: 640px) { .style-code-badge { top: 0.7rem; left: 0.7rem; font-size: 0.76rem; padding: 0.28rem 0.65rem; } }
-    .restock-bottom-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.38rem; padding: 0.42rem 0.5rem; background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid rgba(184, 145, 70, 0.42); color: var(--text-primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; }
+    .restock-bottom-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.38rem; padding: 0.42rem 0.5rem; background: rgba(250, 247, 242, 0.96); border-top: 1px solid rgba(184, 145, 70, 0.42); color: var(--text-primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; }
     .restock-bottom-bar .restock-dot { width: 0.38rem; height: 0.38rem; border-radius: 9999px; background: var(--accent-gold); flex-shrink: 0; }
     .zoom-image-container.zoomed .restock-bottom-bar { display: none; }
     @media (min-width: 640px) { .restock-bottom-bar { padding: 0.5rem 0.75rem; font-size: 0.76rem; gap: 0.45rem; } }
@@ -477,16 +487,17 @@
     'use strict';
 
     const DATA = window.WUHUO_CATALOG_DATA || {};
-    const REPO_HOST_PATH = 'wuhuo-factory.github.io/perfume-catalog/images/';
-    const REPO_IMAGE_ORIGIN = `https://${REPO_HOST_PATH}`;
-    const STYLE361_IMAGE_ORIGIN = 'https://wuhuo-factory.github.io/perfume-catalog-361style/images/';
+    const LOCAL_IMAGES_DIR = './images/';
+    const LOCAL_THUMBS_DIR = './images/thumbs/';
+    // Automatically set to true by optimize_images.py after local thumbnails are generated in ./images/thumbs/
+    const USE_LOCAL_THUMBS = false;
     const FILE_SUFFIX_ENC = '%E6%AD%A3.webp';
     const ZERO_PAD2_IDS = new Set([6]);
     const DIRECT_STYLES_COUNT = DATA.directCount || 176;
     const LAO_LUO_STYLES_COUNT = DATA.laoLuoCount || 200;
     const BASE_SLOTS_COUNT = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT;
     const MINI_FILTER_KEY = 'Mini Sets';
-    const BATCH_SIZE = 24;
+    const BATCH_SIZE = 16;
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
@@ -713,71 +724,59 @@
       return `${base}${FILE_SUFFIX_ENC}`;
     }
 
-    function makeWsrvUrl(originUrl, highRes = false) {
-      const width = highRes ? 900 : 300;
-      const quality = highRes ? 82 : 72;
-      return `https://wsrv.nl/?url=${encodeURIComponent(originUrl)}&w=${width}&q=${quality}&output=webp&maxage=31d`;
-    }
+    const candidateUrlCache = new Map();
 
-    function getShardedCdnUrls(id, highRes = false) {
-      const fileName = getPrimaryFileName(id);
-      const originUrl = `${REPO_IMAGE_ORIGIN}${fileName}`;
-      return [
-        makeWsrvUrl(originUrl, highRes),
-        `./images/${fileName}`,
-        originUrl
-      ];
+    function buildLocalUrls(fileNames, highRes = false) {
+      const list = [];
+      if (!highRes && USE_LOCAL_THUMBS) {
+        fileNames.forEach(fn => list.push(`${LOCAL_THUMBS_DIR}${fn}`));
+      }
+      fileNames.forEach(fn => list.push(`${LOCAL_IMAGES_DIR}${fn}`));
+      return Array.from(new Set(list));
     }
 
     function getCandidateUrls(id, highRes = false) {
-      const item = catalog[id - 1];
+      const cacheKey = `${id}:${highRes ? 1 : 0}`;
+      const cached = candidateUrlCache.get(cacheKey);
+      if (cached) return cached;
 
-      // 1. PDF A1..A290 & B201..B211 -> prioritize own repo images/ first, fallback to 361style
+      const item = catalog[id - 1];
+      let fileNames = [];
+
+      // 1. PDF A1..A290 & B201..B211 (strictly from this repository's ./images/)
       if (item && item.warehouse === 'pdf_ab') {
         const c = item.code;
-        const repoOrigin = `${REPO_IMAGE_ORIGIN}${c}.webp`;
-        const style361Origin = `${STYLE361_IMAGE_ORIGIN}${c}.webp`;
-        return Array.from(new Set([
-          makeWsrvUrl(repoOrigin, highRes),
-          `./images/${c}.webp`,
-          repoOrigin,
-          makeWsrvUrl(style361Origin, highRes),
-          style361Origin
-        ]));
-      }
-
-      // 2. Lao Luo items (L-001..L-200) -> prioritize own repo images/L-xxx.webp first, fallback to 361style
-      if (isLaoLuoId(id)) {
+        const m = c.match(/^([AB])(\d+)$/);
+        fileNames.push(`${c}.webp`);
+        if (m) {
+          const prefix = m[1];
+          const num = parseInt(m[2], 10);
+          if (num < 100) fileNames.push(`${prefix}${String(num).padStart(2, '0')}.webp`);
+          if (num < 1000) fileNames.push(`${prefix}${String(num).padStart(3, '0')}.webp`);
+        }
+      } else if (isLaoLuoId(id)) {
+        // 2. Partner WH-L items (L-001..L-200, strictly from ./images/)
         const lCode = formatStyleCode(id);
         const lNum = getLaoLuoIndex(id);
         const lPad3 = String(lNum).padStart(3, '0');
-        const repoOrigin = `${REPO_IMAGE_ORIGIN}${lCode}.webp`;
-        const style361Origin = `${STYLE361_IMAGE_ORIGIN}${lPad3}.webp`;
-        return Array.from(new Set([
-          makeWsrvUrl(repoOrigin, highRes),
-          `./images/${lCode}.webp`,
-          repoOrigin,
-          makeWsrvUrl(style361Origin, highRes),
-          style361Origin,
-          `./images/${lPad3}.webp`,
-          `./images/L-${lNum}.webp`
-        ]));
+        fileNames = [`${lCode}.webp`, `${lPad3}.webp`, `L-${lNum}.webp`];
+      } else {
+        // 3. Direct warehouse items (#01..#176, strictly from ./images/)
+        const primaryFile = getPrimaryFileName(id);
+        const n1 = String(id);
+        const n2 = String(id).padStart(2, '0');
+        const n3 = String(id).padStart(3, '0');
+        fileNames = [primaryFile];
+        if (id < 10) {
+          const altBase = ZERO_PAD2_IDS.has(id) ? n1 : n2;
+          fileNames.push(`${altBase}${FILE_SUFFIX_ENC}`);
+        }
+        fileNames.push(`${n1}.webp`, `${n2}.webp`, `${n3}.webp`);
       }
 
-      // 3. Direct warehouse items (#01-#176)
-      const primaryFile = getPrimaryFileName(id);
-      const n1 = String(id);
-      const n2 = String(id).padStart(2, '0');
-      const n3 = String(id).padStart(3, '0');
-      const shardedCdns = getShardedCdnUrls(id, highRes);
-      const repoFallbacks = [`./images/${primaryFile}`, `${REPO_IMAGE_ORIGIN}${primaryFile}`];
-      if (id < 10) {
-        const altBase = ZERO_PAD2_IDS.has(id) ? n1 : n2;
-        const altFile = `${altBase}${FILE_SUFFIX_ENC}`;
-        repoFallbacks.push(`./images/${altFile}`, `${REPO_IMAGE_ORIGIN}${altFile}`);
-      }
-      repoFallbacks.push(`./images/${n1}.webp`, `./images/${n3}.webp`);
-      return Array.from(new Set([...shardedCdns, ...repoFallbacks]));
+      const urls = buildLocalUrls(fileNames, highRes);
+      candidateUrlCache.set(cacheKey, urls);
+      return urls;
     }
 
     function createFallbackSvgDataUri(code, brand) {
@@ -786,7 +785,10 @@
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    window.__onCatalogImgLoad = function (imgEl) { imgEl.dataset.ok = '1'; };
+    window.__onCatalogImgLoad = function (imgEl) {
+      imgEl.dataset.ok = '1';
+      imgEl.classList.add('is-loaded');
+    };
 
     window.__onCatalogImgErr = function (imgEl, id) {
       const isHighRes = imgEl.id === 'modal-image';
@@ -798,31 +800,25 @@
       } else {
         imgEl.onerror = null;
         imgEl.dataset.ok = '1';
+        imgEl.classList.add('is-loaded');
         const item = catalog[id - 1];
         imgEl.src = createFallbackSvgDataUri(item ? item.code : formatStyleCode(id), item ? item.brand : '');
       }
     };
 
-    function recoverStalledImages() {
+    function recoverBrokenImages() {
       const imgs = document.querySelectorAll('img[data-pid]');
       imgs.forEach(img => {
         if (img.dataset.ok === '1') return;
         if (img.id === 'modal-image' && !detailsDialog.open) return;
-        const isBroken = img.complete && img.naturalWidth === 0;
-        const rect = img.getBoundingClientRect();
-        const nearViewport = rect.bottom >= -300 && rect.top <= window.innerHeight + 600;
-        const isStuck = !img.complete && nearViewport;
-        if (isBroken || isStuck) {
+        if (img.complete && img.naturalWidth > 0) {
+          window.__onCatalogImgLoad(img);
+          return;
+        }
+        // Only retry genuinely broken images; never abort in-flight downloads
+        if (img.complete && img.naturalWidth === 0) {
           const id = parseInt(img.dataset.pid, 10);
-          const isHighRes = img.id === 'modal-image';
-          const candidates = getCandidateUrls(id, isHighRes);
-          const curStage = parseInt(img.dataset.stage || '0', 10);
-          const nextStage = isBroken ? (curStage + 1) % candidates.length : curStage;
-          img.dataset.stage = String(nextStage);
-          const baseUrl = candidates[nextStage];
-          if (!baseUrl || baseUrl.startsWith('data:')) return;
-          const sep = baseUrl.includes('?') ? '&' : '?';
-          img.src = baseUrl + sep + '_r=' + Date.now();
+          window.__onCatalogImgErr(img, id);
         }
       });
     }
@@ -1355,18 +1351,19 @@
       const qty = restocking ? 0 : (selection[item.id] || 0);
       const isSelected = qty > 0;
       const primaryUrl = getCandidateUrls(item.id, false)[0];
-      const isEager = globalIndex < 8;
+      const isAboveFold = globalIndex < 6;
+      const loadAttr = isAboveFold ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
       const category = item.category || getProductCategory(item);
       const safeBrand = escapeHtml(item.brand.toUpperCase());
       const safeDisplayTitle = escapeHtml(item.displayTitle);
       const safeAlt = escapeHtml(`${item.code} ${item.brand} ${item.displayTitle}`);
-      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><div class="restock-bottom-bar ${restocking ? '' : 'hidden'}" data-restock-overlay="${item.id}"><span class="restock-dot"></span><span>Arrives in 2–3 Weeks</span></div><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${safeAlt}" data-pid="${item.id}" data-stage="0" referrerpolicy="no-referrer" decoding="async" loading="eager" ${isEager ? 'fetchpriority="high"' : ''} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${safeBrand}</div><div class="card-title">${safeDisplayTitle}</div><div class="card-meta-row"><span class="card-vol-text">${escapeHtml(item.volume)}</span>${category ? `<span class="card-cat-tag">${escapeHtml(category)}</span>` : ''}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
+      return `<article class="perfume-card ${isSelected ? 'is-selected' : ''} ${restocking ? 'is-restocking' : ''}" data-product-id="${item.id}"><div class="card-image-wrap" data-open-details="${item.id}"><span class="style-code-badge">${item.code}</span><div class="restock-bottom-bar ${restocking ? '' : 'hidden'}" data-restock-overlay="${item.id}"><span class="restock-dot"></span><span>Arrives in 2–3 Weeks</span></div><span class="selected-qty-pill ${isSelected ? '' : 'hidden'}" data-card-pill="${item.id}">✓ ${qty}</span><img src="${primaryUrl}" alt="${safeAlt}" width="400" height="400" data-pid="${item.id}" data-stage="0" decoding="async" ${loadAttr} onload="window.__onCatalogImgLoad(this)" onerror="window.__onCatalogImgErr(this, ${item.id})" /></div><div class="card-body"><div class="card-info" data-open-details="${item.id}"><div class="card-brand">${safeBrand}</div><div class="card-title">${safeDisplayTitle}</div><div class="card-meta-row"><span class="card-vol-text">${escapeHtml(item.volume)}</span>${category ? `<span class="card-cat-tag">${escapeHtml(category)}</span>` : ''}</div></div><div data-card-action-wrap="${item.id}">${getCardActionMarkup(item, qty)}</div></div></article>`;
     }
 
     function fillViewportBatches(minTargetCount = 0) {
       while (renderedCount < currentFilteredList.length) {
         const sentinelTop = loadMoreSentinel.getBoundingClientRect().top;
-        if (renderedCount >= minTargetCount && sentinelTop > window.innerHeight + 1200) {
+        if (renderedCount >= minTargetCount && sentinelTop > window.innerHeight + 500) {
           break;
         }
         const nextSlice = currentFilteredList.slice(renderedCount, renderedCount + BATCH_SIZE);
@@ -1512,7 +1509,7 @@
       if (!id || preloadedHighRes.has(id)) return;
       preloadedHighRes.add(id);
       const img = new Image();
-      img.referrerPolicy = 'no-referrer';
+      img.decoding = 'async';
       img.src = getCandidateUrls(id, true)[0];
     }
 
@@ -1558,10 +1555,9 @@
         modalImage.onerror = null;
         modalImage.dataset.ok = '1';
         modalImage.src = cachedThumb;
-        if (cachedThumb.includes('w=300')) {
+        if (USE_LOCAL_THUMBS && cachedThumb.includes('/images/thumbs/')) {
           let hiStage = 0;
           const hiImg = new Image();
-          hiImg.referrerPolicy = 'no-referrer';
           hiImg.onload = function () {
             if (token !== modalLoadToken) return;
             modalImage.src = hiImg.src;
@@ -1622,21 +1618,25 @@
       return map;
     }
 
+    function parseStockPayload(data) {
+      if (!data || typeof data !== 'object') return null;
+      const rawStock = data.stock ? data.stock : data;
+      const stockMap = normalizeStockObject(rawStock);
+      const warehouses = {};
+      if (data.warehouses && typeof data.warehouses === 'object' && !Array.isArray(data.warehouses)) {
+        Object.keys(data.warehouses).forEach(whKey => {
+          warehouses[whKey] = normalizeStockObject(data.warehouses[whKey]);
+        });
+      }
+      return { stockMap, warehouses };
+    }
+
     async function fetchStockSource(url, ts) {
       try {
         const res = await fetch(`${url}?t=${ts}`, { cache: 'no-store' });
         if (!res.ok) return null;
         const data = await res.json();
-        if (!data || typeof data !== 'object') return null;
-        const rawStock = data.stock ? data.stock : data;
-        const stockMap = normalizeStockObject(rawStock);
-        const warehouses = {};
-        if (data.warehouses && typeof data.warehouses === 'object' && !Array.isArray(data.warehouses)) {
-          Object.keys(data.warehouses).forEach(whKey => {
-            warehouses[whKey] = normalizeStockObject(data.warehouses[whKey]);
-          });
-        }
-        return { stockMap, warehouses };
+        return parseStockPayload(data);
       } catch (e) {
         return null;
       }
@@ -1645,11 +1645,20 @@
     // Fetch real-time stock.json (WH-CA/WH-YX/WH-CJ/WH-03CA/WH-L) and stock_ab.json (WH-WEST) in parallel
     async function fetchLiveStock() {
       try {
-        const ts = Date.now();
-        const [mainRes, abRes] = await Promise.all([
-          fetchStockSource(STOCK_JSON_URL, ts),
-          fetchStockSource(STOCK_AB_JSON_URL, ts)
-        ]);
+        let mainRes = null;
+        let abRes = null;
+        if (window.__earlyStockPromise) {
+          const early = await window.__earlyStockPromise;
+          window.__earlyStockPromise = null;
+          mainRes = parseStockPayload(early && early[0]);
+          abRes = parseStockPayload(early && early[1]);
+        } else {
+          const ts = Date.now();
+          [mainRes, abRes] = await Promise.all([
+            fetchStockSource(STOCK_JSON_URL, ts),
+            fetchStockSource(STOCK_AB_JSON_URL, ts)
+          ]);
+        }
         if (!mainRes && !abRes) return;
 
         const mainMap = mainRes ? mainRes.stockMap : null;
@@ -1726,7 +1735,7 @@
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         if (entries.some(e => e.isIntersecting)) fillViewportBatches();
-      }, { rootMargin: '1200px' });
+      }, { rootMargin: '500px' });
       io.observe(loadMoreSentinel);
     }
 
@@ -1780,13 +1789,18 @@
       updateSelectionSummaryUI();
     });
 
+    let searchDebounceTimer = null;
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value || '';
       clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
-      renderCatalogGrid();
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        renderCatalogGrid();
+      }, 120);
     });
 
     clearSearchBtn.addEventListener('click', () => {
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       searchQuery = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
@@ -2015,14 +2029,14 @@
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) window.scrollTo(0, 0);
       setTimeout(() => {
-        recoverStalledImages();
+        recoverBrokenImages();
         fillViewportBatches();
       }, 150);
     });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         setTimeout(() => {
-          recoverStalledImages();
+          recoverBrokenImages();
           fillViewportBatches();
         }, 150);
         fetchLiveStock();
@@ -2036,7 +2050,7 @@
     updateSelectionSummaryUI();
     fetchLiveStock();
     setInterval(fetchLiveStock, STOCK_POLL_INTERVAL_MS);
-    setTimeout(recoverStalledImages, 2000);
+    setTimeout(recoverBrokenImages, 3500);
     window.scrollTo(0, 0);
   })();
   </script>
