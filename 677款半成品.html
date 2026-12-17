@@ -76,23 +76,31 @@
     .hero-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--accent-gold); flex-shrink: 0; }
     @media (min-width: 640px) { .hero-banner { padding: 1.85rem 2rem 2.55rem; } .hero-trust-strip { padding: 0.42rem 1.25rem; margin-bottom: 1.25rem; border-radius: 9999px; gap: 0.85rem; font-size: 0.8rem; } .hero-trust-sep-last { display: inline; } .hero-trust-full { flex-basis: auto; } .hero-title { font-size: clamp(1.65rem, 3.9vw, 2.85rem); letter-spacing: 0.045em; margin-bottom: 1rem; white-space: nowrap; } .hero-desc { font-size: 1.05rem; max-width: 38rem; margin: 0 auto; } }
 
-    /* Brand Filter */
-    .brand-nav { margin-bottom: 0.95rem; }
-    .brand-nav-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; padding: 0 0.125rem; }
-    .brand-nav-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
-    .brand-nav-toggles { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
-    .filter-toggle-btn { font-size: 0.78rem; font-weight: 500; padding: 0.28rem 0.7rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: #FFFFFF; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+    /* Category & Brand Filter Toolbar */
+    .filter-nav { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    #category-tabs-container { display: flex; align-items: center; gap: 0.45rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0.1rem 0.05rem 0.15rem; }
+    #category-tabs-container::-webkit-scrollbar { display: none; }
+    .cat-pill { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.48rem 0.92rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; user-select: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+    .cat-pill:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+    .cat-pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); box-shadow: 0 4px 14px rgba(24, 21, 18, 0.16); }
+    .cat-pill .pill-count { font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; }
+    .cat-pill.active .pill-count { background: rgba(255, 255, 255, 0.18); color: #FAF7F2; }
+    .filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 0.9rem; padding: 0.68rem 0.85rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 0.95rem; box-shadow: var(--shadow-soft); }
+    .brand-select-group { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 15rem; min-width: 0; }
+    .brand-select-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
+    .brand-select-wrap { position: relative; flex: 1 1 auto; max-width: 19rem; min-width: 0; }
+    #brand-select { width: 100%; height: 2.35rem; padding: 0 2.15rem 0 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background-color: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 0.86rem; font-weight: 500; appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer; outline: none; text-overflow: ellipsis; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    #brand-select:hover { border-color: var(--accent-gold); }
+    #brand-select:focus { border-color: var(--accent-gold); background-color: #FFFFFF; box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.14); }
+    #brand-select.is-filtered { border-color: var(--accent-gold); background-color: #FFFFFF; font-weight: 600; }
+    .brand-select-chevron { position: absolute; right: 0.72rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); width: 0.95rem; height: 0.95rem; }
+    #clear-brand-btn { width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    #clear-brand-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+    .brand-nav-toggles { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; justify-content: flex-end; }
+    .filter-toggle-btn { font-size: 0.78rem; font-weight: 600; padding: 0.44rem 0.85rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-secondary); cursor: pointer; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
     .filter-toggle-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
     .filter-toggle-btn.is-active { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); }
-    #brand-pills-container { display: flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.15rem; }
-    #brand-pills-container::-webkit-scrollbar { display: none; }
-    @media (min-width: 640px) { .brand-nav { margin-bottom: 1.75rem; } .brand-nav-header { margin-bottom: 0.75rem; } #brand-pills-container { gap: 0.6rem; min-height: 2.75rem; flex-wrap: wrap; overflow: visible; padding-bottom: 0; } }
-    .brand-pill { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.42rem 0.85rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; user-select: none; }
-    @media (min-width: 640px) { .brand-pill { padding: 0.55rem 1.05rem; font-size: 0.875rem; } }
-    .brand-pill:hover { border-color: var(--accent-gold); color: var(--text-primary); }
-    .brand-pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); box-shadow: 0 4px 14px rgba(24, 21, 18, 0.18); }
-    .brand-pill .pill-count { font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; }
-    .brand-pill.active .pill-count { background: rgba(255, 255, 255, 0.18); color: #FAF7F2; }
+    @media (min-width: 640px) { .filter-nav { margin-bottom: 1.45rem; gap: 0.75rem; } #category-tabs-container { gap: 0.55rem; flex-wrap: wrap; overflow: visible; padding-bottom: 0; } .cat-pill { padding: 0.52rem 1.05rem; font-size: 0.875rem; } .filter-toolbar { padding: 0.72rem 1rem; } #brand-select { height: 2.45rem; font-size: 0.88rem; } .filter-toggle-btn { font-size: 0.8125rem; padding: 0.46rem 0.95rem; } }
 
     /* Subheader */
     .collection-bar { display: flex; flex-direction: column; justify-content: space-between; gap: 0.2rem; padding: 0.45rem 0.2rem 0.55rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.95rem; font-size: 0.82rem; }
@@ -288,15 +296,26 @@
   </section>
 
   <main>
-    <nav aria-label="Filter by brand" class="brand-nav">
-      <div class="brand-nav-header">
-        <span class="brand-nav-label">Filter by Brand</span>
+    <nav aria-label="Filter catalog" class="filter-nav">
+      <div id="category-tabs-container" role="tablist" aria-label="Filter by category"></div>
+      <div class="filter-toolbar">
+        <div class="brand-select-group">
+          <label for="brand-select" class="brand-select-label">Brand</label>
+          <div class="brand-select-wrap">
+            <select id="brand-select" aria-label="Filter by brand A to Z">
+              <option value="All">All Brands</option>
+            </select>
+            <svg class="brand-select-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+          <button type="button" id="clear-brand-btn" class="hidden" aria-label="Clear brand filter" title="Clear brand filter">×</button>
+        </div>
         <div class="brand-nav-toggles">
           <button type="button" id="toggle-instock-only-btn" class="filter-toggle-btn">In Stock Only</button>
           <button type="button" id="toggle-selected-only-btn" class="filter-toggle-btn hidden">Show Selected Only</button>
         </div>
       </div>
-      <div id="brand-pills-container"></div>
     </nav>
 
     <div class="collection-bar">
@@ -899,6 +918,15 @@
       }
     } catch (e) { selection = {}; }
 
+    const CATEGORY_TABS = [
+      { key: 'All', label: 'All' },
+      { key: 'Men', label: 'Men' },
+      { key: 'Women', label: 'Women' },
+      { key: 'Unisex', label: 'Unisex' },
+      { key: 'Gift Set', label: MINI_FILTER_KEY }
+    ];
+
+    let activeCategory = 'All';
     let activeBrand = 'All';
     let searchQuery = '';
     let showSelectedOnly = false;
@@ -910,7 +938,9 @@
 
     const perfumesGrid = document.getElementById('perfumes-grid');
     const loadMoreSentinel = document.getElementById('load-more-sentinel');
-    const brandPillsContainer = document.getElementById('brand-pills-container');
+    const categoryTabsContainer = document.getElementById('category-tabs-container');
+    const brandSelect = document.getElementById('brand-select');
+    const clearBrandBtn = document.getElementById('clear-brand-btn');
     const toggleSelectedOnlyBtn = document.getElementById('toggle-selected-only-btn');
     const toggleInStockOnlyBtn = document.getElementById('toggle-instock-only-btn');
     const stylesCountBadge = document.getElementById('styles-count-badge');
@@ -1077,38 +1107,100 @@
 
     document.getElementById('close-manual-copy-btn').addEventListener('click', () => { manualCopyBox.classList.add('hidden'); });
 
-    function getBrandCounts() {
-      const counts = {};
-      let miniCount = 0;
-      visibleCatalog.forEach(item => {
-        if (isMiniPerfume(item)) {
-          miniCount += 1;
-        } else {
-          counts[item.brand] = (counts[item.brand] || 0) + 1;
-        }
-      });
-      const sortedBrands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-      return { counts, miniCount, sortedBrands };
+    function getBrandInitialLetter(brand) {
+      const normalized = normalizeSearchText(brand || '').trim().toUpperCase();
+      const firstChar = normalized.charAt(0);
+      return /^[A-Z]$/.test(firstChar) ? firstChar : '#';
     }
 
-    function renderBrandPills() {
-      const { miniCount, sortedBrands } = getBrandCounts();
-      const validFilters = new Set(sortedBrands);
-      if (miniCount > 0) validFilters.add(MINI_FILTER_KEY);
-      if (activeBrand !== 'All' && !validFilters.has(activeBrand)) { activeBrand = 'All'; }
-      let html = `<button type="button" data-brand="All" class="brand-pill ${activeBrand === 'All' ? 'active' : ''}"><span>All</span><span class="pill-count">${visibleCatalog.length}</span></button>`;
-      if (miniCount > 0) {
-        const safeMini = escapeHtml(MINI_FILTER_KEY);
-        html += `<button type="button" data-brand="${safeMini}" class="brand-pill ${activeBrand === MINI_FILTER_KEY ? 'active' : ''}"><span>${safeMini}</span><span class="pill-count">${miniCount}</span></button>`;
-      }
-      sortedBrands.forEach(brand => {
-        const isActive = activeBrand === brand;
-        const safeBrand = escapeHtml(brand);
-        html += `<button type="button" data-brand="${safeBrand}" class="brand-pill ${isActive ? 'active' : ''}"><span>${safeBrand}</span></button>`;
+    function matchesBaseToggles(item) {
+      const restocking = isProductRestocking(item);
+      if (showInStockOnly && restocking) return false;
+      if (showSelectedOnly && !(selection[item.id] > 0 && !restocking)) return false;
+      return true;
+    }
+
+    function getCategoryLabel(catKey) {
+      const found = CATEGORY_TABS.find(t => t.key === catKey);
+      return found ? found.label : catKey;
+    }
+
+    function renderCategoryTabs() {
+      const counts = { All: 0, Men: 0, Women: 0, Unisex: 0, 'Gift Set': 0 };
+      visibleCatalog.forEach(item => {
+        if (!matchesBaseToggles(item)) return;
+        counts.All += 1;
+        const cat = item.category || getProductCategory(item);
+        if (Object.prototype.hasOwnProperty.call(counts, cat)) {
+          counts[cat] += 1;
+        }
       });
-      brandPillsContainer.innerHTML = html;
-      const activeBtn = brandPillsContainer.querySelector('.brand-pill.active');
-      if (activeBtn && window.innerWidth < 640) { activeBtn.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); }
+
+      categoryTabsContainer.innerHTML = CATEGORY_TABS.map(tab => {
+        const isActive = activeCategory === tab.key;
+        const cnt = counts[tab.key] || 0;
+        return `<button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" data-category="${escapeHtml(tab.key)}" class="cat-pill ${isActive ? 'active' : ''}"><span>${escapeHtml(tab.label)}</span><span class="pill-count">${cnt}</span></button>`;
+      }).join('');
+
+      const activeTab = categoryTabsContainer.querySelector('.cat-pill.active');
+      if (activeTab && window.innerWidth < 640) {
+        activeTab.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function getBrandCounts() {
+      const counts = {};
+      let totalInScope = 0;
+      visibleCatalog.forEach(item => {
+        if (!matchesBaseToggles(item)) return;
+        const cat = item.category || getProductCategory(item);
+        if (activeCategory !== 'All' && cat !== activeCategory) return;
+        totalInScope += 1;
+        counts[item.brand] = (counts[item.brand] || 0) + 1;
+      });
+      const sortedBrands = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+      return { counts, totalInScope, sortedBrands };
+    }
+
+    function renderBrandDropdown() {
+      const { counts, totalInScope, sortedBrands } = getBrandCounts();
+      if (activeBrand !== 'All' && !counts[activeBrand]) {
+        activeBrand = 'All';
+      }
+
+      const groups = {};
+      sortedBrands.forEach(brand => {
+        const letter = getBrandInitialLetter(brand);
+        if (!groups[letter]) groups[letter] = [];
+        groups[letter].push(brand);
+      });
+
+      const letters = Object.keys(groups).sort((a, b) => {
+        if (a === '#') return 1;
+        if (b === '#') return -1;
+        return a.localeCompare(b);
+      });
+
+      let html = `<option value="All">All Brands (${totalInScope})</option>`;
+      letters.forEach(letter => {
+        html += `<optgroup label="${escapeHtml(letter)}">`;
+        groups[letter].forEach(brand => {
+          const safeBrand = escapeHtml(brand);
+          const sel = activeBrand === brand ? ' selected' : '';
+          html += `<option value="${safeBrand}"${sel}>${safeBrand} (${counts[brand]})</option>`;
+        });
+        html += '</optgroup>';
+      });
+
+      brandSelect.innerHTML = html;
+      brandSelect.value = activeBrand;
+      brandSelect.classList.toggle('is-filtered', activeBrand !== 'All');
+      clearBrandBtn.classList.toggle('hidden', activeBrand === 'All');
+    }
+
+    function renderFilterControls() {
+      renderCategoryTabs();
+      renderBrandDropdown();
     }
 
     function getFilteredCatalog() {
@@ -1120,14 +1212,10 @@
       const isExactCategoryQuery = (q === 'men' || q === 'women' || q === 'unisex' || q === 'gift set');
 
       const filtered = visibleCatalog.filter(item => {
-        const restocking = isProductRestocking(item);
-        if (showInStockOnly && restocking) return false;
-        if (showSelectedOnly && !(selection[item.id] > 0 && !restocking)) return false;
-        if (activeBrand === MINI_FILTER_KEY) {
-          if (!isMiniPerfume(item)) return false;
-        } else if (activeBrand !== 'All') {
-          if (isMiniPerfume(item) || item.brand !== activeBrand) return false;
-        }
+        if (!matchesBaseToggles(item)) return false;
+        const cat = item.category || getProductCategory(item);
+        if (activeCategory !== 'All' && cat !== activeCategory) return false;
+        if (activeBrand !== 'All' && item.brand !== activeBrand) return false;
         if (!q) return true;
 
         const codeLower = item.code.toLowerCase();
@@ -1218,6 +1306,7 @@
       const emptyResetBtn = document.getElementById('empty-reset-btn');
       if (emptyResetBtn) { emptyResetBtn.textContent = `Show all ${visibleCatalog.length} styles`; }
       const filterParts = [];
+      if (activeCategory !== 'All') filterParts.push(getCategoryLabel(activeCategory));
       if (activeBrand !== 'All') filterParts.push(activeBrand);
       if (searchQuery.trim()) filterParts.push(`"${searchQuery.trim()}"`);
       if (showInStockOnly) filterParts.push('In stock only');
@@ -1266,7 +1355,7 @@
         toggleSelectedOnlyBtn.textContent = showSelectedOnly ? `Showing Selected (${totalStyles})` : `Show Selected Only (${totalStyles})`;
         toggleSelectedOnlyBtn.classList.toggle('is-active', showSelectedOnly);
       } else {
-        if (showSelectedOnly) { showSelectedOnly = false; renderCatalogGrid(); }
+        if (showSelectedOnly) { showSelectedOnly = false; renderFilterControls(); renderCatalogGrid(); }
         toggleSelectedOnlyBtn.classList.add('hidden');
       }
       if (totalStyles > 0) {
@@ -1517,6 +1606,7 @@
           showToast('Out-of-stock styles were updated to Restocking');
         }
 
+        renderFilterControls();
         renderCatalogGrid(prevLoaded);
         updateSelectionSummaryUI();
 
@@ -1544,22 +1634,37 @@
       });
     }, { passive: true });
 
-    brandPillsContainer.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-brand]');
+    categoryTabsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
       if (!btn) return;
-      activeBrand = btn.getAttribute('data-brand') || 'All';
-      renderBrandPills();
+      activeCategory = btn.getAttribute('data-category') || 'All';
+      renderFilterControls();
+      renderCatalogGrid();
+    });
+
+    brandSelect.addEventListener('change', () => {
+      activeBrand = brandSelect.value || 'All';
+      brandSelect.classList.toggle('is-filtered', activeBrand !== 'All');
+      clearBrandBtn.classList.toggle('hidden', activeBrand === 'All');
+      renderCatalogGrid();
+    });
+
+    clearBrandBtn.addEventListener('click', () => {
+      activeBrand = 'All';
+      renderBrandDropdown();
       renderCatalogGrid();
     });
 
     toggleSelectedOnlyBtn.addEventListener('click', () => {
       showSelectedOnly = !showSelectedOnly;
+      renderFilterControls();
       renderCatalogGrid();
       updateSelectionSummaryUI();
     });
 
     toggleInStockOnlyBtn.addEventListener('click', () => {
       showInStockOnly = !showInStockOnly;
+      renderFilterControls();
       renderCatalogGrid();
       updateSelectionSummaryUI();
     });
@@ -1579,13 +1684,14 @@
     });
 
     function resetAllFilters() {
+      activeCategory = 'All';
       activeBrand = 'All';
       searchQuery = '';
       showSelectedOnly = false;
       showInStockOnly = false;
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
-      renderBrandPills();
+      renderFilterControls();
       renderCatalogGrid();
       updateSelectionSummaryUI();
     }
@@ -1722,7 +1828,13 @@
     document.getElementById('modal-filter-by-brand-btn').addEventListener('click', () => {
       const item = catalog[currentModalProductId - 1];
       if (!item) return;
-      activeBrand = isMiniPerfume(item) ? MINI_FILTER_KEY : item.brand;
+      if (isMiniPerfume(item)) {
+        activeCategory = 'Gift Set';
+        activeBrand = 'All';
+      } else {
+        activeCategory = 'All';
+        activeBrand = item.brand;
+      }
       showSelectedOnly = false;
       if (searchQuery) {
         searchQuery = '';
@@ -1730,7 +1842,7 @@
         clearSearchBtn.classList.add('hidden');
       }
       detailsDialog.close();
-      renderBrandPills();
+      renderFilterControls();
       renderCatalogGrid();
       updateSelectionSummaryUI();
     });
@@ -1808,7 +1920,7 @@
 
     buildCatalog();
     updateHeroInStockCount();
-    renderBrandPills();
+    renderFilterControls();
     renderCatalogGrid();
     updateSelectionSummaryUI();
     fetchLiveStock();
