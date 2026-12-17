@@ -129,7 +129,7 @@ def parse_wms_excel(xlsx_path: Path) -> dict:
     return {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "snapshot_tag": snapshot_tag,
-        "warehouse_group": "US-LA-90670",
+        "warehouse_code": "WH-WEST",
         "total_skus": len(final_stock),
         "in_stock_skus": in_stock_count,
         "restocking_skus": len(final_stock) - in_stock_count,
