@@ -52,10 +52,10 @@ TENCENT_COOKIE = _clean_cookie_env(os.environ.get("TENCENT_COOKIE"))
 TENCENT_DOC_ID = _clean_line_env(os.environ.get("TENCENT_DOC_ID"))
 TENCENT_REFERER_URL = _clean_line_env(os.environ.get("TENCENT_REFERER_URL"), "https://docs.qq.com/")
 
-# Four direct US warehouses aggregated for YYX-01..YYX-176 (A/B 301 styles are synced via stock_ab.json)
+# Four direct US warehouses tracked both individually (WH-CA/WH-YX/WH-CJ/WH-03CA) and aggregated
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
 
-# 376 real-time SKUs synced into stock.json (176 Direct + 200 Partner L-series)
+# 376 real-time SKUs synced into stock.json (176 Direct + 200 Partner WH-L; WH-WEST 301 SKUs via stock_ab.json)
 DIRECT_KEYS = [f"YYX-{i:02d}" if i < 100 else f"YYX-{i}" for i in range(1, 177)]
 PARTNER_KEYS = [f"L-{i:03d}" for i in range(1, 201)]
 
@@ -173,7 +173,7 @@ def to_int_qty(val):
 
 
 def parse_direct_sheet(wb, target_labels=None):
-    """Parse Direct US Warehouse sheet (YYX-01..YYX-176), summing CA+YX+CJ+03CA."""
+    """Parse Direct US Warehouse sheet (YYX-01..YYX-176) into aggregated totals and per-warehouse maps."""
     if target_labels is None:
         target_labels = list(DIRECT_WAREHOUSE_ROWS)
     elif isinstance(target_labels, str):
@@ -185,7 +185,7 @@ def parse_direct_sheet(wb, target_labels=None):
     )
     if not sheet_name:
         print(f"[WARN] Direct warehouse sheet not found. Total sheets: {len(wb.sheetnames)}")
-        return {}, 0
+        return {}, {}, 0
 
     ws = wb[sheet_name]
     yyx_cols = {}
@@ -202,13 +202,15 @@ def parse_direct_sheet(wb, target_labels=None):
 
     if not yyx_cols:
         print("[WARN] No YYX SKU columns matched in direct warehouse sheet.")
-        return {}, 0
+        return {}, {}, 0
 
     sample_cols = sorted(yyx_cols.keys())[:5]
-    parsed = {code: 0 for code in yyx_cols.values()}
+    parsed_total = {code: 0 for code in yyx_cols.values()}
+    per_warehouse = {f"WH-{lbl}": {k: 0 for k in DIRECT_KEYS} for lbl in target_labels}
     matched_labels = []
 
     for lbl in target_labels:
+        wh_code = f"WH-{lbl}"
         stock_row_idx = None
         for base_r in label_rows_map.get(lbl, []):
             for offset in range(0, 4):
@@ -228,17 +230,26 @@ def parse_direct_sheet(wb, target_labels=None):
         matched_labels.append(lbl)
         for col_idx, code in yyx_cols.items():
             qty = to_int_qty(ws.cell(stock_row_idx, col_idx).value)
-            parsed[code] += qty if qty is not None else 0
+            clean_qty = qty if qty is not None else 0
+            per_warehouse[wh_code][code] = clean_qty
+            parsed_total[code] += clean_qty
 
     # Fill all 176 direct keys explicitly (missing entries default to 0 -> Restocking)
-    result = {k: parsed.get(k, 0) for k in DIRECT_KEYS}
-    in_stock = sum(1 for v in result.values() if v > 0)
-    print(f"[OK] Direct sheet ({'+'.join(matched_labels)}) parsed: matched={len(parsed)}, in_stock={in_stock}/176")
-    return result, len(parsed)
+    result_total = {k: parsed_total.get(k, 0) for k in DIRECT_KEYS}
+    in_stock = sum(1 for v in result_total.values() if v > 0)
+    wh_summary = ", ".join(
+        f"{wh}={sum(1 for v in m.values() if v > 0)}"
+        for wh, m in per_warehouse.items()
+    )
+    print(
+        f"[OK] Direct sheet ({'+'.join(matched_labels)}) parsed: "
+        f"matched={len(parsed_total)}, total_in_stock={in_stock}/176 ({wh_summary})"
+    )
+    return result_total, per_warehouse, len(parsed_total)
 
 
 def parse_partner_sheet(wb):
-    """Parse Partner L-series sheet (200 styles -> L-001..L-200)."""
+    """Parse Partner WH-L sheet (200 styles -> L-001..L-200)."""
     if TOK_PARTNER_SHEET not in wb.sheetnames:
         print("[WARN] Partner inventory sheet not found.")
         return {}, 0
@@ -257,7 +268,7 @@ def parse_partner_sheet(wb):
     # Fill all 200 partner keys explicitly (missing entries default to 0 -> Restocking)
     result = {k: parsed.get(k, 0) for k in PARTNER_KEYS}
     in_stock = sum(1 for v in result.values() if v > 0)
-    print(f"[OK] Partner L-series sheet parsed: matched={len(parsed)}, in_stock={in_stock}/200")
+    print(f"[OK] Partner WH-L sheet parsed: matched={len(parsed)}, in_stock={in_stock}/200")
     return result, len(parsed)
 
 
@@ -313,7 +324,7 @@ def extract_partner_images(xlsx_path, out_dir):
     print(f"[DONE] Extracted {saved_count} images to {os.path.abspath(out_dir)}")
 
 
-def push_stock_to_github(payload_str, merged_stock):
+def push_stock_to_github(payload_str, merged_stock, warehouses_map):
     """Push stock.json via GitHub API for local runs; skip inside GitHub Actions."""
     if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
         print("[INFO] Running inside GitHub Actions; skipping direct API push.")
@@ -337,7 +348,7 @@ def push_stock_to_github(payload_str, merged_stock):
         try:
             remote_content = base64.b64decode(remote_info.get("content", "")).decode("utf-8")
             remote_data = json.loads(remote_content)
-            if remote_data.get("stock") == merged_stock:
+            if remote_data.get("stock") == merged_stock and remote_data.get("warehouses") == warehouses_map:
                 print("[INFO] Remote stock.json unchanged; skipping push.")
                 return
         except Exception:
@@ -367,7 +378,7 @@ def run_sync(use_local=False):
         raise FileNotFoundError(f"Source workbook not found: {LOCAL_XLSX_PATH}")
 
     wb = openpyxl.load_workbook(LOCAL_XLSX_PATH, data_only=True)
-    direct_stock, direct_matched = parse_direct_sheet(wb, target_labels=DIRECT_WAREHOUSE_ROWS)
+    direct_stock, direct_warehouses, direct_matched = parse_direct_sheet(wb, target_labels=DIRECT_WAREHOUSE_ROWS)
     partner_stock, partner_matched = parse_partner_sheet(wb)
 
     # Per-warehouse circuit breaker: abort if either sheet failed to parse cleanly
@@ -381,15 +392,27 @@ def run_sync(use_local=False):
     merged_stock.update(direct_stock)
     merged_stock.update(partner_stock)
 
+    warehouses_map = {}
+    for wh_code in [f"WH-{lbl}" for lbl in DIRECT_WAREHOUSE_ROWS]:
+        warehouses_map[wh_code] = direct_warehouses.get(wh_code, {k: 0 for k in DIRECT_KEYS})
+    warehouses_map["WH-L"] = partner_stock
+
+    warehouse_in_stock = {
+        wh_code: sum(1 for v in m.values() if v > 0)
+        for wh_code, m in warehouses_map.items()
+    }
+
     in_stock_skus = sum(1 for v in merged_stock.values() if v > 0)
     payload = {
         "updated_at": int(time.time()),
         "updated_str": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "direct_source": f"{'+'.join(DIRECT_WAREHOUSE_ROWS)}+L",
+        "direct_source": "+".join(f"WH-{lbl}" for lbl in DIRECT_WAREHOUSE_ROWS) + "+WH-L",
         "total_skus": len(merged_stock),
         "in_stock_skus": in_stock_skus,
         "catalog_total_with_ab": len(merged_stock) + 301,
+        "warehouse_in_stock": warehouse_in_stock,
         "stock": merged_stock,
+        "warehouses": warehouses_map,
     }
 
     payload_str = json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
@@ -399,10 +422,11 @@ def run_sync(use_local=False):
     shutil.move(tmp_json, LOCAL_STOCK_JSON)
     print(
         f"[OK] Wrote {LOCAL_STOCK_JSON}: total={len(merged_stock)} "
-        f"(in_stock={in_stock_skus}); combined with stock_ab.json (301) = 677 styles."
+        f"(in_stock={in_stock_skus}, by_wh={warehouse_in_stock}); "
+        f"combined with WH-WEST (301) = 677 styles."
     )
 
-    push_stock_to_github(payload_str, merged_stock)
+    push_stock_to_github(payload_str, merged_stock, warehouses_map)
 
 
 if __name__ == "__main__":
