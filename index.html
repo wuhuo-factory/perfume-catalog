@@ -490,6 +490,7 @@
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
+    const MIN_IN_STOCK_QTY = 28;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
     const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
 
@@ -907,14 +908,14 @@
       visibleCatalog = catalog.slice();
     }
 
-    // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
+    // Check whether an item is out of stock (qty < MIN_IN_STOCK_QTY -> Restocking / Arrives in 2–3 Weeks)
     // Applies uniformly to all 677 styles (#01-#176, L-001..L-200, A1..A290, B201..B211).
     function isProductRestocking(itemOrId) {
       if (!stockLoaded) return false;
       const item = typeof itemOrId === 'object' ? itemOrId : catalog[itemOrId - 1];
       if (!item) return false;
       if (Object.prototype.hasOwnProperty.call(liveStockMap, item.stockKey)) {
-        return Number(liveStockMap[item.stockKey]) <= 0;
+        return Number(liveStockMap[item.stockKey]) < MIN_IN_STOCK_QTY;
       }
       return false;
     }
@@ -923,7 +924,7 @@
       if (!item || !whCode) return false;
       const whMap = liveWarehouseStockMap[whCode];
       if (!whMap) return false;
-      return Number(whMap[item.stockKey] || 0) > 0;
+      return Number(whMap[item.stockKey] || 0) >= MIN_IN_STOCK_QTY;
     }
 
     let selection = {};
