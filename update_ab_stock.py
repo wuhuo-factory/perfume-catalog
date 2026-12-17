@@ -20,6 +20,9 @@ warnings.filterwarnings("ignore")
 AB_301_KEYS = [f"A{i}" for i in range(1, 291)] + [f"B{i}" for i in range(201, 212)]
 AB_301_SET = set(AB_301_KEYS)
 
+# Minimum sellable quantity required to count as in stock (< 28 treated as Restocking)
+MIN_IN_STOCK_QTY = 28
+
 # Unicode-escaped tokens for matching source WMS spreadsheet headers and status flags
 TOK_AVAIL_CN = "\u53ef\u7528\u5e93\u5b58"
 TOK_PROP_CN = "\u5e93\u5b58\u5c5e\u6027"
@@ -120,7 +123,7 @@ def parse_wms_excel(xlsx_path: Path) -> dict:
 
     # Fill all 301 catalog A/B keys (missing SKUs default to 0 -> Restocking)
     final_stock = {k: avail_by_sku.get(k, 0) for k in AB_301_KEYS}
-    in_stock_count = sum(1 for v in final_stock.values() if v > 0)
+    in_stock_count = sum(1 for v in final_stock.values() if v >= MIN_IN_STOCK_QTY)
 
     # Keep ASCII-safe date tag if present in filename (e.g. "12.12")
     m_date = re.search(r"(\d{1,4}[.\-_]\d{1,2}(?:[.\-_]\d{1,2})?)", xlsx_path.stem)
@@ -131,6 +134,7 @@ def parse_wms_excel(xlsx_path: Path) -> dict:
         "snapshot_tag": snapshot_tag,
         "warehouse_code": "WH-WEST",
         "total_skus": len(final_stock),
+        "min_in_stock_qty": MIN_IN_STOCK_QTY,
         "in_stock_skus": in_stock_count,
         "restocking_skus": len(final_stock) - in_stock_count,
         "skipped_defective_rows": skipped_defective,
