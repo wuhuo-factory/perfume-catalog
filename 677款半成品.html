@@ -71,36 +71,39 @@
     .hero-trust-sep-last { display: none; }
     .hero-trust-full { flex-basis: 100%; }
     .hero-trust-highlight { color: #DEC184; font-weight: 600; }
-    .hero-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(0.84rem, 4.35vw, 1.55rem); line-height: 1.16; letter-spacing: 0.03em; color: #E8C87A; background: linear-gradient(180deg, #FFF2C6 0%, #E6C372 52%, #C29640 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 16px rgba(184, 145, 70, 0.25)); margin: 0 0 0.8rem; white-space: nowrap; }
+    .hero-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(0.95rem, 4.8vw, 1.65rem); line-height: 1.16; letter-spacing: 0.015em; color: #E8C87A; background: linear-gradient(180deg, #FFF2C6 0%, #E6C372 52%, #C29640 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 16px rgba(184, 145, 70, 0.25)); margin: 0 0 0.8rem; white-space: nowrap; }
     .hero-desc { font-size: 0.85rem; color: #D8CFC4; line-height: 1.5; max-width: 22rem; margin: 0 auto; }
     .hero-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--accent-gold); flex-shrink: 0; }
-    @media (min-width: 640px) { .hero-banner { padding: 1.85rem 2rem 2.55rem; } .hero-trust-strip { padding: 0.42rem 1.25rem; margin-bottom: 1.25rem; border-radius: 9999px; gap: 0.85rem; font-size: 0.8rem; } .hero-trust-sep-last { display: inline; } .hero-trust-full { flex-basis: auto; } .hero-title { font-size: clamp(1.65rem, 3.9vw, 2.85rem); letter-spacing: 0.045em; margin-bottom: 1rem; white-space: nowrap; } .hero-desc { font-size: 1.05rem; max-width: 38rem; margin: 0 auto; } }
+    @media (min-width: 640px) { .hero-banner { padding: 1.85rem 2rem 2.55rem; } .hero-trust-strip { padding: 0.42rem 1.25rem; margin-bottom: 1.25rem; border-radius: 9999px; gap: 0.85rem; font-size: 0.8rem; } .hero-trust-sep-last { display: inline; } .hero-trust-full { flex-basis: auto; } .hero-title { font-size: clamp(1.75rem, 3.9vw, 2.9rem); letter-spacing: 0.02em; margin-bottom: 1rem; white-space: nowrap; } .hero-desc { font-size: 1.05rem; max-width: 38rem; margin: 0 auto; } }
 
-    /* Category & Brand Filter Toolbar */
-    .filter-nav { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
-    #category-tabs-container { display: flex; align-items: center; gap: 0.45rem; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0.1rem 0.05rem 0.15rem; }
-    #category-tabs-container::-webkit-scrollbar { display: none; }
-    .cat-pill { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.48rem 0.92rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; user-select: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+    /* Category Bar (Single Row, No Scroll) & Dual Dropdown Toolbar */
+    .filter-nav { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    #category-tabs-container { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; width: 100%; }
+    .cat-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.08rem; width: 100%; min-width: 0; padding: 0.42rem 0.15rem; border-radius: 0.78rem; font-size: 0.72rem; font-weight: 600; line-height: 1.15; white-space: nowrap; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; user-select: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
     .cat-pill:hover { border-color: var(--accent-gold); color: var(--text-primary); }
-    .cat-pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); box-shadow: 0 4px 14px rgba(24, 21, 18, 0.16); }
-    .cat-pill .pill-count { font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; }
-    .cat-pill.active .pill-count { background: rgba(255, 255, 255, 0.18); color: #FAF7F2; }
-    .filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem 0.9rem; padding: 0.68rem 0.85rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 0.95rem; box-shadow: var(--shadow-soft); }
-    .brand-select-group { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 15rem; min-width: 0; }
-    .brand-select-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
-    .brand-select-wrap { position: relative; flex: 1 1 auto; max-width: 19rem; min-width: 0; }
-    #brand-select { width: 100%; height: 2.35rem; padding: 0 2.15rem 0 0.85rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background-color: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 0.86rem; font-weight: 500; appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer; outline: none; text-overflow: ellipsis; transition: border-color 0.15s ease, background-color 0.15s ease; }
-    #brand-select:hover { border-color: var(--accent-gold); }
-    #brand-select:focus { border-color: var(--accent-gold); background-color: #FFFFFF; box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.14); }
-    #brand-select.is-filtered { border-color: var(--accent-gold); background-color: #FFFFFF; font-weight: 600; }
-    .brand-select-chevron { position: absolute; right: 0.72rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); width: 0.95rem; height: 0.95rem; }
-    #clear-brand-btn { width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    #clear-brand-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
-    .brand-nav-toggles { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; justify-content: flex-end; }
-    .filter-toggle-btn { font-size: 0.78rem; font-weight: 600; padding: 0.44rem 0.85rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-secondary); cursor: pointer; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+    .cat-pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); box-shadow: 0 4px 12px rgba(24, 21, 18, 0.15); }
+    .cat-label-full { display: none; }
+    .cat-label-short { display: inline; }
+    .cat-pill .pill-count { font-size: 0.64rem; line-height: 1.1; color: var(--text-muted); font-weight: 600; }
+    .cat-pill.active .pill-count { color: rgba(250, 247, 242, 0.76); }
+    .filter-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; padding: 0.65rem 0.7rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 0.95rem; box-shadow: var(--shadow-soft); }
+    .filter-select-group { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .filter-select-label { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); white-space: nowrap; padding-left: 0.12rem; }
+    .filter-select-row { display: flex; align-items: center; gap: 0.3rem; min-width: 0; }
+    .filter-select-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
+    .catalog-select { width: 100%; height: 2.3rem; padding: 0 1.85rem 0 0.68rem; border-radius: 0.65rem; border: 1px solid var(--border-subtle); background-color: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 0.8rem; font-weight: 500; appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer; outline: none; text-overflow: ellipsis; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .catalog-select:hover { border-color: var(--accent-gold); }
+    .catalog-select:focus { border-color: var(--accent-gold); background-color: #FFFFFF; box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.14); }
+    .catalog-select.is-filtered { border-color: var(--accent-gold); background-color: #FFFFFF; font-weight: 600; }
+    .select-chevron { position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); width: 0.88rem; height: 0.88rem; }
+    .clear-select-btn { width: 1.55rem; height: 1.55rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .clear-select-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+    .toolbar-selected-wrap { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; padding-top: 0.15rem; }
+    .filter-toggle-btn { font-size: 0.78rem; font-weight: 600; padding: 0.42rem 0.85rem; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-primary); color: var(--text-secondary); cursor: pointer; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
     .filter-toggle-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
     .filter-toggle-btn.is-active { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); }
-    @media (min-width: 640px) { .filter-nav { margin-bottom: 1.45rem; gap: 0.75rem; } #category-tabs-container { gap: 0.55rem; flex-wrap: wrap; overflow: visible; padding-bottom: 0; } .cat-pill { padding: 0.52rem 1.05rem; font-size: 0.875rem; } .filter-toolbar { padding: 0.72rem 1rem; } #brand-select { height: 2.45rem; font-size: 0.88rem; } .filter-toggle-btn { font-size: 0.8125rem; padding: 0.46rem 0.95rem; } }
+    @media (min-width: 400px) { .cat-pill { font-size: 0.76rem; padding: 0.44rem 0.25rem; } .cat-label-full { display: inline; } .cat-label-short { display: none; } }
+    @media (min-width: 640px) { .filter-nav { margin-bottom: 1.45rem; gap: 0.75rem; } #category-tabs-container { display: flex; align-items: center; gap: 0.55rem; width: auto; } .cat-pill { flex-direction: row; width: auto; gap: 0.45rem; padding: 0.52rem 1.05rem; border-radius: 9999px; font-size: 0.875rem; } .cat-pill .pill-count { font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); } .cat-pill.active .pill-count { background: rgba(255, 255, 255, 0.18); color: #FAF7F2; } .filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.72rem 1rem; } .filter-select-group { flex-direction: row; align-items: center; gap: 0.55rem; flex: 1 1 14rem; max-width: 22rem; } .filter-select-label { font-size: 0.72rem; padding-left: 0; } .filter-select-row { flex: 1 1 auto; } .catalog-select { height: 2.45rem; padding: 0 2.1rem 0 0.85rem; font-size: 0.86rem; } .select-chevron { right: 0.7rem; width: 0.95rem; height: 0.95rem; } .clear-select-btn { width: 1.75rem; height: 1.75rem; font-size: 0.85rem; } .toolbar-selected-wrap { margin-left: auto; padding-top: 0; } .filter-toggle-btn { font-size: 0.8125rem; padding: 0.46rem 0.95rem; } }
 
     /* Subheader */
     .collection-bar { display: flex; flex-direction: column; justify-content: space-between; gap: 0.2rem; padding: 0.45rem 0.2rem 0.55rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.95rem; font-size: 0.82rem; }
@@ -290,7 +293,7 @@
         <span class="hero-trust-sep hero-trust-sep-last">|</span>
         <span class="hero-trust-full" id="hero-styles-count">677 Styles Ready</span>
       </div>
-      <h1 class="hero-title">LIVE INVENTORY · SAME-DAY SHIPPING</h1>
+      <h1 class="hero-title">In-Stock Inventory · Ships Today</h1>
       <p class="hero-desc">Select styles &amp; quantities, then copy your list for wholesale pricing</p>
     </div>
   </section>
@@ -299,21 +302,37 @@
     <nav aria-label="Filter catalog" class="filter-nav">
       <div id="category-tabs-container" role="tablist" aria-label="Filter by category"></div>
       <div class="filter-toolbar">
-        <div class="brand-select-group">
-          <label for="brand-select" class="brand-select-label">Brand</label>
-          <div class="brand-select-wrap">
-            <select id="brand-select" aria-label="Filter by brand A to Z">
-              <option value="All">All Brands</option>
-            </select>
-            <svg class="brand-select-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
-            </svg>
+        <div class="filter-select-group">
+          <label for="brand-select" class="filter-select-label">Brand</label>
+          <div class="filter-select-row">
+            <div class="filter-select-wrap">
+              <select id="brand-select" class="catalog-select" aria-label="Filter by brand A to Z">
+                <option value="All">All Brands</option>
+              </select>
+              <svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <button type="button" id="clear-brand-btn" class="clear-select-btn hidden" aria-label="Clear brand filter" title="Clear brand filter">×</button>
           </div>
-          <button type="button" id="clear-brand-btn" class="hidden" aria-label="Clear brand filter" title="Clear brand filter">×</button>
         </div>
-        <div class="brand-nav-toggles">
-          <button type="button" id="toggle-instock-only-btn" class="filter-toggle-btn">In Stock Only</button>
-          <button type="button" id="toggle-selected-only-btn" class="filter-toggle-btn hidden">Show Selected Only</button>
+        <div class="filter-select-group">
+          <label for="stock-select" class="filter-select-label">Stock</label>
+          <div class="filter-select-row">
+            <div class="filter-select-wrap">
+              <select id="stock-select" class="catalog-select" aria-label="Filter by stock and warehouse">
+                <option value="ALL">All Styles</option>
+                <option value="IN_STOCK">All In Stock</option>
+              </select>
+              <svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <button type="button" id="clear-stock-btn" class="clear-select-btn hidden" aria-label="Clear stock filter" title="Clear stock filter">×</button>
+          </div>
+        </div>
+        <div id="toolbar-selected-wrap" class="toolbar-selected-wrap hidden">
+          <button type="button" id="toggle-selected-only-btn" class="filter-toggle-btn">Show Selected Only</button>
         </div>
       </div>
     </nav>
@@ -471,6 +490,7 @@
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
+    const MIN_IN_STOCK_QTY = 28;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
     const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
 
@@ -490,8 +510,10 @@
     let currentFilteredList = [];
     let renderedCount = 0;
 
-    // Live inventory state synced from stock.json
+    // Live inventory state synced from stock.json & stock_ab.json
+    const WAREHOUSE_CODES = ['WH-CA', 'WH-YX', 'WH-CJ', 'WH-03CA', 'WH-L', 'WH-WEST'];
     let liveStockMap = {};
+    let liveWarehouseStockMap = {};
     let stockLoaded = false;
 
     function escapeHtml(str) {
@@ -886,16 +908,23 @@
       visibleCatalog = catalog.slice();
     }
 
-    // Check whether an item is out of stock (0 stock -> Restocking / Arrives in 2–3 Weeks)
+    // Check whether an item is out of stock (qty < MIN_IN_STOCK_QTY -> Restocking / Arrives in 2–3 Weeks)
     // Applies uniformly to all 677 styles (#01-#176, L-001..L-200, A1..A290, B201..B211).
     function isProductRestocking(itemOrId) {
       if (!stockLoaded) return false;
       const item = typeof itemOrId === 'object' ? itemOrId : catalog[itemOrId - 1];
       if (!item) return false;
       if (Object.prototype.hasOwnProperty.call(liveStockMap, item.stockKey)) {
-        return Number(liveStockMap[item.stockKey]) <= 0;
+        return Number(liveStockMap[item.stockKey]) < MIN_IN_STOCK_QTY;
       }
       return false;
+    }
+
+    function isProductInWarehouseStock(item, whCode) {
+      if (!item || !whCode) return false;
+      const whMap = liveWarehouseStockMap[whCode];
+      if (!whMap) return false;
+      return Number(whMap[item.stockKey] || 0) >= MIN_IN_STOCK_QTY;
     }
 
     let selection = {};
@@ -919,18 +948,18 @@
     } catch (e) { selection = {}; }
 
     const CATEGORY_TABS = [
-      { key: 'All', label: 'All' },
-      { key: 'Men', label: 'Men' },
-      { key: 'Women', label: 'Women' },
-      { key: 'Unisex', label: 'Unisex' },
-      { key: 'Gift Set', label: MINI_FILTER_KEY }
+      { key: 'All', label: 'All', shortLabel: 'All' },
+      { key: 'Men', label: 'Men', shortLabel: 'Men' },
+      { key: 'Women', label: 'Women', shortLabel: 'Women' },
+      { key: 'Unisex', label: 'Unisex', shortLabel: 'Unisex' },
+      { key: 'Gift Set', label: MINI_FILTER_KEY, shortLabel: 'Sets' }
     ];
 
     let activeCategory = 'All';
     let activeBrand = 'All';
+    let activeStockFilter = 'ALL'; // 'ALL' | 'IN_STOCK' | 'WH-CA' | 'WH-YX' | 'WH-CJ' | 'WH-03CA' | 'WH-L' | 'WH-WEST'
     let searchQuery = '';
     let showSelectedOnly = false;
-    let showInStockOnly = false;
     let currentModalProductId = 1;
     let toastTimeout = null;
     let modalHistoryPushed = false;
@@ -941,8 +970,10 @@
     const categoryTabsContainer = document.getElementById('category-tabs-container');
     const brandSelect = document.getElementById('brand-select');
     const clearBrandBtn = document.getElementById('clear-brand-btn');
+    const stockSelect = document.getElementById('stock-select');
+    const clearStockBtn = document.getElementById('clear-stock-btn');
+    const toolbarSelectedWrap = document.getElementById('toolbar-selected-wrap');
     const toggleSelectedOnlyBtn = document.getElementById('toggle-selected-only-btn');
-    const toggleInStockOnlyBtn = document.getElementById('toggle-instock-only-btn');
     const stylesCountBadge = document.getElementById('styles-count-badge');
     const heroStylesCount = document.getElementById('hero-styles-count');
 
@@ -1113,16 +1144,32 @@
       return /^[A-Z]$/.test(firstChar) ? firstChar : '#';
     }
 
+    function matchesSelectedToggle(item) {
+      if (!showSelectedOnly) return true;
+      return selection[item.id] > 0 && !isProductRestocking(item);
+    }
+
+    function matchesStockFilter(item, filterCode = activeStockFilter) {
+      if (filterCode === 'ALL') return true;
+      if (filterCode === 'IN_STOCK') return !isProductRestocking(item);
+      return isProductInWarehouseStock(item, filterCode);
+    }
+
     function matchesBaseToggles(item) {
-      const restocking = isProductRestocking(item);
-      if (showInStockOnly && restocking) return false;
-      if (showSelectedOnly && !(selection[item.id] > 0 && !restocking)) return false;
+      if (!matchesSelectedToggle(item)) return false;
+      if (!matchesStockFilter(item, activeStockFilter)) return false;
       return true;
     }
 
     function getCategoryLabel(catKey) {
       const found = CATEGORY_TABS.find(t => t.key === catKey);
       return found ? found.label : catKey;
+    }
+
+    function getStockFilterLabel(filterCode) {
+      if (filterCode === 'IN_STOCK') return 'In Stock Only';
+      if (WAREHOUSE_CODES.includes(filterCode)) return `${filterCode} In Stock`;
+      return '';
     }
 
     function renderCategoryTabs() {
@@ -1139,13 +1186,11 @@
       categoryTabsContainer.innerHTML = CATEGORY_TABS.map(tab => {
         const isActive = activeCategory === tab.key;
         const cnt = counts[tab.key] || 0;
-        return `<button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" data-category="${escapeHtml(tab.key)}" class="cat-pill ${isActive ? 'active' : ''}"><span>${escapeHtml(tab.label)}</span><span class="pill-count">${cnt}</span></button>`;
+        const labelHtml = tab.label === tab.shortLabel
+          ? `<span>${escapeHtml(tab.label)}</span>`
+          : `<span class="cat-label-full">${escapeHtml(tab.label)}</span><span class="cat-label-short">${escapeHtml(tab.shortLabel)}</span>`;
+        return `<button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" data-category="${escapeHtml(tab.key)}" class="cat-pill ${isActive ? 'active' : ''}">${labelHtml}<span class="pill-count">${cnt}</span></button>`;
       }).join('');
-
-      const activeTab = categoryTabsContainer.querySelector('.cat-pill.active');
-      if (activeTab && window.innerWidth < 640) {
-        activeTab.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
-      }
     }
 
     function getBrandCounts() {
@@ -1198,9 +1243,42 @@
       clearBrandBtn.classList.toggle('hidden', activeBrand === 'All');
     }
 
+    function renderStockDropdown() {
+      let allCount = 0;
+      let inStockCount = 0;
+      const whCounts = {};
+      WAREHOUSE_CODES.forEach(wh => { whCounts[wh] = 0; });
+
+      visibleCatalog.forEach(item => {
+        if (!matchesSelectedToggle(item)) return;
+        const cat = item.category || getProductCategory(item);
+        if (activeCategory !== 'All' && cat !== activeCategory) return;
+        allCount += 1;
+        if (!isProductRestocking(item)) inStockCount += 1;
+        WAREHOUSE_CODES.forEach(wh => {
+          if (isProductInWarehouseStock(item, wh)) whCounts[wh] += 1;
+        });
+      });
+
+      let html = `<option value="ALL"${activeStockFilter === 'ALL' ? ' selected' : ''}>All Styles (${allCount})</option>`;
+      html += `<option value="IN_STOCK"${activeStockFilter === 'IN_STOCK' ? ' selected' : ''}>All In Stock (${inStockCount})</option>`;
+      html += '<optgroup label="In Stock by Warehouse">';
+      WAREHOUSE_CODES.forEach(wh => {
+        const sel = activeStockFilter === wh ? ' selected' : '';
+        html += `<option value="${wh}"${sel}>${wh} (${whCounts[wh]})</option>`;
+      });
+      html += '</optgroup>';
+
+      stockSelect.innerHTML = html;
+      stockSelect.value = activeStockFilter;
+      stockSelect.classList.toggle('is-filtered', activeStockFilter !== 'ALL');
+      clearStockBtn.classList.toggle('hidden', activeStockFilter === 'ALL');
+    }
+
     function renderFilterControls() {
       renderCategoryTabs();
       renderBrandDropdown();
+      renderStockDropdown();
     }
 
     function getFilteredCatalog() {
@@ -1309,7 +1387,7 @@
       if (activeCategory !== 'All') filterParts.push(getCategoryLabel(activeCategory));
       if (activeBrand !== 'All') filterParts.push(activeBrand);
       if (searchQuery.trim()) filterParts.push(`"${searchQuery.trim()}"`);
-      if (showInStockOnly) filterParts.push('In stock only');
+      if (activeStockFilter !== 'ALL') filterParts.push(getStockFilterLabel(activeStockFilter));
       if (showSelectedOnly) filterParts.push('Selected only');
       if (filterParts.length === 0) {
         collectionLabel.textContent = 'The complete collection';
@@ -1349,14 +1427,13 @@
     function updateSelectionSummaryUI() {
       const { ids, totalStyles, totalItems } = getSelectionTotals();
       headerSelectionCount.textContent = String(totalStyles);
-      toggleInStockOnlyBtn.classList.toggle('is-active', showInStockOnly);
       if (totalStyles > 0) {
-        toggleSelectedOnlyBtn.classList.remove('hidden');
+        toolbarSelectedWrap.classList.remove('hidden');
         toggleSelectedOnlyBtn.textContent = showSelectedOnly ? `Showing Selected (${totalStyles})` : `Show Selected Only (${totalStyles})`;
         toggleSelectedOnlyBtn.classList.toggle('is-active', showSelectedOnly);
       } else {
         if (showSelectedOnly) { showSelectedOnly = false; renderFilterControls(); renderCatalogGrid(); }
-        toggleSelectedOnlyBtn.classList.add('hidden');
+        toolbarSelectedWrap.classList.add('hidden');
       }
       if (totalStyles > 0) {
         floatingBar.classList.remove('is-hidden');
@@ -1532,61 +1609,90 @@
       return '';
     }
 
+    function normalizeStockObject(rawObj) {
+      const map = {};
+      if (!rawObj || typeof rawObj !== 'object') return map;
+      Object.keys(rawObj).forEach(rawKey => {
+        const qty = Number(rawObj[rawKey]);
+        if (isNaN(qty)) return;
+        const normKey = normalizeLiveStockKey(rawKey);
+        if (!normKey) return;
+        map[normKey] = (map[normKey] || 0) + Math.max(0, qty);
+      });
+      return map;
+    }
+
     async function fetchStockSource(url, ts) {
       try {
         const res = await fetch(`${url}?t=${ts}`, { cache: 'no-store' });
         if (!res.ok) return null;
         const data = await res.json();
-        const raw = (data && data.stock) ? data.stock : data;
-        if (!raw || typeof raw !== 'object') return null;
-        const map = {};
-        Object.keys(raw).forEach(rawKey => {
-          const qty = Number(raw[rawKey]);
-          if (isNaN(qty)) return;
-          const normKey = normalizeLiveStockKey(rawKey);
-          if (!normKey) return;
-          map[normKey] = (map[normKey] || 0) + Math.max(0, qty);
-        });
-        return map;
+        if (!data || typeof data !== 'object') return null;
+        const rawStock = data.stock ? data.stock : data;
+        const stockMap = normalizeStockObject(rawStock);
+        const warehouses = {};
+        if (data.warehouses && typeof data.warehouses === 'object' && !Array.isArray(data.warehouses)) {
+          Object.keys(data.warehouses).forEach(whKey => {
+            warehouses[whKey] = normalizeStockObject(data.warehouses[whKey]);
+          });
+        }
+        return { stockMap, warehouses };
       } catch (e) {
         return null;
       }
     }
 
-    // Fetch real-time stock.json (5 warehouses) and snapshot stock_ab.json (A/B warehouse) in parallel
+    // Fetch real-time stock.json (WH-CA/WH-YX/WH-CJ/WH-03CA/WH-L) and stock_ab.json (WH-WEST) in parallel
     async function fetchLiveStock() {
       try {
         const ts = Date.now();
-        const [mainMap, abMap] = await Promise.all([
+        const [mainRes, abRes] = await Promise.all([
           fetchStockSource(STOCK_JSON_URL, ts),
           fetchStockSource(STOCK_AB_JSON_URL, ts)
         ]);
-        if (!mainMap && !abMap) return;
+        if (!mainRes && !abRes) return;
 
+        const mainMap = mainRes ? mainRes.stockMap : null;
+        const abMap = abRes ? abRes.stockMap : null;
         const normalizedMap = {};
+        const nextWhMap = {};
+        WAREHOUSE_CODES.forEach(wh => { nextWhMap[wh] = {}; });
+
         const hasAbOverride = !!(abMap && Object.keys(abMap).length > 0);
 
         if (mainMap) {
           Object.keys(mainMap).forEach(k => {
-            // If dedicated stock_ab.json is present, let it own A/B keys so stale XB entries cannot override it
             if (hasAbOverride && /^[AB]\d+$/.test(k)) return;
             normalizedMap[k] = (normalizedMap[k] || 0) + mainMap[k];
+          });
+        }
+        if (mainRes && mainRes.warehouses) {
+          ['WH-CA', 'WH-YX', 'WH-CJ', 'WH-03CA', 'WH-L'].forEach(wh => {
+            if (mainRes.warehouses[wh]) {
+              nextWhMap[wh] = mainRes.warehouses[wh];
+            }
+          });
+        }
+        // Fallback: if stock.json predates per-warehouse export, still derive WH-L from L-* keys
+        if (mainMap && Object.keys(nextWhMap['WH-L']).length === 0) {
+          Object.keys(mainMap).forEach(k => {
+            if (/^L-\d+$/.test(k)) nextWhMap['WH-L'][k] = mainMap[k];
           });
         }
         if (hasAbOverride) {
           Object.keys(abMap).forEach(k => {
             normalizedMap[k] = (normalizedMap[k] || 0) + abMap[k];
+            nextWhMap['WH-WEST'][k] = abMap[k];
           });
         }
 
         const prevLoaded = stockLoaded;
-        const prevKeys = Object.keys(liveStockMap);
-        const nextKeys = Object.keys(normalizedMap);
-        const stockChanged = !prevLoaded ||
-          prevKeys.length !== nextKeys.length ||
-          nextKeys.some(k => liveStockMap[k] !== normalizedMap[k]);
+        const prevSig = JSON.stringify({ s: liveStockMap, w: liveWarehouseStockMap });
+        const nextSig = JSON.stringify({ s: normalizedMap, w: nextWhMap });
+        const stockChanged = !prevLoaded || prevSig !== nextSig;
 
         liveStockMap = normalizedMap;
+        liveWarehouseStockMap = nextWhMap;
         stockLoaded = true;
         updateHeroInStockCount();
 
@@ -1655,15 +1761,20 @@
       renderCatalogGrid();
     });
 
-    toggleSelectedOnlyBtn.addEventListener('click', () => {
-      showSelectedOnly = !showSelectedOnly;
+    stockSelect.addEventListener('change', () => {
+      activeStockFilter = stockSelect.value || 'ALL';
       renderFilterControls();
       renderCatalogGrid();
-      updateSelectionSummaryUI();
     });
 
-    toggleInStockOnlyBtn.addEventListener('click', () => {
-      showInStockOnly = !showInStockOnly;
+    clearStockBtn.addEventListener('click', () => {
+      activeStockFilter = 'ALL';
+      renderFilterControls();
+      renderCatalogGrid();
+    });
+
+    toggleSelectedOnlyBtn.addEventListener('click', () => {
+      showSelectedOnly = !showSelectedOnly;
       renderFilterControls();
       renderCatalogGrid();
       updateSelectionSummaryUI();
@@ -1686,9 +1797,9 @@
     function resetAllFilters() {
       activeCategory = 'All';
       activeBrand = 'All';
+      activeStockFilter = 'ALL';
       searchQuery = '';
       showSelectedOnly = false;
-      showInStockOnly = false;
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       renderFilterControls();
