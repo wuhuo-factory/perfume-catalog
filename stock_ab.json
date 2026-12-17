@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16T06:22:46Z",
+  "updated_at": "2026-12-17T07:05:07Z",
   "snapshot_tag": "12.12",
   "warehouse_code": "WH-WEST",
-  "min_in_stock_qty": 28,
   "total_skus": 301,
+  "min_in_stock_qty": 28,
   "in_stock_skus": 171,
   "restocking_skus": 130,
   "skipped_defective_rows": 1,
