@@ -55,6 +55,9 @@ TENCENT_REFERER_URL = _clean_line_env(os.environ.get("TENCENT_REFERER_URL"), "ht
 # Four direct US warehouses tracked both individually (WH-CA/WH-YX/WH-CJ/WH-03CA) and aggregated
 DIRECT_WAREHOUSE_ROWS = ["CA", "YX", "CJ", "03CA"]
 
+# Minimum sellable quantity required to count as in stock (< 28 treated as Restocking)
+MIN_IN_STOCK_QTY = 28
+
 # 376 real-time SKUs synced into stock.json (176 Direct + 200 Partner WH-L; WH-WEST 301 SKUs via stock_ab.json)
 DIRECT_KEYS = [f"YYX-{i:02d}" if i < 100 else f"YYX-{i}" for i in range(1, 177)]
 PARTNER_KEYS = [f"L-{i:03d}" for i in range(1, 201)]
@@ -236,9 +239,9 @@ def parse_direct_sheet(wb, target_labels=None):
 
     # Fill all 176 direct keys explicitly (missing entries default to 0 -> Restocking)
     result_total = {k: parsed_total.get(k, 0) for k in DIRECT_KEYS}
-    in_stock = sum(1 for v in result_total.values() if v > 0)
+    in_stock = sum(1 for v in result_total.values() if v >= MIN_IN_STOCK_QTY)
     wh_summary = ", ".join(
-        f"{wh}={sum(1 for v in m.values() if v > 0)}"
+        f"{wh}={sum(1 for v in m.values() if v >= MIN_IN_STOCK_QTY)}"
         for wh, m in per_warehouse.items()
     )
     print(
@@ -267,7 +270,7 @@ def parse_partner_sheet(wb):
 
     # Fill all 200 partner keys explicitly (missing entries default to 0 -> Restocking)
     result = {k: parsed.get(k, 0) for k in PARTNER_KEYS}
-    in_stock = sum(1 for v in result.values() if v > 0)
+    in_stock = sum(1 for v in result.values() if v >= MIN_IN_STOCK_QTY)
     print(f"[OK] Partner WH-L sheet parsed: matched={len(parsed)}, in_stock={in_stock}/200")
     return result, len(parsed)
 
@@ -398,16 +401,17 @@ def run_sync(use_local=False):
     warehouses_map["WH-L"] = partner_stock
 
     warehouse_in_stock = {
-        wh_code: sum(1 for v in m.values() if v > 0)
+        wh_code: sum(1 for v in m.values() if v >= MIN_IN_STOCK_QTY)
         for wh_code, m in warehouses_map.items()
     }
 
-    in_stock_skus = sum(1 for v in merged_stock.values() if v > 0)
+    in_stock_skus = sum(1 for v in merged_stock.values() if v >= MIN_IN_STOCK_QTY)
     payload = {
         "updated_at": int(time.time()),
         "updated_str": time.strftime("%Y-%m-%d %H:%M:%S"),
         "direct_source": "+".join(f"WH-{lbl}" for lbl in DIRECT_WAREHOUSE_ROWS) + "+WH-L",
         "total_skus": len(merged_stock),
+        "min_in_stock_qty": MIN_IN_STOCK_QTY,
         "in_stock_skus": in_stock_skus,
         "catalog_total_with_ab": len(merged_stock) + 301,
         "warehouse_in_stock": warehouse_in_stock,
