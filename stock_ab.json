@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T06:50:13Z",
+  "updated_at": "2026-12-16T06:22:46Z",
   "snapshot_tag": "12.12",
-  "warehouse_group": "US-LA-90670",
+  "warehouse_code": "WH-WEST",
   "total_skus": 301,
   "in_stock_skus": 198,
   "restocking_skus": 103,
