@@ -1,0 +1,49 @@
+name: Optimize Repo Images
+
+on:
+  push:
+    paths:
+      - 'images/*.webp'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-sync-main
+  cancel-in-progress: false
+
+jobs:
+  optimize-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Generate local thumbnails and optimize oversized images
+        run: python optimize_images.py
+
+      - name: Commit optimized images and thumbnails
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain images index.html)" ]; then
+            echo "All repository images and thumbnails are already optimized"
+            exit 0
+          fi
+          git add images index.html
+          git commit -m "perf: generate local thumbnails and optimize repo images"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          exit 1
