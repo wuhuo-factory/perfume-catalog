@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Self-hosted image optimizer for perfume-catalog:
-1. Generates lightweight 360x360 WebP thumbnails in ./images/thumbs/ for fast grid loading.
-2. Compresses oversized full-res images in ./images/ (>1000px or >180KB) while keeping crisp detail.
+1. Generates ultra-light 320x320 WebP thumbnails (~8-18 KB) in ./images/thumbs/ for instant grid display.
+2. Compresses oversized full-res images in ./images/ (>900px or >120KB) for fast modal zoom.
 3. Automatically enables USE_LOCAL_THUMBS = true in index.html once thumbnails are ready.
 """
 from io import BytesIO
@@ -14,11 +14,12 @@ IMAGES_DIR = Path("images")
 THUMBS_DIR = IMAGES_DIR / "thumbs"
 INDEX_HTML = Path("index.html")
 
-THUMB_MAX_PX = 360
-THUMB_QUALITY = 76
-MAIN_MAX_PX = 1000
-MAIN_QUALITY = 82
-MAIN_SIZE_THRESHOLD_BYTES = 180 * 1024
+THUMB_MAX_PX = 320
+THUMB_QUALITY = 72
+MAIN_MAX_PX = 900
+MAIN_QUALITY = 80
+MAIN_SIZE_THRESHOLD_BYTES = 120 * 1024
+SPEC_VERSION = f"{THUMB_MAX_PX}_q{THUMB_QUALITY}"
 
 
 def normalize_rgb(img: Image.Image) -> Image.Image:
@@ -48,6 +49,11 @@ def optimize_repository_images(
         raise FileNotFoundError(f"Images directory not found: {images_dir}")
 
     thumbs_dir.mkdir(parents=True, exist_ok=True)
+    spec_file = thumbs_dir / ".spec"
+    force_rebuild_thumbs = (
+        not spec_file.exists() or spec_file.read_text(encoding="utf-8").strip() != SPEC_VERSION
+    )
+
     source_files = sorted(
         p for p in images_dir.iterdir()
         if p.is_file() and p.suffix.lower() == ".webp"
@@ -72,7 +78,8 @@ def optimize_repository_images(
                     max(w, h) > MAIN_MAX_PX or orig_size > MAIN_SIZE_THRESHOLD_BYTES
                 )
                 needs_thumb = (
-                    not thumb_path.exists()
+                    force_rebuild_thumbs
+                    or not thumb_path.exists()
                     or thumb_path.stat().st_mtime < src.stat().st_mtime
                 )
 
@@ -105,17 +112,19 @@ def optimize_repository_images(
             stats["errors"] += 1
             print(f"[WARN] Failed to process {src.name}: {exc}")
 
-    if stats["scanned"] > 0 and index_html.exists():
-        html = index_html.read_text(encoding="utf-8")
-        updated = re.sub(
-            r"const USE_LOCAL_THUMBS\s*=\s*false\s*;",
-            "const USE_LOCAL_THUMBS = true;",
-            html,
-            count=1,
-        )
-        if updated != html:
-            index_html.write_text(updated, encoding="utf-8")
-            print("[OK] Enabled USE_LOCAL_THUMBS = true in index.html")
+    if stats["scanned"] > 0:
+        spec_file.write_text(SPEC_VERSION + "\n", encoding="utf-8")
+        if index_html.exists():
+            html = index_html.read_text(encoding="utf-8")
+            updated = re.sub(
+                r"const USE_LOCAL_THUMBS\s*=\s*false\s*;",
+                "const USE_LOCAL_THUMBS = true;",
+                html,
+                count=1,
+            )
+            if updated != html:
+                index_html.write_text(updated, encoding="utf-8")
+                print("[OK] Enabled USE_LOCAL_THUMBS = true in index.html")
 
     saved_mb = stats["main_bytes_saved"] / (1024 * 1024)
     print(
