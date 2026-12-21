@@ -844,9 +844,9 @@ window.WUHUO_CATALOG_DATA = {
     },
     "L-022": {
       "brand": "Louis Vuitton",
-      "name": "Louis Vuitton Météore",
+      "name": "Louis Vuitton Pacific Chill",
       "volume": "100ML",
-      "category": "Men"
+      "category": "Unisex"
     },
     "L-023": {
       "brand": "Louis Vuitton",
@@ -1408,7 +1408,7 @@ window.WUHUO_CATALOG_DATA = {
     },
     "L-116": {
       "brand": "Paco Rabanne",
-      "name": "Paco Rabanne Million 4-Piece Set (4×30ML)",
+      "name": "Paco Rabanne 4-Piece Mini Gift Set (4×30ML)",
       "volume": "4×30ML",
       "category": "Gift Set"
     },
@@ -1437,10 +1437,10 @@ window.WUHUO_CATALOG_DATA = {
       "category": "Men"
     },
     "L-121": {
-      "brand": "Jean Paul Gaultier",
-      "name": "Jean Paul Gaultier 4-Piece Set (4×40ML)",
-      "volume": "4×40ML",
-      "category": "Gift Set"
+      "brand": "Chanel",
+      "name": "Chanel Chance Eau Fraîche EDP",
+      "volume": "100ML",
+      "category": "Women"
     },
     "L-122": {
       "brand": "Maison Francis Kurkdjian",
@@ -1522,9 +1522,9 @@ window.WUHUO_CATALOG_DATA = {
     },
     "L-135": {
       "brand": "Valentino",
-      "name": "Valentino Born in Roma Donna Yellow Dream EDP",
+      "name": "Valentino Uomo Born in Roma Yellow Dream",
       "volume": "100ML",
-      "category": "Women"
+      "category": "Men"
     },
     "L-136": {
       "brand": "Louis Vuitton",
@@ -1625,7 +1625,7 @@ window.WUHUO_CATALOG_DATA = {
     "L-152": {
       "brand": "Creed",
       "name": "Creed Aventus For Her",
-      "volume": "100ML",
+      "volume": "75ML",
       "category": "Women"
     },
     "L-153": {
@@ -1822,9 +1822,9 @@ window.WUHUO_CATALOG_DATA = {
     },
     "L-185": {
       "brand": "Bond No. 9",
-      "name": "Bond No. 9 The Scent of Peace",
+      "name": "Bond No. 9 The Scent of Peace Natural",
       "volume": "100ML",
-      "category": "Women"
+      "category": "Unisex"
     },
     "L-186": {
       "brand": "Burberry",
@@ -1840,7 +1840,7 @@ window.WUHUO_CATALOG_DATA = {
     },
     "L-188": {
       "brand": "Dolce & Gabbana",
-      "name": "Dolce & Gabbana Your Devotion",
+      "name": "Dolce & Gabbana Devotion Eau de Parfum Intense",
       "volume": "100ML",
       "category": "Women"
     },
