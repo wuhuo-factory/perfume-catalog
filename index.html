@@ -537,7 +537,7 @@
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
-    const MIN_IN_STOCK_QTY = 29;
+    const MIN_IN_STOCK_QTY = 28;
     const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
     const STORAGE_KEY_STOCK_CACHE = 'wuhuo_stock_cache_v1';
     const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
@@ -1093,6 +1093,7 @@
       const lines = ['Hello WuHuo Factory, here is my fragrance selection for a quote:', ''];
       const TARGET_BRANDS = ['Louis Vuitton', 'Jean Paul Gaultier'];
       const brandTotals = {};
+      let giftSetTotal = 0;
       ids.forEach(id => {
         const item = catalog[id - 1];
         const qty = selection[id];
@@ -1101,7 +1102,11 @@
           ? `${item.brand} ${item.displayTitle}`
           : (item.note || `${item.brand} ${item.displayTitle}`);
         lines.push(`${exportCode} - ${quoteLabel} × ${qty}`);
-        if (TARGET_BRANDS.includes(item.brand)) { brandTotals[item.brand] = (brandTotals[item.brand] || 0) + qty; }
+        if (isMiniPerfume(item)) {
+          giftSetTotal += qty;
+        } else if (TARGET_BRANDS.includes(item.brand)) {
+          brandTotals[item.brand] = (brandTotals[item.brand] || 0) + qty;
+        }
       });
       const matchedBrands = TARGET_BRANDS.filter(brand => brandTotals[brand] > 0).sort((a, b) => brandTotals[b] - brandTotals[a]);
       lines.push('');
@@ -1111,6 +1116,9 @@
           const count = brandTotals[brand];
           lines.push(`- ${brand}: ${count} ${count === 1 ? 'pc' : 'pcs'}`);
         });
+      }
+      if (giftSetTotal > 0) {
+        lines.push(`- Gift Sets: ${giftSetTotal} ${giftSetTotal === 1 ? 'set' : 'sets'}`);
       }
       return lines.join('\n');
     }
