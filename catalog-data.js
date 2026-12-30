@@ -1,5 +1,5 @@
-// WUHUO FACTORY Fragrance Catalog Data (677 Styles: #01-#176 + L-001..L-200 + A1..A290 + B201..B211)
-// Verified against PDF visuals & 12.12 WMS stock sheet; all 677 volumes & categories complete.
+// WUHUO FACTORY Wholesale Catalog Data (687 Styles: #01-#176 + #177-#186 Electronics + L-001..L-200 + A1..A290 + B201..B211)
+// Verified against visuals & WMS stock sheets; all 687 specs & categories complete.
 window.WUHUO_CATALOG_DATA = {
   "directCount": 176,
   "laoLuoCount": 200,
@@ -715,6 +715,78 @@ window.WUHUO_CATALOG_DATA = {
     "175": "Women",
     "176": "Women"
   },
+  "electronicsItems": [
+    {
+      "code": "#177",
+      "brand": "Apple",
+      "name": "Apple AirPods 2",
+      "volume": "Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#178",
+      "brand": "Apple",
+      "name": "Apple AirPods 3",
+      "volume": "Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#179",
+      "brand": "Apple",
+      "name": "Apple AirPods 4 (ANC)",
+      "volume": "ANC Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#180",
+      "brand": "Apple",
+      "name": "Apple AirPods Pro 1 (ANC)",
+      "volume": "ANC Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#181",
+      "brand": "Apple",
+      "name": "Apple AirPods Pro 2 (ANC)",
+      "volume": "ANC Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#182",
+      "brand": "Apple",
+      "name": "Apple AirPods Pro 3 (ANC)",
+      "volume": "ANC Earbuds",
+      "category": "Electronics"
+    },
+    {
+      "code": "#183",
+      "brand": "Apple",
+      "name": "Apple AirPods Max / Max-C (ANC)",
+      "volume": "Headphones",
+      "category": "Electronics"
+    },
+    {
+      "code": "#184",
+      "brand": "Apple",
+      "name": "Apple Ultra 2",
+      "volume": "Smartwatch",
+      "category": "Electronics"
+    },
+    {
+      "code": "#185",
+      "brand": "JBL",
+      "name": "JBL Flip 7",
+      "volume": "Speaker",
+      "category": "Electronics"
+    },
+    {
+      "code": "#186",
+      "brand": "Dyson",
+      "name": "Dyson HD08",
+      "volume": "Hair Dryer",
+      "category": "Electronics"
+    }
+  ],
   "laoLuoOverrides": {
     "L-001": {
       "brand": "Carolina Herrera",
