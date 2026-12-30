@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>WUHUO FACTORY · FRAGRANCE WHOLESALE CATALOG</title>
-  <meta name="description" content="Explore 677 designer & niche fragrances from WUHUO FACTORY. US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
+  <meta name="description" content="Explore 687 wholesale fragrances & electronics from WUHUO FACTORY. US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wuhuo-factory.github.io/perfume-catalog/" />
   <meta property="og:title" content="WUHUO FACTORY · FRAGRANCE WHOLESALE CATALOG" />
-  <meta property="og:description" content="Explore 677 fragrances · US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
+  <meta property="og:description" content="Explore 687 fragrances & electronics · US warehouse, 2–5 business day delivery. Choose styles, set quantities, and copy your selection for wholesale pricing." />
   <meta property="og:image" content="https://wuhuo-factory.github.io/perfume-catalog/images/1%E6%AD%A3.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -69,8 +69,8 @@
     /* Integrated Sticky Filter Tier (Always Visible, Compact Mode B) */
     .header-filter-bar { border-top: 1px solid rgba(230, 223, 211, 0.88); }
     .header-filter-inner { max-width: 86rem; margin: 0 auto; padding: 0.32rem 0.625rem 0.38rem; display: flex; flex-direction: column; gap: 0.36rem; }
-    #category-tabs-container { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; width: 100%; }
-    .cat-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.02rem; width: 100%; min-width: 0; padding: 0.22rem 0.1rem; border-radius: 0.6rem; font-size: 0.69rem; font-weight: 600; line-height: 1.1; white-space: nowrap; border: 1px solid var(--border-subtle); background: #FFFFFF; color: var(--text-secondary); cursor: pointer; user-select: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+    #category-tabs-container { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.2rem; width: 100%; }
+    .cat-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.02rem; width: 100%; min-width: 0; padding: 0.22rem 0.06rem; border-radius: 0.58rem; font-size: 0.66rem; font-weight: 600; line-height: 1.1; white-space: nowrap; border: 1px solid var(--border-subtle); background: #FFFFFF; color: var(--text-secondary); cursor: pointer; user-select: none; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
     .cat-pill:hover { border-color: var(--accent-gold); color: var(--text-primary); }
     .cat-pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); box-shadow: 0 2px 8px rgba(24, 21, 18, 0.14); }
     .cat-label-full { display: none; }
@@ -94,7 +94,7 @@
     .filter-toggle-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
     .filter-toggle-btn.is-active { background: var(--text-primary); color: #FFFFFF; border-color: var(--text-primary); }
 
-    @media (min-width: 400px) { .cat-pill { font-size: 0.72rem; } .cat-label-full { display: inline; } .cat-label-short { display: none; } }
+    @media (min-width: 400px) { .cat-pill { font-size: 0.7rem; } }
     @media (min-width: 640px) {
       .header-inner { padding: 0.58rem 1.5rem; gap: 0.85rem; flex-wrap: nowrap; }
       .logo-link { font-size: 1.4rem; }
@@ -105,8 +105,10 @@
       #open-selection-btn { padding: 0.48rem 1rem; font-size: 0.84rem; gap: 0.45rem; }
       #open-selection-btn svg { width: 1rem; height: 1rem; }
       .header-filter-inner { padding: 0.45rem 1.5rem; gap: 0.48rem; }
-      #category-tabs-container { display: flex; align-items: center; gap: 0.4rem; width: auto; flex-wrap: wrap; }
-      .cat-pill { flex-direction: row; width: auto; gap: 0.36rem; padding: 0.34rem 0.78rem; border-radius: 9999px; font-size: 0.8rem; line-height: 1.2; }
+      #category-tabs-container { display: flex; align-items: center; gap: 0.35rem; width: auto; flex-wrap: wrap; }
+      .cat-label-full { display: inline; }
+      .cat-label-short { display: none; }
+      .cat-pill { flex-direction: row; width: auto; gap: 0.34rem; padding: 0.34rem 0.72rem; border-radius: 9999px; font-size: 0.78rem; line-height: 1.2; }
       .cat-pill .pill-count { font-size: 0.68rem; padding: 0.08rem 0.38rem; border-radius: 9999px; background: var(--bg-secondary); color: var(--text-secondary); }
       .cat-pill.active .pill-count { background: rgba(255, 255, 255, 0.2); color: #FAF7F2; }
       .filter-controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem; width: auto; padding-top: 0; }
@@ -123,11 +125,14 @@
     @media (min-width: 1024px) {
       .header-inner { padding: 0.62rem 2rem; }
       .logo-link { font-size: 1.5rem; }
-      .header-filter-inner { padding: 0.44rem 2rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .header-filter-inner { padding: 0.44rem 2rem; }
+    }
+    @media (min-width: 1140px) {
+      .header-filter-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.65rem; }
       #category-tabs-container { flex-wrap: nowrap; flex-shrink: 0; }
-      .filter-controls-right { flex-wrap: nowrap; margin-left: auto; justify-content: flex-end; gap: 0.7rem; }
-      .filter-select-wrap { width: 11.2rem; }
-      #stock-select-wrap { width: 10.4rem; }
+      .filter-controls-right { flex-wrap: nowrap; margin-left: auto; justify-content: flex-end; gap: 0.6rem; }
+      .filter-select-wrap { width: 10.8rem; }
+      #stock-select-wrap { width: 10.2rem; }
     }
     @media (min-width: 1280px) {
       .filter-select-wrap { width: 12.6rem; }
@@ -312,7 +317,7 @@
           <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
           </svg>
-          <input type="search" id="catalog-search" placeholder="Search #01–#176, L-001–L-200, A1–A290, B201–B211, or brand..." aria-label="Search perfumes by style number or brand" />
+          <input type="search" id="catalog-search" placeholder="Search #01–#186, L-001–L-200, A1–A290, B201–B211, or brand..." aria-label="Search perfumes by style number or brand" />
           <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden">×</button>
         </div>
       </div>
@@ -374,7 +379,7 @@
         <span class="hero-trust-sep">|</span>
         <span class="hero-trust-highlight">2–5 Business Day Delivery</span>
         <span class="hero-trust-sep hero-trust-sep-last">|</span>
-        <span class="hero-trust-full" id="hero-styles-count">677 Styles Ready</span>
+        <span class="hero-trust-full" id="hero-styles-count">687 Styles Ready</span>
       </div>
       <h1 class="hero-title">In-Stock Inventory · Ships Today</h1>
       <p class="hero-desc">Select styles &amp; quantities, then copy your list for wholesale pricing</p>
@@ -397,7 +402,7 @@
     <div id="empty-filter-state" class="hidden">
       <div class="empty-icon">#</div>
       <h3 class="empty-title">No matching fragrances found</h3>
-      <p class="empty-desc">Try searching another style number (#01–#176, L-001–L-200, A1–A290, B201–B211) or selecting a different brand.</p>
+      <p class="empty-desc">Try searching another style number (#01–#186, L-001–L-200, A1–A290, B201–B211) or selecting a different brand.</p>
       <button type="button" id="empty-reset-btn">Show all styles</button>
     </div>
   </main>
@@ -530,17 +535,21 @@
     const FILE_SUFFIX_ENC = '%E6%AD%A3.webp';
     const ZERO_PAD2_IDS = new Set([6]);
     const DIRECT_STYLES_COUNT = DATA.directCount || 176;
+    const ELECTRONICS_ITEMS = DATA.electronicsItems || [];
+    const ELECTRONICS_STYLES_COUNT = ELECTRONICS_ITEMS.length;
+    const DIRECT_AND_ELECTRONICS_COUNT = DIRECT_STYLES_COUNT + ELECTRONICS_STYLES_COUNT;
     const LAO_LUO_STYLES_COUNT = DATA.laoLuoCount || 200;
-    const BASE_SLOTS_COUNT = DIRECT_STYLES_COUNT + LAO_LUO_STYLES_COUNT;
+    const BASE_SLOTS_COUNT = DIRECT_AND_ELECTRONICS_COUNT + LAO_LUO_STYLES_COUNT;
     const MINI_FILTER_KEY = 'Mini Sets';
+    const ELECTRONICS_CATEGORY_KEY = 'Electronics';
     const BATCH_SIZE = 20;
     const STOCK_JSON_URL = './stock.json';
     const STOCK_AB_JSON_URL = './stock_ab.json';
     const STOCK_POLL_INTERVAL_MS = 60000;
     const MIN_IN_STOCK_QTY = 28;
-    const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_677_v1';
+    const STORAGE_KEY_SELECTION = 'wuhuo_perfume_selection_687_v1';
     const STORAGE_KEY_STOCK_CACHE = 'wuhuo_stock_cache_v1';
-    const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
+    const LEGACY_STORAGE_KEYS = ['wuhuo_perfume_selection_677_v1', 'wuhuo_perfume_selection_376_v1', 'wuhuo_perfume_selection_176_v1'];
 
     const EXACT_BRANDS_1_TO_176 = DATA.directBrands || [];
     const EXACT_NAMES_1_TO_176 = DATA.directNames || [];
@@ -731,12 +740,20 @@
       return (item.category || getProductCategory(item)) === 'Gift Set';
     }
 
+    function isElectronicsItem(item) {
+      return (item.category || getProductCategory(item)) === ELECTRONICS_CATEGORY_KEY;
+    }
+
+    function isElectronicsId(id) {
+      return id > DIRECT_STYLES_COUNT && id <= DIRECT_AND_ELECTRONICS_COUNT;
+    }
+
     function isLaoLuoId(id) {
-      return id > DIRECT_STYLES_COUNT && id <= BASE_SLOTS_COUNT;
+      return id > DIRECT_AND_ELECTRONICS_COUNT && id <= BASE_SLOTS_COUNT;
     }
 
     function getLaoLuoIndex(id) {
-      return id - DIRECT_STYLES_COUNT;
+      return id - DIRECT_AND_ELECTRONICS_COUNT;
     }
 
     function formatStyleCode(id) {
@@ -750,12 +767,18 @@
       if (isLaoLuoId(id)) {
         return 'L-' + String(getLaoLuoIndex(id)).padStart(3, '0');
       }
+      if (isElectronicsId(id)) {
+        return '#' + String(id);
+      }
       return 'YYX-' + (id < 100 ? String(id).padStart(2, '0') : String(id));
     }
 
     function getPrimaryFileName(id) {
       if (isLaoLuoId(id)) {
         return `${formatStyleCode(id)}.webp`;
+      }
+      if (isElectronicsId(id)) {
+        return `${id}.webp`;
       }
       const base = ZERO_PAD2_IDS.has(id) ? String(id).padStart(2, '0') : String(id);
       return `${base}${FILE_SUFFIX_ENC}`;
@@ -791,14 +814,18 @@
           if (num < 100) fileNames.push(`${prefix}${String(num).padStart(2, '0')}.webp`);
           if (num < 1000) fileNames.push(`${prefix}${String(num).padStart(3, '0')}.webp`);
         }
+      } else if (item && item.warehouse === 'electronics') {
+        // 2. Electronics items (#177..#186, strictly from ./images/)
+        const n = String(id);
+        fileNames = [`${n}.webp`, `${n}${FILE_SUFFIX_ENC}`, `${n}.jpg`, `${n}.png`];
       } else if (isLaoLuoId(id)) {
-        // 2. Partner WH-L items (L-001..L-200, strictly from ./images/)
+        // 3. Partner WH-L items (L-001..L-200, strictly from ./images/)
         const lCode = formatStyleCode(id);
         const lNum = getLaoLuoIndex(id);
         const lPad3 = String(lNum).padStart(3, '0');
         fileNames = [`${lCode}.webp`, `${lPad3}.webp`, `L-${lNum}.webp`];
       } else {
-        // 3. Direct warehouse items (#01..#176, strictly from ./images/)
+        // 4. Direct warehouse items (#01..#176, strictly from ./images/)
         const primaryFile = getPrimaryFileName(id);
         const n1 = String(id);
         const n2 = String(id).padStart(2, '0');
@@ -887,9 +914,29 @@
         items.push(item);
       }
 
-      // 2. Full Lao Luo Warehouse (L-001 - L-200, all 200 items, no deduplication)
+      // 2. Electronics Collection (#177 - #186, placed immediately after #176)
+      ELECTRONICS_ITEMS.forEach((rawItem, idx) => {
+        const id = DIRECT_STYLES_COUNT + idx + 1;
+        const code = rawItem.code || formatStyleCode(id);
+        const item = {
+          id,
+          code,
+          stockKey: code,
+          padded3: String(id).padStart(3, '0'),
+          warehouse: 'electronics',
+          brand: rawItem.brand || 'Electronics',
+          note: rawItem.name || `${rawItem.brand || ''} ${code}`.trim(),
+          volume: rawItem.volume || 'Standard',
+          explicitCategory: rawItem.category || ELECTRONICS_CATEGORY_KEY
+        };
+        item.category = item.explicitCategory;
+        item.displayTitle = getDisplayTitle(item);
+        items.push(item);
+      });
+
+      // 3. Full Lao Luo Warehouse (L-001 - L-200, all 200 items, no deduplication)
       for (let j = 1; j <= LAO_LUO_STYLES_COUNT; j++) {
-        const id = DIRECT_STYLES_COUNT + j;
+        const id = DIRECT_AND_ELECTRONICS_COUNT + j;
         const code = formatStyleCode(id);
         const stockKey = formatStockKey(id);
         const padded3 = String(j).padStart(3, '0');
@@ -961,17 +1008,25 @@
     let selection = {};
     try {
       let savedSelection = localStorage.getItem(STORAGE_KEY_SELECTION);
+      let migratedFromLegacy = false;
       if (!savedSelection) {
         for (let i = 0; i < LEGACY_STORAGE_KEYS.length; i++) {
           const legacy = localStorage.getItem(LEGACY_STORAGE_KEYS[i]);
-          if (legacy) { savedSelection = legacy; break; }
+          if (legacy) {
+            savedSelection = legacy;
+            migratedFromLegacy = true;
+            break;
+          }
         }
       }
       if (savedSelection) {
         const parsed = JSON.parse(savedSelection);
         Object.keys(parsed).forEach(k => {
-          const id = parseInt(k, 10);
+          let id = parseInt(k, 10);
           const qty = parseInt(parsed[k], 10);
+          if (migratedFromLegacy && id > DIRECT_STYLES_COUNT) {
+            id += ELECTRONICS_STYLES_COUNT;
+          }
           if (id >= 1 && id <= TOTAL_STYLES && qty > 0) { selection[id] = qty; }
         });
         localStorage.setItem(STORAGE_KEY_SELECTION, JSON.stringify(selection));
@@ -983,7 +1038,8 @@
       { key: 'Men', label: 'Men', shortLabel: 'Men' },
       { key: 'Women', label: 'Women', shortLabel: 'Women' },
       { key: 'Unisex', label: 'Unisex', shortLabel: 'Unisex' },
-      { key: 'Gift Set', label: MINI_FILTER_KEY, shortLabel: 'Sets' }
+      { key: 'Gift Set', label: MINI_FILTER_KEY, shortLabel: 'Sets' },
+      { key: ELECTRONICS_CATEGORY_KEY, label: ELECTRONICS_CATEGORY_KEY, shortLabel: 'Tech' }
     ];
 
     let activeCategory = 'All';
@@ -1088,12 +1144,13 @@
     function buildQuoteText() {
       const { ids, totalStyles, totalItems } = getSelectionTotals();
       if (totalStyles === 0) {
-        return 'Hello WuHuo Factory, I would like to inquire about your perfume catalog (#01-#176, L-001-L-200, A1-A290, B201-B211).';
+        return 'Hello WuHuo Factory, I would like to inquire about your catalog (#01-#186, L-001-L-200, A1-A290, B201-B211).';
       }
-      const lines = ['Hello WuHuo Factory, here is my fragrance selection for a quote:', ''];
+      const lines = ['Hello WuHuo Factory, here is my selection for a quote:', ''];
       const TARGET_BRANDS = ['Louis Vuitton', 'Jean Paul Gaultier'];
       const brandTotals = {};
       let giftSetTotal = 0;
+      let electronicsTotal = 0;
       ids.forEach(id => {
         const item = catalog[id - 1];
         const qty = selection[id];
@@ -1102,7 +1159,9 @@
           ? `${item.brand} ${item.displayTitle}`
           : (item.note || `${item.brand} ${item.displayTitle}`);
         lines.push(`${exportCode} - ${quoteLabel} × ${qty}`);
-        if (isMiniPerfume(item)) {
+        if (isElectronicsItem(item)) {
+          electronicsTotal += qty;
+        } else if (isMiniPerfume(item)) {
           giftSetTotal += qty;
         } else if (TARGET_BRANDS.includes(item.brand)) {
           brandTotals[item.brand] = (brandTotals[item.brand] || 0) + qty;
@@ -1119,6 +1178,9 @@
       }
       if (giftSetTotal > 0) {
         lines.push(`- Gift Sets: ${giftSetTotal} ${giftSetTotal === 1 ? 'set' : 'sets'}`);
+      }
+      if (electronicsTotal > 0) {
+        lines.push(`- Electronics: ${electronicsTotal} ${electronicsTotal === 1 ? 'pc' : 'pcs'}`);
       }
       return lines.join('\n');
     }
@@ -1213,7 +1275,7 @@
     }
 
     function renderCategoryTabs() {
-      const counts = { All: 0, Men: 0, Women: 0, Unisex: 0, 'Gift Set': 0 };
+      const counts = { All: 0, Men: 0, Women: 0, Unisex: 0, 'Gift Set': 0, Electronics: 0 };
       visibleCatalog.forEach(item => {
         if (!matchesBaseToggles(item)) return;
         counts.All += 1;
@@ -1327,7 +1389,7 @@
       const numericQuery = normalizedQ.replace(/^#/, '').replace(/^yyx-?/, '').replace(/^l-?/, '').replace(/^0+/, '');
       const isLQuery = /^l-?\d+$/.test(normalizedQ);
       const isExactABQuery = /^[ab]\d+$/.test(normalizedQ);
-      const isExactCategoryQuery = (q === 'men' || q === 'women' || q === 'unisex' || q === 'gift set');
+      const isExactCategoryQuery = (q === 'men' || q === 'women' || q === 'unisex' || q === 'gift set' || q === 'electronics');
 
       const filtered = visibleCatalog.filter(item => {
         if (!matchesBaseToggles(item)) return false;
@@ -1361,7 +1423,7 @@
 
         const localNumStr = isLaoLuoId(item.id)
           ? String(getLaoLuoIndex(item.id))
-          : (item.id <= DIRECT_STYLES_COUNT ? String(item.id) : '');
+          : (item.id <= DIRECT_AND_ELECTRONICS_COUNT ? String(item.id) : '');
 
         return (
           codeLower.includes(normalizedQ) ||
@@ -1583,7 +1645,7 @@
       modalProductTitle.textContent = item.displayTitle;
       const category = item.category || getProductCategory(item);
       modalSpecSubtitle.textContent = category ? `${item.volume} · ${category}` : item.volume;
-      modalFilterBrandLabel.textContent = isMiniPerfume(item) ? `View all ${MINI_FILTER_KEY}` : `View all ${item.brand} styles`;
+      modalFilterBrandLabel.textContent = isElectronicsItem(item) ? `View all ${ELECTRONICS_CATEGORY_KEY}` : (isMiniPerfume(item) ? `View all ${MINI_FILTER_KEY}` : `View all ${item.brand} styles`);
       syncModalStockControls(item);
       const token = ++modalLoadToken;
       const candidates = getCandidateUrls(numericId, true);
@@ -2061,7 +2123,10 @@
     document.getElementById('modal-filter-by-brand-btn').addEventListener('click', () => {
       const item = catalog[currentModalProductId - 1];
       if (!item) return;
-      if (isMiniPerfume(item)) {
+      if (isElectronicsItem(item)) {
+        activeCategory = ELECTRONICS_CATEGORY_KEY;
+        activeBrand = 'All';
+      } else if (isMiniPerfume(item)) {
         activeCategory = 'Gift Set';
         activeBrand = 'All';
       } else {
