@@ -768,7 +768,7 @@ window.WUHUO_CATALOG_DATA = {
     {
       "code": "#184",
       "brand": "Apple",
-      "name": "Apple Ultra 2",
+      "name": "Apple Ultra 3",
       "volume": "Smartwatch",
       "category": "Electronics"
     },
